@@ -3,12 +3,14 @@ import VueRouter from 'vue-router'
 //这里引用路由文件
 import loginRouters from './moudules/LoginRouters'
 import homeRouters from './moudules/HomeRouters.js'
+import userRouters from './moudules/UserRouters.js'
 
 Vue.use(VueRouter)
 
 //在这里可以添加自己的路由文件
 const routes = [
-  ...homeRouters
+  ...homeRouters,
+  ...userRouters
 ]
 
 const router = new VueRouter({
