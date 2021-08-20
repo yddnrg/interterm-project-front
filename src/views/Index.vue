@@ -13,7 +13,7 @@ export default {};
 
 <style>
 .index {
-    margin-top: 10px;
+  margin-top: 10px;
   height: 200vh;
 }
 .indexPage {
@@ -24,7 +24,14 @@ export default {};
   height: 150vh;
   border-radius: 0 280px;
   transform: rotate(-22deg);
-  background: linear-gradient(60deg, #1e53f4, #1e53f4, #30cffd, #30cffd, #30cffd);
+  background: linear-gradient(
+    60deg,
+    #1e53f4,
+    #1e53f4,
+    #30cffd,
+    #30cffd,
+    #30cffd
+  );
   z-index: -1;
 }
 </style>

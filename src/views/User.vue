@@ -22,7 +22,7 @@
             <i class="el-icon-delete"></i>
             <span slot="title">回收站</span>
           </el-menu-item>
-          <el-menu-item index="/info">
+          <el-menu-item index="/userinfo">
             <i class="el-icon-setting"></i>
             <span slot="title">管理个人信息</span>
           </el-menu-item>

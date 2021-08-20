@@ -11,13 +11,13 @@
         <el-menu-item class="navMenuItem" index="/manageQuestionnire"><i class="el-icon-document"></i>管理问卷</el-menu-item>
         <el-submenu class="navMenuItem" index="--" v-if="$store.state.isLogin">
           <template slot="title"><i class="el-icon-user"></i>个人中心</template>
-          <el-menu-item index="/user/home">个人主页</el-menu-item>
+          <el-menu-item index="/user">个人主页</el-menu-item>
           <el-menu-item index="/user/modify">修改信息</el-menu-item>
           <el-menu-item index="" @click="logout">退出系统</el-menu-item>
         </el-submenu>
         <el-submenu class="navMenuItem" index="--" v-else>
           <template slot="title"><i class="el-icon-user"></i>尚未登录</template>
-          <el-menu-item index="/register">注册</el-menu-item>
+          <el-menu-item index="/user">注册</el-menu-item>
           <el-menu-item index="/login">登录</el-menu-item>
         </el-submenu>
       </el-menu>
