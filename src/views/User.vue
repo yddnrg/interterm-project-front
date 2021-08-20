@@ -1,0 +1,52 @@
+<template>
+  <div class="user">
+    <el-container>
+      <el-aside width="150px" class="leftMenu">
+        <el-menu
+          default-active="/info"
+          class="el-menu-vertical-demo"
+          :collapse="isCollapse"
+          @open="handleOpen"
+          @close="handleClose"
+          router
+        >
+          <el-menu-item index="/new">
+            <i class="el-icon-edit"></i>
+            <span slot="title">新建问卷</span>
+          </el-menu-item>
+          <el-menu-item index="/manage">
+            <i class="el-icon-menu"></i>
+            <span slot="title">管理问卷</span>
+          </el-menu-item>
+          <el-menu-item index="/recycle">
+            <i class="el-icon-delete"></i>
+            <span slot="title">回收站</span>
+          </el-menu-item>
+          <el-menu-item index="/info">
+            <i class="el-icon-setting"></i>
+            <span slot="title">管理个人信息</span>
+          </el-menu-item>
+        </el-menu>
+      </el-aside>
+      <el-main class="rightContect">
+        <router-view></router-view>
+      </el-main>
+    </el-container>
+  </div>
+</template>
+
+<script>
+export default {
+  methods: {
+    handleOpen(key, keyPath) {
+      console.log(key, keyPath);
+    },
+    handleClose(key, keyPath) {
+      console.log(key, keyPath);
+    },
+    goTo(path) {
+      this.$router.replace(path);
+    },
+  },
+};
+</script>
