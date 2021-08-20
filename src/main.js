@@ -3,6 +3,7 @@ import App from "./App.vue";
 import router from "./router";
 import store from "./store";
 
+//注册element-ui
 import ElementUI from "element-ui";
 import "element-ui/lib/theme-chalk/index.css";
 
@@ -17,8 +18,6 @@ Vue.use(ElementUI);
 Axios.defaults.baseURL = "http://localhost:8888/"; //后端url
 Axios.defaults.withCredentials = true;
 Vue.prototype.$axios = Axios;
-
-Vue.config.productionTip = false;
 
 new Vue({
   router,
