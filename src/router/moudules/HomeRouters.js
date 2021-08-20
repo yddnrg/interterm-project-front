@@ -1,12 +1,7 @@
 export default [
   {
     path: '/',
-    name: 'Home',
-    component: () => import('../../views/Home.vue')
+    name: 'Index',
+    component: () => import('../../views/Index.vue')
   },
-  {
-    path: '/about',
-    name: 'About',
-    component: () => import('../../views/About.vue')
-  }
 ]
