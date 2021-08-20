@@ -1,17 +1,7 @@
 <template>
-<<<<<<< HEAD
-  <div id="app">
-    <div id="nav">
-      <router-link to="/">Home</router-link> |
-      <router-link to="/about">About</router-link> |
-      <router-link to="/user">User</router-link>
-    </div>
-    <router-view/>
-=======
   <div class="APP">
     <Nav></Nav>
     <router-view />
->>>>>>> zky
   </div>
 </template>
 
