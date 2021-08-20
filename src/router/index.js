@@ -1,9 +1,11 @@
 import Vue from "vue";
 import VueRouter from "vue-router";
 //这里引用路由文件
+
 import accountRouters from "./moudules/AccountRouters";
 import homeRouters from "./moudules/HomeRouters.js";
 import userRouters from './moudules/UserRouters.js'
+import QuestionnireRouters from './moudules/QuestionnireRouters'
 
 Vue.use(VueRouter);
 
@@ -11,7 +13,8 @@ Vue.use(VueRouter);
 const routes = [
   ...homeRouters,
   ...accountRouters,
-  ...userRouters
+  ...userRouters,
+  ...QuestionnireRouters
 ]
 
 const router = new VueRouter({
