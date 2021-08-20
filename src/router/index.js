@@ -9,8 +9,8 @@ Vue.use(VueRouter)
 
 //在这里可以添加自己的路由文件
 const routes = [
-  ...homeRouters
-//   ,QuestionnireRouters
+  ...homeRouters,
+  ...QuestionnireRouters
 ]
 
 const router = new VueRouter({
