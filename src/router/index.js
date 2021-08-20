@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 //这里引用路由文件
-import loginRouters from './moudules/LoginRouters'
+import loginRouters from './moudules/LoginRouters.js'
 import homeRouters from './moudules/HomeRouters.js'
 
 Vue.use(VueRouter)
