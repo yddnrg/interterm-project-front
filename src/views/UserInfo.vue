@@ -194,6 +194,7 @@
 
 .container {
     padding: 100px;
+    padding-top: 60px;
     height: 100%;
 }
 
