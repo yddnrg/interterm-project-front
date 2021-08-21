@@ -201,6 +201,7 @@
     width: 300px;
     height: 540px;
     background-color: #FFFFFF;
+    padding-left: 100px;
 }
 
 .avatar {
