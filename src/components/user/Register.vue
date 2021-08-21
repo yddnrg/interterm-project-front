@@ -40,7 +40,7 @@
           </el-form-item>
           <el-form-item label="" prop="code">
             <el-input
-              v-model="registerForm.code"
+              v-model="registerForm.verificationCode"
               autocomplete="off"
               class="code-input"
               maxlength="6"
@@ -81,7 +81,7 @@ export default {
         password: "",
         re_password: "",
         email: "",
-        code: "",
+        verificationCode: "",
       },
       rules: {
         username: [
@@ -92,7 +92,7 @@ export default {
           { required: true, message: "请再次输入密码", trigger: "blur" },
         ],
         email: [{ required: true, message: "请输入邮箱", trigger: "blur" }],
-        code: [{ required: true, message: "请输入验证码", trigger: "blur" }],
+        verificationCode: [{ required: true, message: "请输入验证码", trigger: "blur" }],
       },
       emailValidateCodeBtn: false,
       emailValidateCodeBtnText: "发送验证码",

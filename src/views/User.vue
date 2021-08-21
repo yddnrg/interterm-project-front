@@ -10,7 +10,7 @@
           @close="handleClose"
           router
         >
-          <el-menu-item index="/new">
+          <el-menu-item index="/editor">
             <i class="el-icon-edit"></i>
             <span slot="title">新建问卷</span>
           </el-menu-item>

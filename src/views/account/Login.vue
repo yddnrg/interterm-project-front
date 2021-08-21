@@ -106,7 +106,7 @@ export default {
         .then((Response) => {
           if (Response.data.status === 0) {
             this.$message.success("登录成功");
-            this.$router.push("");
+            this.$router.push("/user");
           } else {
             this.$message.warning(Response.data.msg);
           }
