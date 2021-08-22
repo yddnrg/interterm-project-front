@@ -67,6 +67,11 @@
             </div>
           </div>
         </div>
+        <div style="margin-top:60px">
+            <div class="resultWarn">
+                <el-alert title="多选题比例计算方式：该选项人数/该题作答人数 * 100%" type="info" :closable="false" effect="dark" center show-icon></el-alert>
+            </div>
+        </div>
       </div>
     </div>
   </div>
@@ -95,6 +100,7 @@
               topic: '姓名',
               type: '填空',
               popup: false,
+              num:4,
               details: [
                 {
                   id: 1,
@@ -123,6 +129,7 @@
               topic: '性别',
               type: '单选',
               popup: false,
+              num:25,
               details: [],
               xData: ["M", "F"],
               Data: [5, 20],
@@ -134,6 +141,7 @@
               type: '多选',
               popup: false,
               details: [],
+              num:25,
               xData: ["苹果", "梨", "西瓜", "草莓"],
               Data: [13, 12, 23, 22],
               showType: 'table'
@@ -226,6 +234,8 @@
   padding-top: 10px;
 }
 
-.none {
+.resultWarn{
+    margin: 0 auto;
+    width: 70%;
 }
 </style>
