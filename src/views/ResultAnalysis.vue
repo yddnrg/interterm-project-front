@@ -35,8 +35,8 @@
               <div v-else>
                 <div class="chart">
                   <chartTable :chartInfo="item" v-if="item.showType === 'table'"></chartTable>
-                  <chart :chartInfo="item" v-else-if="item.Data.isEmpty"></chart>
-                  <el-empty v-else style="height: 170px" :image-size="90"></el-empty>
+                  <el-empty v-else-if="item.Data.length===0" style="height: 170px" :image-size="90"></el-empty>
+                  <chart :chartInfo="item" v-else></chart>
                 </div>
                 <div class="chart_type">
                   <el-button plain round size="small" style="width: 80px" @click="item.showType = 'table'">表格</el-button>
