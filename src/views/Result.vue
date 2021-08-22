@@ -1,0 +1,120 @@
+<template>
+  <div>
+    <el-container class="nav">
+      <el-header class="head">
+        <el-row>
+          <el-col :span="10"><h3>序号：{{id}}</h3></el-col>
+          <el-col :span="14"><h3>作答时间：{{time}}</h3></el-col>
+        </el-row>
+      </el-header>
+      <el-main class="main">
+        <div v-for="item in questions">
+          <el-divider></el-divider>
+          <div class="qHead">
+            <h4>第{{ item.id }}题：</h4>
+            {{ item.topic }} [{{ item.type }}题]<br />
+          </div>
+          <div class="text">
+            {{item.text}}
+          </div>
+        </div>
+      </el-main>
+      <el-footer style="padding-top: 20px">
+        <el-button type="primary" plain onclick="javascript:history.back();">返回前页</el-button>
+      </el-footer>
+    </el-container>
+  </div>
+</template>
+
+<script>
+  export default {
+    name: "Result",
+    mounted() {
+      this.$axios.post('/result', {
+        qid: this.qid,
+        aid: this.id,
+      });
+      this.$axios.get('', {
+        params: {
+          time: time,
+          questions: questions,
+        }
+      });
+    },
+    data () {
+      return {
+        qid: this.$route.query.qid,
+        id: this.$route.query.aid,
+        time: '2021-8-22 14:55',
+        questions: [
+          {
+            id: 1,
+            topic: '姓名',
+            type: '填空',
+            text: 'jyx'
+          },
+          {
+            id: 2,
+            topic: '性别',
+            type: '单选',
+            text: 'F'
+          },
+          {
+            id: 3,
+            topic: '喜欢的水果',
+            type: '多选',
+            text: '西瓜 草莓'
+          },
+          {
+            id: 4,
+            topic: '讨厌的水果',
+            type: '多选',
+            text: '苹果'
+          },
+          {
+            id: 5,
+            topic: '你对苹果的喜爱程度',
+            type: '评分',
+            text: '2'
+          },
+          {
+            id: 6,
+            topic: '你喜欢的其他水果',
+            type: '填空',
+            text: '车厘子'
+          }
+        ],
+      }
+    }
+  }
+</script>
+
+<style scoped>
+.nav {
+  background-color: #ffffff;
+  margin: 60px 300px 0;
+  padding-bottom: 20px;
+  height: 100%;
+}
+
+.main {
+  width: 90%;
+}
+
+.head {
+  padding-top: 60px;
+  padding-bottom: 20px;
+  width: 600px;
+  text-align: center;
+}
+
+.qHead h4 {
+  display: inline;
+}
+
+.text {
+  padding-top: 20px;
+  color: #409EFF;
+}
+
+</style>

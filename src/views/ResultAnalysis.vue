@@ -26,13 +26,22 @@
                   <el-table-column property="text" label="答案文本" width="600"></el-table-column>
                   <el-table-column fixed="right" label="查看答卷" width="120">
                     <template slot-scope="scope">
-                      <el-button type="text">查看答卷</el-button>
+<!--                      <el-button type="text">查看答卷</el-button>-->
+                      <router-link class="router-link-active"
+                         :to="{
+                            path: '/result',
+                            query: {
+                              qid: questionnaire.id,
+                              aid: scope.$index+1,
+                            }
+                         }"> 查看答卷 </router-link>
+                      <router-view />
                     </template>
                   </el-table-column>
                 </el-table>
               </el-dialog>
             </div>
-              <div v-else>
+            <div v-else>
                 <div class="chart">
                   <chartTable :chartInfo="item" v-if="item.showType === 'table'"></chartTable>
                   <el-empty v-else-if="item.Data.length===0" style="height: 170px" :image-size="90"></el-empty>
@@ -56,7 +65,16 @@
                       <el-table-column property="text" label="答案" width="600"></el-table-column>
                       <el-table-column fixed="right" label="查看答卷" width="120">
                         <template slot-scope="scope">
-                          <el-button type="text" >查看答卷</el-button>
+<!--                          <el-button type="text" >查看答卷</el-button>-->
+                          <router-link class="router-link-active"
+                             :to="{
+                                path: '/result',
+                                query: {
+                                  qid: questionnaire.id,
+                                  aid: scope.$index+1,
+                                }
+                             }"> 查看答卷 </router-link>
+                          <router-view />
                         </template>
                       </el-table-column>
                     </el-table>
@@ -64,7 +82,6 @@
 
                 </div><br/><br/>
               </div>
-            </div>
           </div>
         </div>
       </div>
@@ -81,6 +98,7 @@
     data () {
       return {
         questionnaire: {
+          id: 'q01',
           title: '关于水果偏好的调查',
           questions: [
             {
@@ -116,7 +134,18 @@
               topic: '性别',
               type: '单选',
               popup: false,
-              details: [],
+              details: [
+                {
+                  id: 1,
+                  time: '2021-8-21 18:06',
+                  text: 'M'
+                },
+                {
+                  id: 2,
+                  time: '2021-8-21 18:08',
+                  text: 'F'
+                }
+              ],
               xData: ["M", "F"],
               Data: [5, 20],
               showType: 'table'
@@ -217,6 +246,11 @@
   float: right;
   text-align: center;
   padding-top: 10px;
+}
+
+.router-link-active {
+  text-decoration: none;
+  color: #409EFF;
 }
 
 .none {
