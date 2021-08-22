@@ -2,36 +2,36 @@
   <div class="nav">
     <div style="width: 100%">
       <div class="head">
-        <h1>{{questionnaire.title}}</h1>
+        <h1>{{ questionnaire.title }}</h1>
       </div>
-      <div
-        v-for="item in questionnaire.questions"
-        class="main">
-          <div>
-            <el-divider></el-divider>
-            <div class="qHead">
-              <h4>第{{item.id}}题：</h4> {{item.topic}} [{{item.type}}题]<br/>
-            </div>
-            <div class="content">
-              <div v-if="item.type === '填空'">
-                <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup=true">详细情况</el-button>
+      <div v-for="item in questionnaire.questions" class="main">
+        <div>
+          <el-divider></el-divider>
+          <div class="qHead">
+            <h4>第{{ item.id }}题：</h4>
+            {{ item.topic }} [{{ item.type }}题]<br />
+          </div>
+          <div class="content">
+            <div v-if="item.type === '填空'">
+              <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
 
-                <el-dialog :visible.sync="item.popup" width="70%">
-                  <div style="padding-bottom: 20px">
-                    <h4 style="display: inline;">第{{item.id}}题：</h4> {{item.topic}} [{{item.type}}题]<br/>
-                  </div>
-                  <el-table :data="item.details" border>
-                    <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
-                    <el-table-column property="time" label="提交问卷时间" width="190"></el-table-column>
-                    <el-table-column property="text" label="答案文本" width="600"></el-table-column>
-                    <el-table-column fixed="right" label="查看答卷" width="120">
-                      <template slot-scope="scope">
-                        <el-button type="text" >查看答卷</el-button>
-                      </template>
-                    </el-table-column>
-                  </el-table>
-                </el-dialog>
-              </div>
+              <el-dialog :visible.sync="item.popup" width="70%">
+                <div style="padding-bottom: 20px">
+                  <h4 style="display: inline;">第{{ item.id }}题：</h4>
+                  {{ item.topic }} [{{ item.type }}题]<br />
+                </div>
+                <el-table :data="item.details" border>
+                  <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
+                  <el-table-column property="time" label="提交问卷时间" width="190"></el-table-column>
+                  <el-table-column property="text" label="答案文本" width="600"></el-table-column>
+                  <el-table-column fixed="right" label="查看答卷" width="120">
+                    <template slot-scope="scope">
+                      <el-button type="text">查看答卷</el-button>
+                    </template>
+                  </el-table-column>
+                </el-table>
+              </el-dialog>
+            </div>
               <div v-else>
                 <div class="chart">
                   <chartTable :chartInfo="item" v-if="item.showType === 'table'"></chartTable>
@@ -66,6 +66,7 @@
               </div>
             </div>
           </div>
+        </div>
       </div>
     </div>
   </div>
@@ -184,7 +185,7 @@
 .head h1 {
   padding-top: 40px;
   text-align: center;
-  color: #1e53f4;
+  color: #409EFF;
 }
 
 .main {
@@ -192,12 +193,11 @@
   padding-right: 40px;
 }
 
-.qHead h4{
+.qHead h4 {
   display: inline;
 }
 
 .content {
-
 }
 
 .chart {
@@ -220,6 +220,5 @@
 }
 
 .none {
-
 }
 </style>
