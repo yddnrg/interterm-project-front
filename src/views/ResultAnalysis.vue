@@ -6,9 +6,6 @@
       </div>
       <div
         v-for="item in questionnaire.questions"
-        v-bind:id="item.id"
-        v-bind:topic="item.topic"
-        v-bind:type="item.type"
         class="main">
           <div>
             <el-divider></el-divider>
