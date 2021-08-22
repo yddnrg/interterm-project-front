@@ -78,6 +78,13 @@
   export default {
     name: "ResultAnalysis",
     components: { chart, chartTable },
+    mounted() {
+        // this.$axios.get('',{
+        //     params:{
+
+        //     }
+        // })
+    },
     data () {
       return {
         questionnaire: {
