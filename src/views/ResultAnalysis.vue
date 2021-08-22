@@ -34,15 +34,15 @@
               </div>
               <div v-else>
                 <div class="chart">
-<!--                  <chart :chartInfo="chartInfo"></chart>-->
-                  <el-empty></el-empty>
+                  <chartTable :chartInfo="item" v-if="item.showType == 'table'"></chartTable>
+                  <chart :chartInfo="item" v-else></chart>
                 </div>
                 <div class="chart_type">
-                  <el-button plain round size="small" style="width: 80px" @click="showTable(item)">表格</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showPie(item)">饼状图</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showLoop(item)">圆环图</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showBar(item)">柱状图</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showLine(item)">条形图</el-button>
+                  <el-button plain round size="small" style="width: 80px" @click="item.showType = 'table'">表格</el-button>
+                  <el-button plain round size="small" style="width: 80px" @click="item.showType = 'pie'">饼状图</el-button>
+                  <el-button plain round size="small" style="width: 80px" @click="item.showType = 'loop'">圆环图</el-button>
+                  <el-button plain round size="small" style="width: 80px" @click="item.showType = 'bar'">柱状图</el-button>
+                  <el-button plain round size="small" style="width: 80px" @click="item.showType = 'line'">条形图</el-button>
                   <el-button type="primary" plain size="small" @click="item.popup=true">详细情况</el-button>
 
                   <el-dialog :visible.sync="item.popup" width="70%">
@@ -71,16 +71,17 @@
 </template>
 
 <script>
-  // import chart from "../components/result/chart.vue"
+  import chart from "../components/result/chart.vue"
+  import chartTable from "../components/result/resultTable.vue"
   export default {
     name: "ResultAnalysis",
-
+    components: { chart, chartTable },
     data () {
       return {
         chartInfo: {
-          type: 'table',
-          xData: [],
-          Data: []
+          type: 'loop',
+          xData: ["A", "B"],
+          Data: [12, 14]
         },
         questionnaire: {
           title: '关于水果偏好的调查',
@@ -120,7 +121,8 @@
               popup: false,
               details: [],
               xData: ["M", "F"],
-              Data: [5, 20]
+              Data: [5, 20],
+              showType: 'table'
             },
             {
               id: 3,
@@ -130,6 +132,7 @@
               details: [],
               xData: ["苹果", "梨", "西瓜", "草莓"],
               Data: [13, 12, 23, 22],
+              showType: 'table'
             },
             {
               id: 4,
@@ -230,7 +233,9 @@
   border-style: solid;
   border-color: #d8d8d8;
   border-width: 2px;
+  height: 300px;
 }
+
 
 .chart_type {
   width: 60%;
