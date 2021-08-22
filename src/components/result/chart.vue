@@ -72,7 +72,7 @@ export default {
           tooltip: {},
           series: [
             {
-              radius: "55%",
+              radius: "70%",
               //   这行注释取消就是南丁格尔玫瑰图
             //   roseType: "angle",
               type: "pie",
@@ -125,7 +125,7 @@ export default {
           tooltip: {},
           series: [
             {
-              radius: ["30%", "45%"],
+              radius: ["40%", "70%"],
               //   这行注释取消就是南丁格尔玫瑰图
             //   roseType: "angle",
               type: "pie",
@@ -136,14 +136,15 @@ export default {
       }
     },
   },
+  //计算属性获取值
   computed: {
     chartType() {
       return this.chartInfo.showType;
     },
   },
+  //监听变化 销毁 重新加载
   watch: {
     chartType(newC, oldC) {
-      console.log(newC, oldC);
       this.chart.dispose();
       this.init();
     },

@@ -4,27 +4,12 @@
     <div class="indexMain">
       index
     </div>
-    <chart :chartInfo="chartInfo"></chart>
-    <result-table :chartInfo="chartInfo"></result-table>
   </div>
 </template>
 
 <script>
-import chart from "../components/result/chart.vue";
-import resultTable from "../components/result/resultTable.vue";
 export default {
-  components: { chart, resultTable },
-  data() {
-    return {
-      chartInfo: {
-        //   柱状bar,饼pie,条形line,环loop
-        type: "pie",
-        xData: ["A", "B", "C", "D"],
-        yData: [],
-        Data: [5, 20, 36, 10],
-      },
-    };
-  },
+  
 };
 </script>
 
