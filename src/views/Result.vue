@@ -30,15 +30,19 @@
   export default {
     name: "Result",
     mounted() {
-      this.$axios.post('/result', {
-        qid: this.qid,
-        aid: this.id,
-      });
-      this.$axios.get('', {
+      this.$axios.get('/result', {
         params: {
-          time: time,
-          questions: questions,
+          qid: this.qid,
+          aid: this.id,
         }
+      })
+      .then((response) => {
+        console.log(response.data);
+        this.time = response.data.time;
+        this.questions = response.data.questions;
+      })
+      .catch((error) => {
+        console.log(error);
       });
     },
     data () {
