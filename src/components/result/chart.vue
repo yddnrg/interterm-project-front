@@ -1,5 +1,5 @@
 <template>
-  <div style="width:500px; height:500px" ref="chart"></div>
+  <div style="width:100%; height:300px" ref="chart"></div>
 </template>
 
 <script>
@@ -18,13 +18,16 @@ export default {
   },
   mounted() {
     this.init();
+    window.onresize = function () {
+      Echarts.resize()
+    }
   },
   methods: {
     init() {
       //初始化，关联到div
       this.chart = Echarts.init(this.$refs.chart);
       console.log(this.chartInfo);
-      if (this.chartInfo.type == "bar") {
+      if (this.chartInfo.showType == "bar") {
         this.chart.setOption({
           tooltip: {},
           xAxis: {
@@ -60,7 +63,7 @@ export default {
             },
           ],
         });
-      } else if (this.chartInfo.type == "pie") {
+      } else if (this.chartInfo.showType == "pie") {
         let tmp = [];
         for (var i = 0; i < this.chartInfo.xData.length; i++) {
           tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xData[i] };
@@ -77,7 +80,7 @@ export default {
             },
           ],
         });
-      } else if (this.chartInfo.type == "line") {
+      } else if (this.chartInfo.showType == "line") {
         this.chart.setOption({
           tooltip: {},
           xAxis: {},
@@ -113,7 +116,7 @@ export default {
             },
           ],
         });
-      } else if (this.chartInfo.type == "loop") {
+      } else if (this.chartInfo.showType == "loop") {
         let tmp = [];
         for (var i = 0; i < this.chartInfo.xData.length; i++) {
           tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xData[i] };
