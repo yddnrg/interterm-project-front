@@ -2,194 +2,195 @@
   <div class="nav">
     <div style="width: 100%">
       <div class="head">
-        <h1>{{questionnaire.title}}</h1>
+        <h1>{{ questionnaire.title }}</h1>
       </div>
-      <div
-        v-for="item in questionnaire.questions"
-        class="main">
-          <div>
-            <el-divider></el-divider>
-            <div class="qHead">
-              <h4>第{{item.id}}题：</h4> {{item.topic}} [{{item.type}}题]<br/>
+      <div v-for="item in questionnaire.questions" class="main">
+        <div>
+          <el-divider></el-divider>
+          <div class="qHead">
+            <h4>第{{ item.id }}题：</h4>
+            {{ item.topic }} [{{ item.type }}题]<br />
+          </div>
+          <div class="content">
+            <div v-if="item.type === '填空'">
+              <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
+
+              <el-dialog :visible.sync="item.popup" width="70%">
+                <div style="padding-bottom: 20px">
+                  <h4 style="display: inline;">第{{ item.id }}题：</h4>
+                  {{ item.topic }} [{{ item.type }}题]<br />
+                </div>
+                <el-table :data="item.details" border>
+                  <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
+                  <el-table-column property="time" label="提交问卷时间" width="190"></el-table-column>
+                  <el-table-column property="text" label="答案文本" width="600"></el-table-column>
+                  <el-table-column fixed="right" label="查看答卷" width="120">
+                    <template slot-scope="scope">
+                      <el-button type="text">查看答卷</el-button>
+                    </template>
+                  </el-table-column>
+                </el-table>
+              </el-dialog>
             </div>
-            <div class="content">
-              <div v-if="item.type === '填空'">
-                <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup=true">详细情况</el-button>
+            <div v-else>
+              <div class="chart">
+                <!--                  <chart :chartInfo="chartInfo"></chart>-->
+                <el-empty></el-empty>
+              </div>
+              <div class="chart_type">
+                <el-button plain round size="small" style="width: 80px" @click="showTable(item)">表格</el-button>
+                <el-button plain round size="small" style="width: 80px" @click="showPie(item)">饼状图</el-button>
+                <el-button plain round size="small" style="width: 80px" @click="showLoop(item)">圆环图</el-button>
+                <el-button plain round size="small" style="width: 80px" @click="showBar(item)">柱状图</el-button>
+                <el-button plain round size="small" style="width: 80px" @click="showLine(item)">条形图</el-button>
+                <el-button type="primary" plain size="small" @click="item.popup = true">详细情况</el-button>
 
                 <el-dialog :visible.sync="item.popup" width="70%">
                   <div style="padding-bottom: 20px">
-                    <h4 style="display: inline;">第{{item.id}}题：</h4> {{item.topic}} [{{item.type}}题]<br/>
+                    <h4 style="display: inline;">第{{ item.id }}题：</h4>
+                    {{ item.topic }} [{{ item.type }}题]<br />
                   </div>
                   <el-table :data="item.details" border>
                     <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
                     <el-table-column property="time" label="提交问卷时间" width="190"></el-table-column>
-                    <el-table-column property="text" label="答案文本" width="600"></el-table-column>
+                    <el-table-column property="text" label="答案" width="600"></el-table-column>
                     <el-table-column fixed="right" label="查看答卷" width="120">
                       <template slot-scope="scope">
-                        <el-button type="text" >查看答卷</el-button>
+                        <el-button type="text">查看答卷</el-button>
                       </template>
                     </el-table-column>
                   </el-table>
                 </el-dialog>
               </div>
-              <div v-else>
-                <div class="chart">
-<!--                  <chart :chartInfo="chartInfo"></chart>-->
-                  <el-empty></el-empty>
-                </div>
-                <div class="chart_type">
-                  <el-button plain round size="small" style="width: 80px" @click="showTable(item)">表格</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showPie(item)">饼状图</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showLoop(item)">圆环图</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showBar(item)">柱状图</el-button>
-                  <el-button plain round size="small" style="width: 80px" @click="showLine(item)">条形图</el-button>
-                  <el-button type="primary" plain size="small" @click="item.popup=true">详细情况</el-button>
-
-                  <el-dialog :visible.sync="item.popup" width="70%">
-                    <div style="padding-bottom: 20px">
-                      <h4 style="display: inline;">第{{item.id}}题：</h4> {{item.topic}} [{{item.type}}题]<br/>
-                    </div>
-                    <el-table :data="item.details" border>
-                      <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
-                      <el-table-column property="time" label="提交问卷时间" width="190"></el-table-column>
-                      <el-table-column property="text" label="答案" width="600"></el-table-column>
-                      <el-table-column fixed="right" label="查看答卷" width="120">
-                        <template slot-scope="scope">
-                          <el-button type="text" >查看答卷</el-button>
-                        </template>
-                      </el-table-column>
-                    </el-table>
-                  </el-dialog>
-
-                </div><br/><br/>
-              </div>
+              <br /><br />
             </div>
           </div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-  // import chart from "../components/result/chart.vue"
-  export default {
-    name: "ResultAnalysis",
+// import chart from "../components/result/chart.vue"
+export default {
+  name: "ResultAnalysis",
 
-    data () {
-      return {
-        chartInfo: {
-          type: 'table',
-          xData: [],
-          Data: []
-        },
-        questionnaire: {
-          title: '关于水果偏好的调查',
-          questions: [
-            {
-              id: 1,
-              topic: '姓名',
-              type: '填空',
-              popup: false,
-              details: [
-                {
-                  id: 1,
-                  time: '2021-8-21 15:06',
-                  text: 'xxy'
-                },
-                {
-                  id: 2,
-                  time: '2021-8-21 16:06',
-                  text: 'jyx'
-                },
-                {
-                  id: 3,
-                  time: '2021-8-21 17:06',
-                  text: 'hhy'
-                },
-                {
-                  id: 4,
-                  time: '2021-8-21 18:06',
-                  text: 'hdj'
-                },
-              ]
-            },
-            {
-              id: 2,
-              topic: '性别',
-              type: '单选',
-              popup: false,
-              details: [],
-              xData: ["M", "F"],
-              Data: [5, 20]
-            },
-            {
-              id: 3,
-              topic: '喜欢的水果',
-              type: '多选',
-              popup: false,
-              details: [],
-              xData: ["苹果", "梨", "西瓜", "草莓"],
-              Data: [13, 12, 23, 22],
-            },
-            {
-              id: 4,
-              topic: '讨厌的水果',
-              type: '多选',
-              popup: false,
-              details: [],
-              xData: [],
-              Data: []
-            },
-            {
-              id: 5,
-              topic: '你对苹果的喜爱程度',
-              type: '评分',
-              popup: false,
-              details: [],
-              xData: [],
-              Data: []
-            },
-            {
-              id: 6,
-              topic: '你喜欢的其他水果',
-              type: '填空',
-              popup: false,
-              details: []
-            }
-          ]
-        },
-      }
+  data() {
+    return {
+      chartInfo: {
+        type: "table",
+        xData: [],
+        Data: [],
+      },
+      questionnaire: {
+        title: "关于水果偏好的调查",
+        questions: [
+          {
+            id: 1,
+            topic: "姓名",
+            type: "填空",
+            popup: false,
+            details: [
+              {
+                id: 1,
+                time: "2021-8-21 15:06",
+                text: "xxy",
+              },
+              {
+                id: 2,
+                time: "2021-8-21 16:06",
+                text: "jyx",
+              },
+              {
+                id: 3,
+                time: "2021-8-21 17:06",
+                text: "hhy",
+              },
+              {
+                id: 4,
+                time: "2021-8-21 18:06",
+                text: "hdj",
+              },
+            ],
+          },
+          {
+            id: 2,
+            topic: "性别",
+            type: "单选",
+            popup: false,
+            details: [],
+            xData: ["M", "F"],
+            Data: [5, 20],
+          },
+          {
+            id: 3,
+            topic: "喜欢的水果",
+            type: "多选",
+            popup: false,
+            details: [],
+            xData: ["苹果", "梨", "西瓜", "草莓"],
+            Data: [13, 12, 23, 22],
+          },
+          {
+            id: 4,
+            topic: "讨厌的水果",
+            type: "多选",
+            popup: false,
+            details: [],
+            xData: [],
+            Data: [],
+          },
+          {
+            id: 5,
+            topic: "你对苹果的喜爱程度",
+            type: "评分",
+            popup: false,
+            details: [],
+            xData: [],
+            Data: [],
+          },
+          {
+            id: 6,
+            topic: "你喜欢的其他水果",
+            type: "填空",
+            popup: false,
+            details: [],
+          },
+        ],
+      },
+    };
+  },
+  methods: {
+    indexMethod(index) {
+      return index + 1;
     },
-    methods: {
-      indexMethod(index) {
-        return index + 1;
-      },
-      updateChartData(item) {
-        this.chartInfo.xData = item.xData;
-        this.chartInfo.Data = item.Data;
-      },
-      showTable(item) {
-        this.chartInfo.type = 'table';
-        this.updateChartData(item);
-      },
-      showBar(item) {
-        this.chartInfo.type = 'bar';
-        this.updateChartData(item);
-      },
-      showPie(item) {
-        this.chartInfo.type = 'pie';
-        this.updateChartData(item);
-      },
-      showLine(item) {
-        this.chartInfo.type = 'line';
-        this.updateChartData(item);
-      },
-      showLoop(item) {
-        this.chartInfo.type = 'loop';
-        this.updateChartData(item);
-      }
-    }
-  }
+    updateChartData(item) {
+      this.chartInfo.xData = item.xData;
+      this.chartInfo.Data = item.Data;
+    },
+    showTable(item) {
+      this.chartInfo.type = "table";
+      this.updateChartData(item);
+    },
+    showBar(item) {
+      this.chartInfo.type = "bar";
+      this.updateChartData(item);
+    },
+    showPie(item) {
+      this.chartInfo.type = "pie";
+      this.updateChartData(item);
+    },
+    showLine(item) {
+      this.chartInfo.type = "line";
+      this.updateChartData(item);
+    },
+    showLoop(item) {
+      this.chartInfo.type = "loop";
+      this.updateChartData(item);
+    },
+  },
+};
 </script>
 
 <style scoped>
@@ -215,12 +216,11 @@
   padding-right: 40px;
 }
 
-.qHead h4{
+.qHead h4 {
   display: inline;
 }
 
 .content {
-
 }
 
 .chart {
@@ -242,6 +242,5 @@
 }
 
 .none {
-
 }
 </style>
