@@ -9,4 +9,9 @@ export default [
     name: "manageQuestionnire",
     component: () => import("../../views/manageQuestionnire.vue"),
   },
+  {
+    path: "/resultAnalysis",
+    name: "ResultAnalysis",
+    component: () => import("../../views/ResultAnalysis"),
+  }
 ];

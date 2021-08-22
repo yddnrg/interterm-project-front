@@ -193,8 +193,7 @@
 }
 
 .container {
-    padding: 100px;
-    padding-top: 60px;
+    padding: 60px 100px 80px;
     height: 100%;
 }
 
