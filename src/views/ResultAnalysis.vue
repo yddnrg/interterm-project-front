@@ -173,7 +173,7 @@
 <style scoped>
 .nav {
   background-color: #ffffff;
-  margin: 60px 200px 0;
+  margin: 50px 200px 0;
   padding-bottom: 60px;
   height: 100%;
 }

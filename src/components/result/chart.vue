@@ -72,7 +72,7 @@ export default {
           tooltip: {},
           series: [
             {
-              radius: "55%",
+              radius: "70%",
               //   这行注释取消就是南丁格尔玫瑰图
             //   roseType: "angle",
               type: "pie",
@@ -125,7 +125,7 @@ export default {
           tooltip: {},
           series: [
             {
-              radius: ["30%", "45%"],
+              radius: ["40%", "70%"],
               //   这行注释取消就是南丁格尔玫瑰图
             //   roseType: "angle",
               type: "pie",
