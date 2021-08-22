@@ -34,8 +34,9 @@
               </div>
               <div v-else>
                 <div class="chart">
-                  <chartTable :chartInfo="item" v-if="item.showType == 'table'"></chartTable>
-                  <chart :chartInfo="item" v-else></chart>
+                  <chartTable :chartInfo="item" v-if="item.showType === 'table'"></chartTable>
+                  <chart :chartInfo="item" v-else-if="item.Data.isEmpty"></chart>
+                  <el-empty v-else style="height: 170px" :image-size="90"></el-empty>
                 </div>
                 <div class="chart_type">
                   <el-button plain round size="small" style="width: 80px" @click="item.showType = 'table'">表格</el-button>
@@ -78,11 +79,6 @@
     components: { chart, chartTable },
     data () {
       return {
-        chartInfo: {
-          type: 'loop',
-          xData: ["A", "B"],
-          Data: [12, 14]
-        },
         questionnaire: {
           title: '关于水果偏好的调查',
           questions: [
@@ -141,7 +137,8 @@
               popup: false,
               details: [],
               xData: [],
-              Data: []
+              Data: [],
+              showType: 'table'
             },
             {
               id: 5,
@@ -150,7 +147,8 @@
               popup: false,
               details: [],
               xData: [],
-              Data: []
+              Data: [],
+              showType: 'table'
             },
             {
               id: 6,
@@ -167,30 +165,6 @@
       indexMethod(index) {
         return index + 1;
       },
-      updateChartData(item) {
-        this.chartInfo.xData = item.xData;
-        this.chartInfo.Data = item.Data;
-      },
-      showTable(item) {
-        this.chartInfo.type = 'table';
-        this.updateChartData(item);
-      },
-      showBar(item) {
-        this.chartInfo.type = 'bar';
-        this.updateChartData(item);
-      },
-      showPie(item) {
-        this.chartInfo.type = 'pie';
-        this.updateChartData(item);
-      },
-      showLine(item) {
-        this.chartInfo.type = 'line';
-        this.updateChartData(item);
-      },
-      showLoop(item) {
-        this.chartInfo.type = 'loop';
-        this.updateChartData(item);
-      }
     }
   }
 </script>
@@ -233,9 +207,8 @@
   border-style: solid;
   border-color: #d8d8d8;
   border-width: 2px;
-  height: 300px;
-}
 
+}
 
 .chart_type {
   width: 60%;

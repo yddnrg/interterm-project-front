@@ -1,5 +1,7 @@
 <template>
-  <el-table :data="tableInfo" stripe style="width: 800px">
+  <el-table :data="tableInfo"
+            show-summary sum-text="本题有效填写人次"
+            style="width: 80%;margin-left: 10%;height: 90%;margin-top: 20px;margin-bottom: 40px">
     <el-table-column align="center" prop="name" label="选项" width="200"> </el-table-column>
     <el-table-column align="center" prop="num" label="人数" width="150"> </el-table-column>
     <el-table-column align="center" prop="per" label="比例">
