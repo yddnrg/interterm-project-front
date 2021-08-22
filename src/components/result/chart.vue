@@ -33,7 +33,7 @@ export default {
           yAxis: {},
           series: [
             {
-              type: this.chartInfo.type,
+              type: "bar",
               data: this.chartInfo.Data,
               itemStyle: {
                 normal: {
@@ -65,15 +65,14 @@ export default {
         for (var i = 0; i < this.chartInfo.xData.length; i++) {
           tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xData[i] };
         }
-        console.log(tmp);
         this.chart.setOption({
           tooltip: {},
           series: [
             {
               radius: "55%",
               //   这行注释取消就是南丁格尔玫瑰图
-              //   roseType: "angle",
-              type: this.chartInfo.type,
+              // roseType: "angle",
+              type: "pie",
               data: tmp,
             },
           ],
@@ -119,7 +118,6 @@ export default {
         for (var i = 0; i < this.chartInfo.xData.length; i++) {
           tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xData[i] };
         }
-        console.log(tmp);
         this.chart.setOption({
           tooltip: {},
           series: [
