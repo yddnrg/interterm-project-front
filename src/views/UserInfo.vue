@@ -194,6 +194,7 @@
 
 .container {
     padding: 100px;
+    padding-top: 60px;
     height: 100%;
 }
 
@@ -201,6 +202,7 @@
     width: 300px;
     height: 540px;
     background-color: #FFFFFF;
+    padding-left: 100px;
 }
 
 .avatar {
