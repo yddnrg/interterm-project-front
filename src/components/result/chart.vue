@@ -18,15 +18,9 @@ export default {
   },
   mounted() {
     this.init();
-<<<<<<< HEAD
-    window.onresize = function () {
-      Echarts.resize()
-    }
-=======
     window.onresize = function() {
       Echarts.resize();
     };
->>>>>>> zky
   },
   methods: {
     init() {
