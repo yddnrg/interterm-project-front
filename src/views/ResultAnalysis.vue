@@ -185,7 +185,7 @@
 .head h1 {
   padding-top: 40px;
   text-align: center;
-  color: #1e53f4;
+  color: #409EFF;
 }
 
 .main {

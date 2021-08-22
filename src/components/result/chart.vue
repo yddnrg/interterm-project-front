@@ -18,9 +18,9 @@ export default {
   },
   mounted() {
     this.init();
-    window.onresize = function () {
-      Echarts.resize()
-    }
+    window.onresize = function() {
+      Echarts.resize();
+    };
   },
   methods: {
     init() {
@@ -74,7 +74,7 @@ export default {
             {
               radius: "55%",
               //   这行注释取消就是南丁格尔玫瑰图
-              // roseType: "angle",
+            //   roseType: "angle",
               type: "pie",
               data: tmp,
             },
@@ -127,13 +127,25 @@ export default {
             {
               radius: ["30%", "45%"],
               //   这行注释取消就是南丁格尔玫瑰图
-              //   roseType: "angle",
+            //   roseType: "angle",
               type: "pie",
               data: tmp,
             },
           ],
         });
       }
+    },
+  },
+  computed: {
+    chartType() {
+      return this.chartInfo.showType;
+    },
+  },
+  watch: {
+    chartType(newC, oldC) {
+      console.log(newC, oldC);
+      this.chart.dispose();
+      this.init();
     },
   },
 };
