@@ -20,6 +20,10 @@
             <i class="el-icon-delete"></i>
             <span slot="title">回收站</span>
           </el-menu-item>
+          <el-menu-item index="/userInfo" @click.native="userInfo">
+            <i class="el-icon-message"></i>
+            <span slot="title">个人信息</span>
+          </el-menu-item>
         </el-menu>
       </el-aside>
       <el-main class="main">
@@ -65,6 +69,11 @@ export default {
         path: "/manage",
       });
     },
+    userInfo() {
+      this.$router.push({
+        path: "/userInfo"
+      });
+    }
   },
 };
 </script>

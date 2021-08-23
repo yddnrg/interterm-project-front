@@ -202,36 +202,14 @@ export default {
           this.jsonExcel = Response.data.data;
         }
       });
+
+    var url=location.href;
+    this.qid = url.split("=")[1];
   },
   data() {
     return {
       dialogPdfVisible: false,
-      jsonExcel: [],
-    //   {
-    //     jsonField: {
-    //       序号: 'id',
-    //       时间: 'time',
-    //       第一题: 'q1',
-    //       第二题: 'q2',
-    //       第三题: 'q3',
-    //     },
-    //     jsonData: [
-    //       {
-    //         id: 1,
-    //         time: "2021",
-    //         q1: "a",
-    //         q2: "bc",
-    //         q3: "d",
-    //       },
-    //       {
-    //         id: 2,
-    //         time: "2021",
-    //         q1: "b",
-    //         q2: "acd",
-    //         q3: "c",
-    //       },
-    //     ],
-    //   },
+      qid: '',
       questionnaire: [],
       //   {
       //     id: "q01",
