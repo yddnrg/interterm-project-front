@@ -15,11 +15,6 @@ export default [
     component: () => import("../../views/account/User.vue"),
     children: [
       {
-        path: "/manage",
-        name: "Manage",
-        component: () => import("../../views/form/manage/Manage.vue"),
-      },
-      {
         path: "/recycle",
         name: "recycle",
         component: () => import("../../views/form/recycle/Recycle.vue"),
@@ -30,5 +25,10 @@ export default [
     path: '/userinfo',
     name: 'UserInfo',
     component: () => import('../../views/account/UserInfo.vue')
+  },
+  {
+    path: "/manage",
+    name: "Manage",
+    component: () => import("../../views/form/manage/Manage.vue"),
   },
 ];

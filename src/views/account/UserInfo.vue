@@ -63,12 +63,12 @@
     export default {
         name: "UserInfo",
         mounted() {
-            this.$axios.get('/userInfo').then((response) => {
+            this.$axios.get('/api/my_info').then((response) => {
                 console.log(response.data);
-                this.userID = response.data.userID;
-                this.userName = response.data.userName;
-                this.userPassword = response.data.userPassword;
-                this.userEmail = response.data.email;
+                this.userID = response.data.data.user.userID;
+                this.userName = response.data.data.user.userName;
+                this.userPassword = response.data.data.user.userPassword;
+                this.userEmail = response.data.data.user.email;
             })
         },
         data () {
@@ -101,7 +101,7 @@
                         message: '修改成功！'
                     });
                     this.userName = value;
-                    this.$axios.post('/userInfo', {
+                    this.$axios.post('/api/change_name', {
                         name: value,
                     })
                 }).catch(() => {
@@ -113,19 +113,19 @@
             },
             changePsd: function () {
                 if (this.oldPsd !== '' && this.newPsd !== '' && this.againPsd !== '') {
-                    this.$axios.get('/userInfo', {
+                    this.$axios.post('/api/change_password', {
                        old_password: this.oldPsd,
                        new_password: this.newPsd,
                        re_new_password: this.againPsd,
                     }).then((response) => {
                         console.log(response.data);
-                        if (response.data === '修改成功') {
+                        if (response.data.msg === '修改密码成功') {
                             this.$message ({ type: 'success', message: '修改成功'});
                             this.userPassword = this.newPsd;
                             this.oldPsd = this.newPsd = this.againPsd = '';
                             this.popup = false;
                         } else {
-                            this.$message ({ type: 'info', message: response.data});
+                            this.$message ({ type: 'info', message: response.data.msg});
                             this.newPsd = this.againPsd = '';
                         }
                     });

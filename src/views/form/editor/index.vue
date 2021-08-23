@@ -105,12 +105,22 @@
         </el-row>
       </el-scrollbar>
     </div>
+            <right-panel
+            v-if="activeData"
+            :active-data="activeData"
+            :form-conf="formConf"
+            :show-field="!!drawingList.length"
+            @tag-change="tagChange"
+            @data-change="updateProjectItemInfo"
+        />
+    </div>
   </div>
 </template>
 
 <script>
 import draggable from "vuedraggable";
 import { debounce } from "throttle-debounce";
+import RightPanel from './RightPanel'
 
 import {
   formConf,
@@ -131,6 +141,7 @@ let idGlobal;
 export default {
   components: {
     draggable,
+    RightPanel,
     DraggableItem,
   },
   data() {
@@ -331,7 +342,7 @@ export default {
           params.afterPosition = 0;
         }
         this.$axios.post("/api/questionnaire/sort", params).then((res) => {
-          this.drawingList[obj.newIndex].sort = res.data.sort;
+          this.drawingList[obj.newIndex].sort = res.data.data.sort;
         });
       }
     },

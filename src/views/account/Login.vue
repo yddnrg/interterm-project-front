@@ -102,6 +102,7 @@ export default {
           password: this.loginForm.password,
         })
         .then((Response) => {
+          console.log(Response)
           if (Response.data.status === 0) {
             this.$message.success("登录成功");
             this.$router.push("/user/home");

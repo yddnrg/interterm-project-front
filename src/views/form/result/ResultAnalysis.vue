@@ -117,10 +117,10 @@ export default {
   components: { chart, chartTable },
   directives: { print },
   mounted() {
-    // this.$axios.get('',{
-    //     params:{
-    //     }
-    // })
+    this.$axios.get('/api/questionnaire/recycle',{
+        params:{
+        }
+    })
   },
   data() {
     return {

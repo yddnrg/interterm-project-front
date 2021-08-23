@@ -233,6 +233,30 @@ export const selectComponents = [
         'value-format': 'yyyy-MM-dd',
         readonly: false
     },
+    {
+        typeId: 'RATE',
+        __config__: {
+            label: '评分',
+            tag: 'el-rate',
+            tagIcon: 'rate',
+            defaultValue: 0,
+            span: 24,
+            showLabel: true,
+            showRegList: false,
+            labelWidth: null,
+            layout: 'colFormItem',
+            required: true,
+            regList: [],
+            changeTag: true,
+            document: 'https://element.eleme.cn/#/zh-CN/component/rate'
+        },
+        style: {},
+        max: 5,
+        'allow-half': false,
+        'show-text': false,
+        'show-score': false,
+        disabled: false
+    },
 ]
 
 // 个人信息组件
