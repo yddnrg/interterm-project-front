@@ -8,12 +8,13 @@
         <div>
           <el-divider></el-divider>
           <div class="qHead">
-            <h4>第{{ item.id }}题：</h4>
-            {{ item.topic }} [{{ item.type }}题]<br />
+            <div v-if="item.isRequired" style="display: inline"><span style="color: red;">*</span></div>
+            <h4>第{{ item.id }}题：</h4>{{ item.topic }} [{{ item.type }}题]
+            <br />
           </div>
           <div class="content">
             <div v-if="item.type === '填空'">
-              <h5 style="display: inline;padding-right: 60px">本题作答人数: {{item.Data}}</h5>
+              <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{item.num}}</h5>
               <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
 
               <el-dialog :visible.sync="item.popup" width="70%">
@@ -107,9 +108,11 @@
 <script>
 import chart from "../components/result/chart.vue";
 import chartTable from "../components/result/resultTable.vue";
+import print from 'vue-print-nb';
 export default {
   name: "ResultAnalysis",
   components: { chart, chartTable },
+  directives: { print },
   mounted() {
     // this.$axios.get('',{
     //     params:{
@@ -128,6 +131,7 @@ export default {
             type: "填空",
             popup: false,
             num: 4,
+            isRequired: true,
             details: [
               {
                 id: 1,
@@ -157,6 +161,7 @@ export default {
             type: "单选",
             popup: false,
             num: 25,
+            isRequired: true,
             details: [
               {
                 id: 1,
@@ -180,6 +185,7 @@ export default {
             popup: false,
             details: [],
             num: 25,
+            isRequired: true,
             xData: ["苹果", "梨", "西瓜", "草莓"],
             Data: [13, 12, 23, 22],
             showType: "table",
@@ -190,6 +196,8 @@ export default {
             type: "多选",
             popup: false,
             details: [],
+            num: 0,
+            isRequired: true,
             xData: [],
             Data: [],
             showType: "table",
@@ -200,6 +208,8 @@ export default {
             type: "评分",
             popup: false,
             details: [],
+            num: [],
+            isRequired: true,
             xData: [],
             Data: [],
             showType: "table",
@@ -210,6 +220,8 @@ export default {
             type: "填空",
             popup: false,
             details: [],
+            num: 0,
+            isRequired: false,
           },
         ],
       },
@@ -227,7 +239,7 @@ export default {
 .nav {
   background-color: #ffffff;
   margin: 50px 200px 0;
-  padding-bottom: 60px;
+  padding-bottom: 15px;
   height: 100%;
 }
 

@@ -11,6 +11,7 @@
         <div v-for="item in questions">
           <el-divider></el-divider>
           <div class="qHead">
+            <div v-if="item.isRequired" style="display: inline"><span style="color: red;">*</span></div>
             <h4>第{{ item.id }}题：</h4>
             {{ item.topic }} [{{ item.type }}题]<br />
           </div>
@@ -55,37 +56,43 @@
             id: 1,
             topic: '姓名',
             type: '填空',
-            text: 'jyx'
+            text: 'jyx',
+            isRequired: true,
           },
           {
             id: 2,
             topic: '性别',
             type: '单选',
-            text: 'F'
+            text: 'F',
+            isRequired: true,
           },
           {
             id: 3,
             topic: '喜欢的水果',
             type: '多选',
-            text: '西瓜 草莓'
+            text: '西瓜 草莓',
+            isRequired: true,
           },
           {
             id: 4,
             topic: '讨厌的水果',
             type: '多选',
-            text: '苹果'
+            text: '苹果',
+            isRequired: true,
           },
           {
             id: 5,
             topic: '你对苹果的喜爱程度',
             type: '评分',
-            text: '2'
+            text: '2',
+            isRequired: true,
           },
           {
             id: 6,
             topic: '你喜欢的其他水果',
             type: '填空',
-            text: '车厘子'
+            text: '车厘子',
+            isRequired: false,
           }
         ],
       }
