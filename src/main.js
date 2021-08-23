@@ -30,6 +30,14 @@ import "echarts/lib/component/title";
 import { LineChart } from "echarts/charts";
 echarts.use([LineChart]);
 
+//pdf
+import vueToPdf from 'vue-to-pdf';
+ 
+Vue.use(vueToPdf);
+
+import htmlToPdf from "./components/result/htmlToPdf";
+Vue.use(htmlToPdf)
+
 new Vue({
   router,
   store,

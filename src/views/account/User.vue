@@ -1,6 +1,6 @@
 <template>
   <div class="user">
-    <el-container>
+    <el-container class="container">
       <el-aside width="150px" class="leftMenu">
         <el-menu
           default-active="/editor"
@@ -23,7 +23,7 @@
           </el-menu-item>
         </el-menu>
       </el-aside>
-      <el-main class="rightContect">
+      <el-main class="main">
         <router-view></router-view>
       </el-main>
     </el-container>
@@ -69,3 +69,23 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.user {
+
+}
+
+.container {
+    padding: 60px 100px 80px;
+    height: 100%;
+}
+
+.main {
+  background-color: #E4E7ED;
+  margin-left: 30px;
+}
+
+.none {
+
+}
+</style>
