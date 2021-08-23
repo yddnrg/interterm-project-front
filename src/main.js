@@ -31,12 +31,14 @@ import { LineChart } from "echarts/charts";
 echarts.use([LineChart]);
 
 //pdf
-import vueToPdf from 'vue-to-pdf';
- 
+import vueToPdf from "vue-to-pdf";
 Vue.use(vueToPdf);
-
 import htmlToPdf from "./components/result/htmlToPdf";
-Vue.use(htmlToPdf)
+Vue.use(htmlToPdf);
+
+//excel
+import JsonExcel from "vue-json-excel";
+Vue.component("downloadExcel", JsonExcel);
 
 new Vue({
   router,

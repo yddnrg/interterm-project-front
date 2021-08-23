@@ -100,11 +100,18 @@
       <div style="margin-bottom:50px">
         <!-- <el-button type="primary" round @click="getPdf('test')">导出为pdf</el-button> -->
         <div class="resultExportButton">
-          <el-button type="primary" style="width:200px;height:40px" round @click="dialogPdfVisible = true">导出为pdf</el-button>
+          <div style="text-align:center">
+            <el-button type="primary" style="width:180px;height:40px" round @click="dialogPdfVisible = true">导出为pdf</el-button>
+          </div>
+          <div style="text-align:center">
+            <download-excel class="export-excel-wrapper" :data="jsonExcel.field44" :fields="jsonExcel.field43" header="问卷统计结果" name="问卷数据.xls">
+              <el-button type="success" style="width:180px;height:40px" round>导出EXCEL</el-button>
+            </download-excel>
+          </div>
         </div>
 
         <!-- pdf 预览 -->
-        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="80%">
+        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="80%" center="true">
           <div class="dialogPdf">
             <div class="pdfPreview" id="pdfDom">
               <div class="head">
@@ -157,7 +164,7 @@
 <script>
 import chart from "../../../components/result/chart.vue";
 import chartTable from "../../../components/result/resultTable.vue";
-import print from 'vue-print-nb';
+import print from "vue-print-nb";
 export default {
   name: "ResultAnalysis",
   components: { chart, chartTable },
@@ -180,10 +187,51 @@ export default {
           console.log(this.questionnaire)
         }
       });
+      this.$axios
+      .post("/api/questionnaire/trans_excel", {
+        // questionnaireID: this.$route.params.qid,
+        questionnaireID: 1,
+      })
+      .then((Response) => {
+        if (Response.data.status != 0) {
+          this.$message({
+            message: Response.data.statusInfo.msg,
+            type: "error",
+          });
+        } else {
+          this.jsonExcel = Response.data.data;
+        }
+      });
   },
   data() {
     return {
       dialogPdfVisible: false,
+      jsonExcel: [],
+    //   {
+    //     jsonField: {
+    //       序号: 'id',
+    //       时间: 'time',
+    //       第一题: 'q1',
+    //       第二题: 'q2',
+    //       第三题: 'q3',
+    //     },
+    //     jsonData: [
+    //       {
+    //         id: 1,
+    //         time: "2021",
+    //         q1: "a",
+    //         q2: "bc",
+    //         q3: "d",
+    //       },
+    //       {
+    //         id: 2,
+    //         time: "2021",
+    //         q1: "b",
+    //         q2: "acd",
+    //         q3: "c",
+    //       },
+    //     ],
+    //   },
       questionnaire: [],
       //   {
       //     id: "q01",
@@ -349,7 +397,10 @@ export default {
 
 .resultExportButton {
   margin-top: 50px;
-  text-align: center;
+  margin-left: 30%;
+  margin-right: 30%;
+  display: flex;
+  justify-content: space-between;
 }
 
 .resultWarn {
