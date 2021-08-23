@@ -4,7 +4,6 @@ import VueRouter from "vue-router";
 
 import accountRouters from "./moudules/AccountRouters";
 import homeRouters from "./moudules/HomeRouters.js";
-import userRouters from './moudules/UserRouters.js'
 import QuestionnireRouters from './moudules/QuestionnireRouters'
 
 Vue.use(VueRouter);
@@ -13,8 +12,7 @@ Vue.use(VueRouter);
 const routes = [
   ...homeRouters,
   ...accountRouters,
-  ...userRouters,
-  ...QuestionnireRouters
+  ...QuestionnireRouters,
 ]
 
 const router = new VueRouter({

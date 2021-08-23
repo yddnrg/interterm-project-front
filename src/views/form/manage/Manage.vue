@@ -166,9 +166,8 @@ export default {
     },
 
     toEdit (item) {
-      //this.$router.push("/edit");
       var param = item.ID;
-      var myurl = "/edit" + "?" + "qid=" + param;
+      var myurl = "/editor" + "?" + "qid=" + param;
       window.location.assign(myurl);
     },
     toSend (item) {

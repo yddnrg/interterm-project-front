@@ -48,8 +48,6 @@
             >立即注册</el-link
           >
         </el-tab-pane>
-        <el-tab-pane v-if="enableWx" label="微信扫码登录" name="wx">
-        </el-tab-pane>
       </el-tabs>
       <register v-else @success="registerSuccessHandle" />
       <p class="desc">
@@ -104,9 +102,10 @@ export default {
           password: this.loginForm.password,
         })
         .then((Response) => {
+          console.log(Response)
           if (Response.data.status === 0) {
             this.$message.success("登录成功");
-            this.$router.push("");
+            this.$router.push("/user/home");
           } else {
             this.$message.warning(Response.data.msg);
           }

@@ -40,7 +40,7 @@
           </el-form-item>
           <el-form-item label="" prop="code">
             <el-input
-              v-model="registerForm.code"
+              v-model="registerForm.verificationCode"
               autocomplete="off"
               class="code-input"
               maxlength="6"
@@ -60,13 +60,12 @@
           <el-form-item>
             <el-button class="width-full" type="primary" @click="registerHandle"
               >确定</el-button
-            >
+            ><el-link class="link-btn" @click="backLogin">返回登录页面</el-link>
           </el-form-item>
         </el-form>
       </el-tab-pane>
       <el-tab-pane label="手机号注册" name="regPhone"> </el-tab-pane>
     </el-tabs>
-    <el-link class="link-btn" @click="backLogin">返回登录页面</el-link>
   </div>
 </template>
 <script>
@@ -81,7 +80,7 @@ export default {
         password: "",
         re_password: "",
         email: "",
-        code: "",
+        verificationCode: "",
       },
       rules: {
         username: [
@@ -92,7 +91,9 @@ export default {
           { required: true, message: "请再次输入密码", trigger: "blur" },
         ],
         email: [{ required: true, message: "请输入邮箱", trigger: "blur" }],
-        code: [{ required: true, message: "请输入验证码", trigger: "blur" }],
+        verificationCode: [
+          { required: true, message: "请输入验证码", trigger: "blur" },
+        ],
       },
       emailValidateCodeBtn: false,
       emailValidateCodeBtnText: "发送验证码",
@@ -146,7 +147,7 @@ export default {
         .then((Response) => {
           if (Response.data.status === 0) {
             this.$message.success("注册成功");
-            this.backLogin()
+            this.backLogin();
           } else {
             this.$message.warning(Response.data.msg);
           }
@@ -180,5 +181,6 @@ export default {
 .link-btn {
   font-size: 12px !important;
   line-height: 39px;
+  margin-left: 44%;
 }
 </style>
