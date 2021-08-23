@@ -109,8 +109,8 @@
 </template>
 
 <script>
-import chart from "../components/result/chart.vue";
-import chartTable from "../components/result/resultTable.vue";
+import chart from "../../../components/result/chart.vue";
+import chartTable from "../../../components/result/resultTable.vue";
 import print from 'vue-print-nb';
 export default {
   name: "ResultAnalysis",
