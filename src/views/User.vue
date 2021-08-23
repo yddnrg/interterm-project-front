@@ -32,10 +32,12 @@
         <router-view></router-view>
       </el-main>
     </el-container>
+    <el-button @click="createBlankTemplate">新建</el-button>
   </div>
 </template>
 
 <script>
+import { formConf } from "@/components/generator/config";
 export default {
   methods: {
     handleOpen(key, keyPath) {
@@ -46,6 +48,21 @@ export default {
     },
     goTo(path) {
       this.$router.replace(path);
+    },
+    createBlankTemplate() {
+      this.$axios
+        .post("/api/createQuestionnaire", {
+          questionnaireType: 0,
+          description: formConf.description,
+          title: formConf.title,
+        })
+        .then((res) => {
+          console.log(res.data.data.Questionnaire);
+          this.$router.push({
+            path: "/editor",
+            query: { key: res.data.data.Questionnaire.questionnaireID },
+          });
+        });
     },
   },
 };

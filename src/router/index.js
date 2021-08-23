@@ -6,6 +6,7 @@ import accountRouters from "./moudules/AccountRouters";
 import homeRouters from "./moudules/HomeRouters.js";
 import userRouters from './moudules/UserRouters.js'
 import QuestionnireRouters from './moudules/QuestionnireRouters'
+import Form from './moudules/Form'
 
 Vue.use(VueRouter);
 
@@ -14,7 +15,8 @@ const routes = [
   ...homeRouters,
   ...accountRouters,
   ...userRouters,
-  ...QuestionnireRouters
+  ...QuestionnireRouters,
+  ...Form
 ]
 
 const router = new VueRouter({

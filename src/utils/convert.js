@@ -23,7 +23,7 @@ export function formItemConvertData(item, projectKey) {
         'defaultValue': item.__config__.defaultValue,
         'required': item.__config__.required,
         'placeholder': item.placeholder,
-        'regList': item.__config__.regList,
+        'regList': JSON.stringify(item.__config__.regList),
         'showLabel': item.__config__.showLabel,
         'span': item.__config__.span,
         'displayType': item.__config__.displayType,
@@ -36,7 +36,7 @@ export function formItemConvertData(item, projectKey) {
             let value = _.get(item, param[key])
             _.set(expand, key, value)
         })
-        _.set(data, 'expand', expand)
+        _.set(data, 'expand', JSON.stringify(expand))
     }
     return data
 }
@@ -49,6 +49,7 @@ let typeMap = new Map()
  * @param data
  */
 export function dbDataConvertForItemJson(data) {
+    console.log(data)
     let {required, placeholder} = data
     if (required && !placeholder) { // 必填项目验证未填默认提示语
         data.placeholder = '此题为必填项目'
@@ -59,24 +60,25 @@ export function dbDataConvertForItemJson(data) {
             typeMap.set(item.typeId, item)
         })
     }
-    const defaultJsonItem = typeMap.get(data.type)
+    const defaultJsonItem = typeMap.get(data.questionType)
     let jsonItem = _.cloneDeep(defaultJsonItem)
-    let param = dataParams[data.type]
+    let param = dataParams[data.questionType]
+    let expandTmp = JSON.parse(data.expand)
     if (param) {
         Object.keys(param).forEach(key => {
             let value = _.get(data.expand, key)
             _.set(jsonItem, param[key], value)
         })
     }
-    jsonItem.dId = data.id
-    jsonItem.sort = data.sort
-    jsonItem.typeId = data.type
+    jsonItem.dId = data.questionID
+    jsonItem.sort = data.questionSort
+    jsonItem.typeId = data.questionType
     jsonItem.displayType = data.displayType
     jsonItem.__config__.span = data.span
     jsonItem.__config__.formId = data.formItemId
     jsonItem.__config__.label = data.label
     jsonItem.__config__.required = data.required
-    jsonItem.__config__.regList = data.regList
+    jsonItem.__config__.regList = JSON.parse(data.regList)
     jsonItem.__config__.showLabel = data.showLabel
     if (data.defaultValue) {
         if (data.defaultValue.json) {

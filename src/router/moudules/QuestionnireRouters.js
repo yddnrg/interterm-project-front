@@ -10,8 +10,8 @@ export default [
     component: () => import("../../views/manageQuestionnire.vue"),
   },
   {
-    path: "/test",
-    name: "Test",
-    component: () => import("../../components/parser/example/Index.vue"),
-  }
+    path: "/preview",
+    name:"Preview",
+    component: () => import("../../views/form/preview/index.vue"),
+  },
 ];

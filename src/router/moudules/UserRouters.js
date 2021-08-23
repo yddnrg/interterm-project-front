@@ -6,11 +6,6 @@ export default [
     redirect:"info",
     children: [
       {
-        path: "/editor",
-        name: "Editor",
-        component: () => import("../../views/form/editor/index.vue"),
-      },
-      {
         path: "/manage",
         name: "Manage",
         component: () => import("../../views/Manage.vue"),

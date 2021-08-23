@@ -29,7 +29,6 @@
                   :label="item.__config__.label"
                   :value="item.__config__.tagIcon"
                 >
-                  <svg-icon :name="item.__config__.tagIcon" class="node-icon" />
                   <!--                    <svg-icon class="node-icon" :icon-class="item.__config__.tagIcon" />-->
                   <span>
                     {{ item.__config__.label
@@ -51,7 +50,7 @@
           <el-form-item
             v-if="
               activeData.__config__.label !== undefined &&
-              activeData.__config__.showLabel !== false
+                activeData.__config__.showLabel !== false
             "
             label="标题"
           >
@@ -104,7 +103,7 @@
           <el-form-item
             v-if="
               activeData.__config__.layout === 'rowFormItem' &&
-              activeData.gutter !== undefined
+                activeData.gutter !== undefined
             "
             label="栅格间隔"
           >
@@ -117,7 +116,7 @@
           <el-form-item
             v-if="
               activeData.__config__.layout === 'rowFormItem' &&
-              activeData.type !== undefined
+                activeData.type !== undefined
             "
             label="布局模式"
           >
@@ -165,7 +164,7 @@
           <el-form-item
             v-if="
               activeData.__vModel__ !== undefined &&
-              activeData.__config__.showDefaultValue !== false
+                activeData.__config__.showDefaultValue !== false
             "
             label="默认值"
           >
@@ -256,7 +255,7 @@
           <el-form-item
             v-if="
               activeData['icon'] !== undefined &&
-              activeData.__config__.tag === 'el-button'
+                activeData.__config__.tag === 'el-button'
             "
             label="按钮图标"
           >
@@ -389,7 +388,7 @@
           <el-form-item
             v-if="
               activeData.type !== undefined &&
-              'el-date-picker' === activeData.__config__.tag
+                'el-date-picker' === activeData.__config__.tag
             "
             label="时间类型"
           >
@@ -463,7 +462,7 @@
           <el-form-item
             v-if="
               activeData.type !== undefined &&
-              activeData.__config__.tag === 'el-button'
+                activeData.__config__.tag === 'el-button'
             "
             label="按钮类型"
           >
@@ -842,7 +841,7 @@
           <el-form-item
             v-if="
               activeData.__config__.showLabel !== undefined &&
-              activeData.__config__.labelWidth !== undefined
+                activeData.__config__.labelWidth !== undefined
             "
             label="显示标签"
           >
@@ -909,9 +908,9 @@
           <el-form-item
             v-if="
               activeData.size !== undefined &&
-              (activeData.__config__.border ||
-                activeData.__config__.tag === 'el-color-picker' ||
-                activeData.__config__.tag === 'el-button')
+                (activeData.__config__.border ||
+                  activeData.__config__.tag === 'el-color-picker' ||
+                  activeData.__config__.tag === 'el-button')
             "
             label="组件尺寸"
           >
@@ -1052,7 +1051,7 @@
           <el-form-item
             v-if="
               activeData.__config__.required !== undefined &&
-              activeData.__config__.showRequired !== false
+                activeData.__config__.showRequired !== false
             "
             label="是否必填"
           >
@@ -1070,12 +1069,6 @@
             >
               <span slot-scope="{ node, data }">
                 <span class="node-label">
-                  <svg-icon
-                    :name="
-                      data.__config__ ? data.__config__.tagIcon : data.tagIcon
-                    "
-                    class="node-icon"
-                  />
                   {{ node.label }}
                 </span>
               </span>
@@ -1085,7 +1078,7 @@
           <template
             v-if="
               Array.isArray(activeData.__config__.regList) &&
-              activeData.__config__.showRegList !== false
+                activeData.__config__.showRegList !== false
             "
           >
             <el-divider>正则校验</el-divider>
@@ -1607,7 +1600,7 @@ export default {
         );
       this.$emit("tag-change", target);
     },
-    dataChange: debounce(430, false, function (val) {
+    dataChange: debounce(430, false, function(val) {
       this.$emit("data-change", val);
     }),
     changeRenderKey() {
