@@ -1,0 +1,45 @@
+<template>
+  <div style="width:500px; height:500px" ref="chart"></div>
+</template>
+
+<script>
+//import echart
+let Echarts = require("echarts/lib/echarts");
+require("echarts/lib/chart/bar");
+
+export default {
+  props: ["chartInfo"],
+  name: "chart",
+  data() {
+    return {
+      chart: null,
+    };
+  },
+  mounted() {
+    this.init();
+  },
+  methods: {
+    init() {
+      //初始化，关联到div
+      this.chart = Echarts.init(this.$refs.chart);
+      let option = {
+        tooltip: {},
+        xAxis: {
+          data: ["衬衫", "羊毛衫", "雪纺衫", "裤子", "高跟鞋", "袜子"],
+        },
+        yAxis: {},
+        series: [
+          {
+            type: "bar",
+            data: [5, 20, 36, 10, 10, 20],
+          },
+        ],
+      };
+      //set option for chart
+      this.chart.setOption(option);
+    },
+  },
+};
+</script>
+
+<style></style>

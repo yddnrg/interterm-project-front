@@ -1,0 +1,28 @@
+<template>
+  <el-table :data="tableInfo" stripe style="width: 800px">
+    <el-table-column prop="name" label="选项" width="300"> </el-table-column>
+    <el-table-column prop="num" label="人数" width="180"> </el-table-column>
+    <el-table-column prop="per" label="比例"></el-table-column>
+  </el-table>
+</template>
+
+<script>
+export default {
+  props: ["chartInfo"],
+  name: "resultTable",
+  data() {
+      return {
+          tableInfo:[]
+      }
+  },
+  mounted() {
+    console.log(this.chartInfo);
+    let sumup = eval(this.chartInfo.Data.join("+"))
+    for(let i=0;i<this.chartInfo.xData.length;i++){
+        this.tableInfo[i] = {name:this.chartInfo.xData[i], num:this.chartInfo.Data[i], per:this.chartInfo/sumup}
+    }
+  },
+};
+</script>
+
+<style></style>

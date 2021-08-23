@@ -11,7 +11,17 @@ export default [
   },
   {
     path: "/preview",
-    name:"Preview",
+    name: "Preview",
     component: () => import("../../views/form/preview/index.vue"),
+  },
+  {
+    path: "/resultAnalysis",
+    name: "ResultAnalysis",
+    component: () => import("../../views/ResultAnalysis"),
+  },
+  {
+    path: "/result",
+    name: "Result",
+    component: () => import("../../views/Result"),
   },
 ];

@@ -19,6 +19,14 @@ Axios.defaults.baseURL = "http://localhost:8889/"; //后端url
 Axios.defaults.withCredentials = true;
 Vue.prototype.$axios = Axios;
 
+//echarts
+import * as echarts from 'echarts/core';
+import 'echarts/lib/component/tooltip'
+import "echarts/lib/component/grid";
+import "echarts/lib/component/title";
+import { LineChart } from 'echarts/charts';
+echarts.use([LineChart]);
+
 new Vue({
   router,
   store,

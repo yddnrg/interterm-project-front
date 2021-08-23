@@ -18,20 +18,19 @@
                         <tr class="tr">
                             <td>密码：</td>
                             <td>
-                                {{userPassword}}  <el-button type="text">修改密码</el-button>
-<!--                                <modal-->
-<!--                                    v-model="changePsdData.changePsdModel"-->
-<!--                                    :closable="false"-->
-<!--                                    :mask-closable="false"-->
-<!--                                    title="修改密码"-->
-<!--                                    @on-ok="changePsdOk"-->
-<!--                                    @on-cancel="changePsdCancel">-->
-<!--                                    <div>-->
-<!--                                        <p style="display: inline-block; width: 100px">原密码：</p>-->
-<!--                                        <input type="password" :maxlength="20" v-model="changePsdData.oldPsd" placeholder="请输入原密码..." style="width: 200px" @on-blur="oldPsdValid" @on-focus="oldPsdValid_focus">-->
-
-<!--                                    </div>-->
-<!--                                </modal>-->
+                                {{userPassword}}  <el-button type="text" @click="popup=true">修改密码</el-button>
+                                <el-dialog title="修改密码" :visible.sync="popup" width="30%" class="dialog" center>
+                                    <span class="span">输入旧密码</span><br/><br/>
+                                    <el-input v-model="oldPsd" show-password></el-input><br/><br/>
+                                    <span>输入新密码</span><br/><br/>
+                                    <el-input v-model="newPsd" show-password></el-input><br/><br/>
+                                    <span>再次确认密码</span><br/><br/>
+                                    <el-input v-model="againPsd" show-password></el-input><br/><br/>
+                                    <span slot="footer" class="dialog-footer">
+                                        <el-button @click="changePsdCancel">取 消</el-button>
+                                        <el-button type="primary" @click="changePsd">确 定</el-button>
+                                    </span>
+                                </el-dialog>
                             </td>
                         </tr>
                         <tr class="tr">
@@ -63,8 +62,19 @@
     import userImage from '../assets/userImage.jpeg'
     export default {
         name: "UserInfo",
+        mounted() {
+            this.$axios.get('/userInfo').then((response) => {
+                console.log(response.data);
+                this.userID = response.data.userID;
+                this.userName = response.data.userName;
+                this.userPassword = response.data.userPassword;
+                this.userEmail = response.data.email;
+            })
+        },
         data () {
             return {
+                popup: false,
+
                 userID: '*********',
                 userName: '*****',
                 userImage: userImage,
@@ -72,23 +82,10 @@
                 userPhone: '***********',
                 userWeChat: '******',
                 userPassword: '******',
-                userRePsd: '',
-                changePsdData: {
-                    changePsdModel: false,
-                    oldPsd: '',
-                    oldPsd_psdLog_noBlank: '密码不能为空',
-                    oldPsd_psdLog_noBlank_Flag: 'none',
-                    newPsd: '',
-                    newPsd_psdLog_noBlank: '密码不能为空',
-                    newPsd_psdLog_noBlank_Flag: 'none',
-                    psdLog_pattern: '密码由5-20位数字字母组成',
-                    psdLog_pattern_Flag: 'none',
-                    againNewPsd: '',
-                    againNewPsd_psdLog_noBlank: '密码不能为空',
-                    againNewPsd_psdLog_noBlank_Flag: 'none',
-                    psdLog_equality: '两次输入密码不相等',
-                    psdLog_equality_Flag: 'none'
-                }
+
+                oldPsd: '',
+                newPsd: '',
+                againPsd: '',
             }
         },
         methods: {
@@ -96,12 +93,17 @@
                 this.$prompt('输入用户名', '提示', {
                     confirmButtonText: '确定',
                     cancelButtonText: '取消',
-                }).then(({value}) => {
+                    inputPattern: /^[a-zA-Z0-9]{6,20}$/,
+                    inputErrorMessage: '用户名格式错误',
+                }).then(({ value }) => {
                     this.$message({
                         type: 'success',
                         message: '修改成功！'
+                    });
+                    this.userName = value;
+                    this.$axios.post('/userInfo', {
+                        name: value,
                     })
-                    this.$store.state.userName = value
                 }).catch(() => {
                     this.$message({
                         type: 'info',
@@ -110,77 +112,37 @@
                 });
             },
             changePsd: function () {
-                this.changePsdModel = true;
-            },
-            oldPsdValid: function () {
-                console.log(this.changePsdData.oldPsd)
-                if (this.changePsdData.oldPsd !== '') {
-                    this.changePsdData.oldPsd_psdLog_noBlank_Flag = 'none'
-                } else {
-                    this.changePsdData.oldPsd_psdLog_noBlank_Flag = 'block'
-                }
-            },
-            oldPsdValid_focus: function () {
-                this.changePsdData.oldPsd_psdLog_noBlank_Flag = 'none'
-            },
-            newPsdValid: function () {
-                console.log(this.changePsdData.newPsd)
-                if (this.changePsdData.newPsd !== '') {
-                    this.changePsdData.newPsd_psdLog_noBlank_Flag = 'none';
-                    let pattern = /^[a-zA-Z0-9]{6,20}$/;
-                    if (!pattern.test(this.changePsdData.newPsd)) {
-                        this.changePsdData.psdLog_pattern_Flag = 'block'
-                    } else {
-                        this.changePsdData.psdLog_pattern_Flag = 'none'
-                    }
-                } else {
-                    this.changePsdData.newPsd_psdLog_noBlank_Flag = 'block'
-                }
-            },
-            newPsdValid_focus: function () {
-                this.changePsdData.newPsd_psdLog_noBlank_Flag = 'none';
-                this.changePsdData.psdLog_pattern_Flag = 'none';
-            },
-            againNewPsdValid: function () {
-                console.log(this.changePsdData.againNewPsd)
-                if (this.changePsdData.againNewPsd !== '') {
-                    this.changePsdData.againNewPsd_psdLog_noBlank_Flag = 'none';
-                    if (this.changePsdData.againNewPsd !== this.changePsdData.newPsd) {
-                        this.changePsdData.psdLog_equality_Flag = 'block'
-                    } else {
-                        this.changePsdData.psdLog_equality_Flag = 'none'
-                    }
-                } else {
-                    this.changePsdData.againNewPsd_psdLog_noBlank_Flag = 'none'
-                }
-            },
-            againNewPsdValid_focus: function () {
-                this.changePsdData.againNewPsd_psdLog_noBlank_Flag = 'none';
-                this.changePsdData.psdLog_equality_Flag = 'none'
-            },
-
-            changePsdOk: function () {
-                let self = this;
-                // console.log(self.validPsd())
-                if (self.validPsd() == 1) {
-                    axios.post('#', {
-                        password: self.changePsdData.oldPsd,
-                        newPassword: self.changePsdData.newPsd
-                    }).then(function (response) {
-                        let data = response.data.data;
-                        let status = response.data.status;
-                        if (status == '0') {
-                            self.$Message.success(data);
+                if (this.oldPsd !== '' && this.newPsd !== '' && this.againPsd !== '') {
+                    this.$axios.get('/userInfo', {
+                       old_password: this.oldPsd,
+                       new_password: this.newPsd,
+                       re_new_password: this.againPsd,
+                    }).then((response) => {
+                        console.log(response.data);
+                        if (response.data === '修改成功') {
+                            this.$message ({ type: 'success', message: '修改成功'});
+                            this.userPassword = this.newPsd;
+                            this.oldPsd = this.newPsd = this.againPsd = '';
+                            this.popup = false;
+                        } else {
+                            this.$message ({ type: 'info', message: response.data});
+                            this.newPsd = this.againPsd = '';
                         }
-                    }).catch(function (error) {
-                        self.$Message.error('修改密码失败，请重新修改！');
-                    })
+                    });
                 } else {
-                    self.$Message.error('修改密码失败，请重新修改！');
+                    this.$message({
+                        type: 'info',
+                        message: '密码不能为空',
+                    })
                 }
             },
             changePsdCancel: function () {
-
+                this.$message({
+                    type: 'info',
+                    message: '取消',
+                });
+                this.oldPsd = this.newPsd = this.againPsd = '';
+                this.popup = false;
             }
         }
     }
@@ -193,7 +155,7 @@
 }
 
 .container {
-    padding: 100px;
+    padding: 60px 100px 80px;
     height: 100%;
 }
 
@@ -201,6 +163,7 @@
     width: 300px;
     height: 540px;
     background-color: #FFFFFF;
+    padding-left: 100px;
 }
 
 .avatar {
@@ -229,6 +192,14 @@ h2 {
 
 .tr {
     height: 60px;
+}
+
+.dialog {
+    padding-top: 60px;
+}
+
+.span {
+    height: 30px;
 }
 .none {
 

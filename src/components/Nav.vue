@@ -7,19 +7,8 @@
       </div>
       <el-menu :default-active="this.$route.path" id="navElMenu" class="el-menu-demo" mode="horizontal" active-text-color="#5698c3" router>
         <el-menu-item class="navMenuItem" index="/"><i class="el-icon-house"></i>首页</el-menu-item>
-        <el-menu-item class="navMenuItem" index="/newQuestionnire"><i class="el-icon-document-add"></i>新建问卷</el-menu-item>
-        <el-menu-item class="navMenuItem" index="/manageQuestionnire"><i class="el-icon-document"></i>管理问卷</el-menu-item>
-        <el-submenu class="navMenuItem" index="--" v-if="$store.state.isLogin">
-          <template slot="title"><i class="el-icon-user"></i>个人中心</template>
-          <el-menu-item index="/user">个人主页</el-menu-item>
-          <el-menu-item index="/user/modify">修改信息</el-menu-item>
-          <el-menu-item index="" @click="logout">退出系统</el-menu-item>
-        </el-submenu>
-        <el-submenu class="navMenuItem" index="--" v-else>
-          <template slot="title"><i class="el-icon-user"></i>尚未登录</template>
-          <el-menu-item index="/user">注册</el-menu-item>
-          <el-menu-item index="/login">登录</el-menu-item>
-        </el-submenu>
+        <el-menu-item class="navMenuItem" index="/userinfo" v-if="$store.state.isLogin"><i class="el-icon-user"></i>个人中心</el-menu-item>
+        <el-menu-item class="navMenuItem" index="/login" style="margin-right:30px" v-else><i class="el-icon-user"></i>尚未登录</el-menu-item>
       </el-menu>
     </div>
   </div>
@@ -55,7 +44,7 @@ export default {
   border-width: 10px;
 }
 .el-menu-item:hover {
-  background-color: #5698c3 !important;
+  background-color: #408efc !important;
   color: white !important;
   i {
     color: white;
