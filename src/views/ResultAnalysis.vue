@@ -13,6 +13,7 @@
           </div>
           <div class="content">
             <div v-if="item.type === '填空'">
+              <h5 style="display: inline;padding-right: 60px">本题作答人数: {{item.Data}}</h5>
               <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
 
               <el-dialog :visible.sync="item.popup" width="70%">
@@ -134,7 +135,9 @@
                   time: '2021-8-21 18:06',
                   text: 'hdj'
                 },
-              ]
+              ],
+              xData: [],
+              Data: [4],
             },
             {
               id: 2,
