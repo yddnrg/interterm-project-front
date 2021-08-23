@@ -178,10 +178,14 @@ export default {
           this.questionnaire = Response.data.data;
         }
       });
+
+    var url=location.href;
+    this.qid = url.split("=")[1];
   },
   data() {
     return {
       dialogPdfVisible: false,
+      qid: '',
       questionnaire: [],
       //   {
       //     id: "q01",

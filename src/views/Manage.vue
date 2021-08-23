@@ -168,18 +168,25 @@ export default {
     toEdit (item) {
       //this.$router.push("/edit");
       var param = item.ID;
-      window.location.assign("/edit");
+      var myurl = "/edit" + "?" + "qid=" + param;
+      window.location.assign(myurl);
     },
     toSend (item) {
       var param = item.ID;
-      window.location.assign("/send");
+      var myurl = "/send" + "?" + "qid=" + param;
+      window.location.assign(myurl);
     },
     toAnalysis (item) {
       var param = item.ID;
-      window.location.assign("/resultAnalysis");
+      var myurl = "/resultAnalysis" + "?" + "qid=" + param;
+      window.location.assign(myurl);
     },
+
     stopIssue (item) {
       item.isIssued = false;
+      this.$axios.post('/manage', {
+
+      })
     },
     issue (item) {
       item.isIssued = true;
