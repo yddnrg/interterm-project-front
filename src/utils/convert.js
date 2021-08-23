@@ -64,7 +64,7 @@ export function dbDataConvertForItemJson(data) {
     let expandTmp = JSON.parse(data.expand)
     if (param) {
         Object.keys(param).forEach(key => {
-            let value = _.get(data.expand, key)
+            let value = _.get(expandTmp, key)
             _.set(jsonItem, param[key], value)
         })
     }

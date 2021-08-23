@@ -260,6 +260,7 @@ export default {
     updateProjectItemInfo(val) {
       console.log("update Item");
       let data = formItemConvertData(val, this.projectKey);
+      console.log(data);
       this.$axios
         .post("/api/questionnaire/update_question", data)
         .then((res) => {
@@ -297,10 +298,9 @@ export default {
           projectKey: this.projectKey,
         })
         .then((res) => {
-          let tmp = res.data.data.questionList;
+          console.log("item info");
           console.log(res);
-          console.log(tmp);
-          this.drawingList = tmp.map((item) => dbDataConvertForItemJson(item));
+          this.drawingList = res.data.data.questionList.map((item) => dbDataConvertForItemJson(item));
         });
     },
     activeFormItem(currentItem) {
@@ -403,6 +403,30 @@ export default {
         }
       });
       this.deleteProjectItemInfo(item);
+    },
+    tagChange(newTag) {
+        newTag = this.cloneComponent(newTag)
+        const config = newTag.__config__
+        newTag.__vModel__ = this.activeData.__vModel__
+        newTag.sort = this.activeData.sort
+        config.formId = this.activeId
+        config.span = this.activeData.__config__.span
+        this.activeData.__config__.tag = config.tag
+        this.activeData.__config__.tagIcon = config.tagIcon
+        this.activeData.__config__.document = config.document
+        this.activeData.typeId = newTag.typeId
+        if (typeof this.activeData.__config__.defaultValue === typeof config.defaultValue) {
+            config.defaultValue = this.activeData.__config__.defaultValue
+        }
+        Object.keys(newTag)
+            .forEach(key => {
+                if (this.activeData[key] !== undefined) {
+                    newTag[key] = this.activeData[key]
+                }
+            })
+        this.activeData = newTag
+        this.updateProjectItemInfo(newTag)
+        this.updateDrawingList(newTag, this.drawingList)
     },
     updateDrawingList(newTag, list) {
       console.log("updateDrawingList");
