@@ -27,11 +27,11 @@
           <el-col :span="0"><div class="grid-content bg-purple">
             <el-button type="text" style="color: #A9A9A9" v-if="reverseOrder"
                        @click="changePositiveOrder">
-              时间倒序 <i class="el-icon-caret-bottom el-icon--right"></i>
+              时间倒序 <i class="el-icon-d-caret el-icon--right"></i>
             </el-button>
             <el-button type="text" style="color: #A9A9A9" v-else
                        @click="changeReverseOrder">
-              时间正序 <i class="el-icon-caret-top el-icon--right"></i>
+              时间正序 <i class="el-icon-d-caret el-icon--right"></i>
             </el-button>
           </div></el-col>
         </el-row>
@@ -63,12 +63,12 @@
                     <el-button type="text" icon="el-icon-s-promotion" @click="toSend(item)">发送问卷</el-button>
                     <el-button type="text" icon="el-icon-s-data" @click="toAnalysis(item)">分析&下载</el-button>
                   </el-col>
-                  <el-col style="float: right" :span="7">
+                  <el-col style="float: right" :span="5">
                     <el-button type="text" icon="el-icon-video-pause" style="color: #2c3e50" v-if="item.isIssued" @click="stopIssue(item)">停止</el-button>
                     <el-button type="text" icon="el-icon-video-play" style="color: #2c3e50" v-else @click="issue(item)">发布</el-button>
                     <el-button type="text" icon="el-icon-copy-document" style="color: #2c3e50" @click="qCopy(item)">复制</el-button>
                     <el-button type="text" icon="el-icon-delete" style="color: #2c3e50" @click="qDelete(item)">删除</el-button>
-                    <el-button type="text" icon="el-icon-folder" style="color: #2c3e50" @click="folder(item)">文件夹</el-button>
+<!--                    <el-button type="text" icon="el-icon-folder" style="color: #2c3e50" @click="folder(item)">文件夹</el-button>-->
                   </el-col>
                 </el-row>
               </div>
@@ -82,8 +82,18 @@
 </template>
 
 <script>
+import {deepClone} from "../../../utils";
+
 export default {
   name: 'Manage',
+  mounted () {
+
+    this.axios.get('/api/getQuestionnaires').then((response) => {
+      console.log(response.data);
+      this.questionnaires = response.data.data.user.questionnaires;
+    });
+
+  },
   data () {
     return {
       searchText: '',   // 搜索框内容
@@ -99,20 +109,21 @@ export default {
           time: '2020-12-26 17:08', // 创建时间
           isShowed: true,  // 是否显示，用于筛选，不需要后端传输，默认为true
         },
-        {
-          ID: 511242362,
-          title: '关于全国中小学生课业繁重程度的调查',
-          isIssued: false,
-          num: 0,
-          time: '2021-6-25 15:20',
-          isShowed: true,
-        },
+
         {
           ID: 155523455,
           title: '关于课余生活的调查',
           isIssued: false,
           num: 0,
           time: '2021-8-15 3:25',
+          isShowed: true,
+        },
+        {
+          ID: 511242362,
+          title: '关于全国中小学生课业繁重程度的调查',
+          isIssued: false,
+          num: 0,
+          time: '2021-6-25 15:20',
           isShowed: true,
         },
         {
@@ -151,11 +162,16 @@ export default {
     },
     changePositiveOrder () {
       this.reverseOrder = false;
+      this.questionnaires.sort(function (a,b) {
+        return a.time < b.time ? 1 : -1
+      });
       this.questionnaires = this.questionnaires.reverse();
     },
     changeReverseOrder () {
       this.reverseOrder = true;
-      this.questionnaires = this.questionnaires.reverse();
+      this.questionnaires.sort(function (a,b) {
+        return a.time < b.time ? 1 : -1
+      });
     },
 
     onSearch () {
@@ -183,24 +199,75 @@ export default {
 
     stopIssue (item) {
       item.isIssued = false;
-      this.$axios.post('/manage', {
-
+      this.$axios.post('/api/stopIssue', {
+        questionnaireID: item.ID,
+      }).then((response) => {
+        console.log(response.data);
+      }).catch((error) => {
+        console.log(error.data);
       })
     },
     issue (item) {
       item.isIssued = true;
+      this.$axios.post('/api/issue', {
+        questionnaireID: item.ID,
+      }).then((response) => {
+        console.log(response.data);
+      }).catch((error) => {
+        console.log(error.data);
+      })
     },
     qCopy (item) {
-
+      const clone = deepClone(item);
+      this.$axios.get('/api/questionnaireCopy', {
+        params: { ID: item.ID }
+      }).then((response) => {
+        console.log(response.data);
+        clone.ID = response.data.data.questionnaire.ID;
+        clone.time = response.data.data.questionnaire.createdTime;
+        clone.isIssued = false;
+        clone.num = 0;
+        this.questionnaires.push(clone);
+      });
     },
     qDelete (item) {
+      this.$confirm('是否删除该问卷?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(() => {
+        item.deleteTime = new Date().Format("yyyy-MM-dd hh:mm");
 
+        /** 该接口需要把给定ID的问卷从列表中删除，并添加进回收站的删除列表，删除时间会作为参数传入 */
+        this.$axios.post('/api/questionnaireDelete', {
+          params: {
+            ID: item.ID,
+            deleteTime: item.deleteTime,
+          }
+        }).then((response) => {
+          console.log(response.data);
+          this.questionnaires.pop(item);
+
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+        });
+
+      }).catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
     },
     folder (item) {
 
-    }
+    },
+
   },
   mounted() {
+
     var input = document.getElementById("myInput");
     input.addEventListener("keyup", function (event) {
       event.preventDefault();
@@ -208,6 +275,23 @@ export default {
         document.getElementById("myBtn").click();
       }
     });
+
+    Date.prototype.Format = function (fmt) { // author: meizz
+    var o = {
+      "M+": this.getMonth() + 1, // 月份
+      "d+": this.getDate(), // 日
+      "h+": this.getHours(), // 小时
+      "m+": this.getMinutes(), // 分
+      "s+": this.getSeconds(), // 秒
+      "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+      "S": this.getMilliseconds() // 毫秒
+    };
+    if (/(y+)/.test(fmt))
+      fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+    for (var k in o)
+      if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+        return fmt;
+    }
   }
 
 };
