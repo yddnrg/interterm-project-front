@@ -56,19 +56,6 @@
           </el-row>
           <el-row align="middle" justify="center" type="flex">
             <el-col class="form-head-desc">
-              <Tinymce
-                v-if="editDescription"
-                v-model="formConf.description"
-                placeholder="请输入表单描述"
-                @blur="editDescription = false"
-                @input="saveProjectInfo"
-              />
-              <div
-                v-else
-                class="form-name-text"
-                @click="editDescription = true"
-                v-html="formConf.description"
-              />
               <p
                 class="form-name-text"
                 contenteditable="true"
@@ -112,33 +99,21 @@
               />
             </draggable>
             <div v-show="!drawingList.length" class="empty-info">
-              <img style="width: 20%" src="@/assets/images/form-bg.png" />
-              <p>从左侧拖入或点选组件进行表单设计</p>
+              <p>从左侧拖入或点选组件进行问卷设计</p>
             </div>
           </el-form>
         </el-row>
       </el-scrollbar>
     </div>
-    <right-panel
-      v-if="activeData"
-      :active-data="activeData"
-      :form-conf="formConf"
-      :show-field="!!drawingList.length"
-      @tag-change="tagChange"
-      @data-change="updateProjectItemInfo"
-    />
   </div>
 </template>
 
 <script>
 import draggable from "vuedraggable";
 import { debounce } from "throttle-debounce";
-import RightPanel from "./RightPanel";
 
 import {
-  assistComponents,
   formConf,
-  imageComponents,
   inputComponents,
   personalInfoComponents,
   selectComponents,
@@ -156,7 +131,6 @@ let idGlobal;
 export default {
   components: {
     draggable,
-    RightPanel,
     DraggableItem,
   },
   data() {
@@ -186,14 +160,6 @@ export default {
         {
           title: "输入型组件",
           list: inputComponents,
-        },
-        {
-          title: "图片型组件",
-          list: imageComponents,
-        },
-        {
-          title: "辅助型组件",
-          list: assistComponents,
         },
         {
           title: "选择型组件",
@@ -299,7 +265,6 @@ export default {
       console.log("save Item");
       let isSuccess = false;
       let params = formItemConvertData(item, this.projectKey);
-      console.log(dbDataConvertForItemJson(params));
       let pItem = item;
       await this.$axios
         .post("/api/questionnaire/create_question", params)
@@ -308,26 +273,7 @@ export default {
           pItem.sort = res.data.data.question.sort;
           isSuccess = true;
         });
-      // 如果是分页组件 刷新所有分页的页码
-      if (item.typeId === "PAGINATION") {
-        this.updatePaginationList();
-      }
       return isSuccess;
-    },
-    updatePaginationList() {
-      console.log("update 分页组件");
-      // 页总数
-      const length = this.drawingList.filter(
-        (item) => item.typeId === "PAGINATION"
-      ).length;
-      let curr = 1;
-      this.drawingList.forEach((item, index) => {
-        if (item.typeId === "PAGINATION") {
-          item.totalPageNum = length;
-          item.currPageNum = curr++;
-          this.$set(this.drawingList, index, item);
-        }
-      });
     },
     queryProjectItems() {
       console.log("查询project内的item");
@@ -340,8 +286,6 @@ export default {
           console.log(res)
           console.log(tmp)
           this.drawingList = tmp.map((item) => dbDataConvertForItemJson(item));
-          // 更新分页
-          this.updatePaginationList();
         });
     },
     activeFormItem(currentItem) {
@@ -418,14 +362,6 @@ export default {
       }
       return item;
     },
-    empty() {
-      this.$confirm("确定要清空所有组件吗？", "提示", { type: "warning" }).then(
-        () => {
-          this.drawingList = [];
-          this.idGlobal = 100;
-        }
-      );
-    },
     drawingItemCopy(item, list) {
       console.log("组件复制");
       let clone = deepClone(item);
@@ -445,33 +381,6 @@ export default {
         }
       });
       this.deleteProjectItemInfo(item);
-    },
-    tagChange(newTag) {
-      console.log("tagChange");
-      newTag = this.cloneComponent(newTag);
-      const config = newTag.__config__;
-      newTag.__vModel__ = this.activeData.__vModel__;
-      newTag.sort = this.activeData.sort;
-      config.formId = this.activeId;
-      config.span = this.activeData.__config__.span;
-      this.activeData.__config__.tag = config.tag;
-      this.activeData.__config__.tagIcon = config.tagIcon;
-      this.activeData.__config__.document = config.document;
-      this.activeData.typeId = newTag.typeId;
-      if (
-        typeof this.activeData.__config__.defaultValue ===
-        typeof config.defaultValue
-      ) {
-        config.defaultValue = this.activeData.__config__.defaultValue;
-      }
-      Object.keys(newTag).forEach((key) => {
-        if (this.activeData[key] !== undefined) {
-          newTag[key] = this.activeData[key];
-        }
-      });
-      this.activeData = newTag;
-      this.updateProjectItemInfo(newTag);
-      this.updateDrawingList(newTag, this.drawingList);
     },
     updateDrawingList(newTag, list) {
       console.log("updateDrawingList");

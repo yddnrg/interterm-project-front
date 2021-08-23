@@ -4,8 +4,6 @@
  */
 import _ from 'lodash'
 import {
-    assistComponents,
-    imageComponents,
     inputComponents,
     personalInfoComponents,
     selectComponents
@@ -56,7 +54,7 @@ export function dbDataConvertForItemJson(data) {
     }
     if (!typeMap.size > 0) {
         // 根据类型获取默认数据
-        _.concat(inputComponents, selectComponents, imageComponents, assistComponents, personalInfoComponents).forEach(item => {
+        _.concat(inputComponents, selectComponents, personalInfoComponents).forEach(item => {
             typeMap.set(item.typeId, item)
         })
     }
@@ -118,16 +116,7 @@ const dataParams = {
         'maxRows': 'autosize.maxRows',
         'maxlength': 'maxlength'
     },
-    // 计数器
-    'NUMBER_INPUT': {
-        'min': 'min',
-        'max': 'max',
-        'maxlength': 'maxlength',
-        'step': 'step',
-        'step-strictly': 'step-strictly',
-        'precision': 'precision',
-        'controls-position': 'controls-position'
-    },
+
     // 下拉选择
     'SELECT': {
         'options': '__slot__.options',
@@ -184,28 +173,10 @@ const dataParams = {
         'multiple': 'multiple',
         'accept': 'accept'
     },
-    // 图片
-    'IMAGE': {
-        'src': 'src',
-        'alt': 'alt'
-    },
-    // 图片选择
-    'IMAGE_SELECT': {
-        'options': 'options',
-        'multiple': 'multiple'
-    },
-    // 图片轮播
-    'IMAGE_CAROUSEL': {
-        'options': '__slot__.options'
-    },
     // 文字描述
     'DESC_TEXT': {
         'color': 'color',
         'textAlign': 'textAlign'
-    },
-    // 手写签名
-    'SIGN_PAD': {
-        'color': 'color'
     },
     // 日期类型
     'DATE': {
