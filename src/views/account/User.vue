@@ -5,7 +5,6 @@
         <el-menu
           default-active="/editor"
           class="el-menu-vertical-demo"
-          :collapse="isCollapse"
           @open="handleOpen"
           @close="handleClose"
         >

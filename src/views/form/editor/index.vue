@@ -125,7 +125,6 @@ import RightPanel from './RightPanel'
 import {
   formConf,
   inputComponents,
-  personalInfoComponents,
   selectComponents,
 } from "@/components/generator/config";
 import { deepClone } from "@/utils";
@@ -164,10 +163,6 @@ export default {
       saveIdGlobalDebounce: debounce(340, saveIdGlobal),
       projectKey: "1234",
       leftComponents: [
-        {
-          title: "联系人组件",
-          list: personalInfoComponents,
-        },
         {
           title: "输入型组件",
           list: inputComponents,
@@ -271,7 +266,10 @@ export default {
       console.log("delete Item");
       let data = formItemConvertData(val, this.projectKey);
       this.$axios
-        .post("/api/questionnaire/delete_question", data)
+        .post("/api/questionnaire/delete_question", {
+          'projectKey':data.projectKey,
+          'formItemId':data.formItemId
+        })
         .then((res) => {
           console.log(res.status);
         });
