@@ -1,35 +1,81 @@
 <template>
   <div class="about">
     <el-container>
+
       <el-header class="header">
         <h2>问卷列表</h2>
-        <el-row :gutter="20" style="display: inline">
-          <el-col :span="4"><div class="grid-content bg-purple">
-            <el-input style="display: inline"
+        <el-row style="display: inline">
+          <el-col :span="3"><el-button icon="el-icon-search" type="primary" id="myBtn" @click="onSearch"></el-button></el-col>
+          <el-col :span="14">
+            <el-input id="myInput"
               placeholder="请输入问卷名进行搜索..."
-              suffix-icon="el-icon-search"
               v-model="searchText">
             </el-input>
-          </div></el-col>
-          <el-col :span="8"><div class="grid-content bg-purple">
-            <el-dropdown style="padding: 9px 20px;color: #A9A9A9">
+          </el-col>
+          <el-col :span="6"><div class="grid-content bg-purple">
+            <el-dropdown style="padding: 9px 20px;color: #A9A9A9" @command="changeScreen">
               <span class="el-dropdown-link">
-                全部<i class="el-icon-arrow-down el-icon--right"></i>
+                {{screen}}<i class="el-icon-arrow-down el-icon--right"></i>
               </span>
               <el-dropdown-menu slot="dropdown">
-                <el-dropdown-item>全部</el-dropdown-item>
-                <el-dropdown-item>已发布</el-dropdown-item>
-                <el-dropdown-item>未发布</el-dropdown-item>
+                <el-dropdown-item command="0">全部</el-dropdown-item>
+                <el-dropdown-item command="1">已发布</el-dropdown-item>
+                <el-dropdown-item command="2">未发布</el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
           </div></el-col>
-          <el-col :span="8"><div class="grid-content bg-purple">
-            <el-button type="text" style="color: #A9A9A9">时间正序</el-button>
+          <el-col :span="0"><div class="grid-content bg-purple">
+            <el-button type="text" style="color: #A9A9A9" v-if="reverseOrder"
+                       @click="changePositiveOrder">
+              时间倒序 <i class="el-icon-caret-bottom el-icon--right"></i>
+            </el-button>
+            <el-button type="text" style="color: #A9A9A9" v-else
+                       @click="changeReverseOrder">
+              时间正序 <i class="el-icon-caret-top el-icon--right"></i>
+            </el-button>
           </div></el-col>
         </el-row>
       </el-header>
+
       <el-main class="main">
-        <h3>hello</h3>
+        <div v-for="item in questionnaires" v-show="item.isShowed">
+          <div class="qMain">
+            <div class="content">
+
+              <div class="qHead">
+                <el-row style="width: 100%;">
+                  <el-col :span="10">{{item.title}}</el-col>
+                  <el-col :span="3" style="float: right;font-size:80%"><span>{{item.time}}</span></el-col>
+                  <el-col :span="2" style="float: right;font-size:80%">答卷：<span style="color: #408efc">{{item.num}}</span></el-col>
+                  <el-col :span="2" style="float: right;font-size:80%">
+                    <span v-if="item.isIssued" style="color:#409EFF">已发布</span>
+                    <span v-else style="color: #A9A9A9">未发布</span>
+                  </el-col>
+                  <el-col :span="3" style="float: right;font-size:80%">ID:{{item.ID}}</el-col>
+                </el-row>
+                <el-divider></el-divider>
+              </div>
+
+              <div class="function">
+                <el-row>
+                  <el-col :span="14">
+                    <el-button type="text" icon="el-icon-edit" @click="toEdit(item)">编辑问卷</el-button>
+                    <el-button type="text" icon="el-icon-s-promotion" @click="toSend(item)">发送问卷</el-button>
+                    <el-button type="text" icon="el-icon-s-data" @click="toAnalysis(item)">分析&下载</el-button>
+                  </el-col>
+                  <el-col style="float: right" :span="7">
+                    <el-button type="text" icon="el-icon-video-pause" style="color: #2c3e50" v-if="item.isIssued" @click="stopIssue(item)">停止</el-button>
+                    <el-button type="text" icon="el-icon-video-play" style="color: #2c3e50" v-else @click="issue(item)">发布</el-button>
+                    <el-button type="text" icon="el-icon-copy-document" style="color: #2c3e50" @click="qCopy(item)">复制</el-button>
+                    <el-button type="text" icon="el-icon-delete" style="color: #2c3e50" @click="qDelete(item)">删除</el-button>
+                    <el-button type="text" icon="el-icon-folder" style="color: #2c3e50" @click="folder(item)">文件夹</el-button>
+                  </el-col>
+                </el-row>
+              </div>
+
+            </div>
+          </div>
+        </div>
       </el-main>
     </el-container>
   </div>
@@ -40,15 +86,129 @@ export default {
   name: 'Manage',
   data () {
     return {
-      searchText: '',
+      searchText: '',   // 搜索框内容
+      screen: '全部',   // 筛选条件
+      reverseOrder: false,    // 是否为时间倒序，false表示时间正序
+      /** questionnaires传入的顺序为时间正序，即按照创建时间从古至今的顺序排列 */
+      questionnaires: [
+        {
+          ID: 422315624,  // 问卷ID
+          title: '关于生活费用的调查',  // 问卷标题
+          isIssued: true,   // 是否已发布
+          num: 4,  // 答卷数量
+          time: '2020-12-26 17:08', // 创建时间
+          isShowed: true,  // 是否显示，用于筛选，不需要后端传输，默认为true
+        },
+        {
+          ID: 511242362,
+          title: '关于全国中小学生课业繁重程度的调查',
+          isIssued: false,
+          num: 0,
+          time: '2021-6-25 15:20',
+          isShowed: true,
+        },
+        {
+          ID: 155523455,
+          title: '关于课余生活的调查',
+          isIssued: false,
+          num: 0,
+          time: '2021-8-15 3:25',
+          isShowed: true,
+        },
+        {
+          ID: 155555235,
+          title: '关于水果偏好的调查',
+          isIssued: true,
+          num: 28,
+          time: '2021-8-18 5:35',
+          isShowed: true,
+        },
+      ]
     }
+  },
+  methods: {
+    changeScreen (i) {
+      switch (i) {
+        case '0': this.screen = '全部'; this.sortAll();break;
+        case '1': this.screen = '已发布'; this.sortIsIssued();break;
+        default: this.screen = '未发布'; this.sortUnIssued();break;
+      }
+    },
+    sortAll () {
+      for (let item of this.questionnaires) {
+        item.isShowed = true;
+      }
+    },
+    sortIsIssued () {
+      for (let item of this.questionnaires) {
+        item.isShowed = item.isIssued;
+      }
+    },
+    sortUnIssued () {
+      for (let item of this.questionnaires) {
+        item.isShowed = !item.isIssued;
+      }
+    },
+    changePositiveOrder () {
+      this.reverseOrder = false;
+      this.questionnaires = this.questionnaires.reverse();
+    },
+    changeReverseOrder () {
+      this.reverseOrder = true;
+      this.questionnaires = this.questionnaires.reverse();
+    },
+
+    onSearch () {
+      for (let item of this.questionnaires) {
+        if (item.title.indexOf(this.searchText) !== -1) item.isShowed = true;
+        else item.isShowed = false;
+      }
+    },
+
+    toEdit (item) {
+      //this.$router.push("/edit");
+      var param = item.ID;
+      window.location.assign("/edit");
+    },
+    toSend (item) {
+      var param = item.ID;
+      window.location.assign("/send");
+    },
+    toAnalysis (item) {
+      var param = item.ID;
+      window.location.assign("/resultAnalysis");
+    },
+    stopIssue (item) {
+      item.isIssued = false;
+    },
+    issue (item) {
+      item.isIssued = true;
+    },
+    qCopy (item) {
+
+    },
+    qDelete (item) {
+
+    },
+    folder (item) {
+
+    }
+  },
+  mounted() {
+    var input = document.getElementById("myInput");
+    input.addEventListener("keyup", function (event) {
+      event.preventDefault();
+      if (event.keyCode == 13) {
+        document.getElementById("myBtn").click();
+      }
+    });
   }
+
 };
 </script>
 
 <style scoped>
 .header {
-  background-color: #ffffff;
 }
 
 .header h2 {
@@ -61,8 +221,30 @@ export default {
 }
 
 .main {
-  background-color: #408efc;
 }
+
+.qMain {
+  background-color: #ffffff;
+  border: 1px solid #d8d8d8;
+  border-radius: 5px;
+  height: 110px;
+  margin-bottom: 20px;
+}
+
+.content {
+  padding: 15px 18px 0;
+}
+
+.qHead {
+  height: 50px;
+  width: 98%;
+}
+
+.qHead >>> .el-divider {
+  margin: 14px 0 0;
+  background-color: #FAF0E6;
+}
+
 
 .none {
 
