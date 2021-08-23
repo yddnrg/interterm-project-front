@@ -1,7 +1,7 @@
 <template>
   <div class="user">
     <el-container class="container">
-      <el-aside width="150px" class="leftMenu">
+      <el-aside width="220px" class="leftMenu">
         <el-menu
           default-active="/editor"
           class="el-menu-vertical-demo"
@@ -72,16 +72,15 @@ export default {
 
 <style scoped>
 .user {
-
+  min-height: 676px;
 }
 
 .container {
-    padding: 60px 100px 80px;
+    padding: 40px 50px 60px;
     height: 100%;
 }
 
 .main {
-  background-color: #E4E7ED;
   margin-left: 30px;
 }
 

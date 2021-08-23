@@ -22,7 +22,7 @@ export default {
   mounted() {
     console.log(this.chartInfo);
     for (let i = 0; i < this.chartInfo.xData.length; i++) {
-      this.tableInfo[i] = { name: this.chartInfo.xData[i], num: this.chartInfo.Data[i], per: Math.round((this.chartInfo.Data[i] * 100) / this.chartInfo.num) };
+      this.tableInfo[i] = { name: this.chartInfo.xData[i], num: this.chartInfo.Data[i], per: Math.round((this.chartInfo.Data[i] * 100) / this.chartInfo.answerNumber) };
     }
   },
   methods: {
