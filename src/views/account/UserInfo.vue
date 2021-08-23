@@ -151,11 +151,11 @@
 <style scoped>
 
 .main {
-    background-color: #E4E7ED;
+    /*background-color: #E4E7ED;*/
 }
 
 .container {
-    padding: 60px 100px 80px;
+    padding: 60px 0 80px;
     height: 100%;
 }
 

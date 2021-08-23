@@ -24,12 +24,13 @@ export default [
         name: "Manage",
         component: () => import("../../views/form/manage/Manage.vue"),
       },
+      {
+        path: '/userinfo',
+        name: 'UserInfo',
+        component: () => import('../../views/account/UserInfo.vue')
+      },
     ],
   },
-  {
-    path: '/userinfo',
-    name: 'UserInfo',
-    component: () => import('../../views/account/UserInfo.vue')
-  },
+
 
 ];
