@@ -1,6 +1,6 @@
 <template>
   <div class="nav">
-    <div style="width: 100%">
+    <div style="width: 100%" id="pdfDom">
       <div class="head">
         <h1>{{ questionnaire.title }}</h1>
       </div>
@@ -93,6 +93,9 @@
             </div>
           </div>
         </div>
+      </div>
+      <div class="resultExportButton">
+        <el-button type="primary" round @click="getPdf('test')">导出为pdf</el-button>
       </div>
       <div style="margin-top:60px">
         <div class="resultWarn">
@@ -270,10 +273,16 @@ export default {
   padding-top: 10px;
 }
 
+.resultExportButton {
+  margin-top: 50px;
+  text-align: center;
+}
+
 .resultWarn {
   margin: 0 auto;
   width: 70%;
 }
+
 .router-link-active {
   text-decoration: none;
   color: #409eff;
