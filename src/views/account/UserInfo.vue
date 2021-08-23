@@ -59,7 +59,7 @@
 </template>
 
 <script>
-    import userImage from '../assets/userImage.jpeg'
+    import userImage from '../../assets/userImage.jpeg'
     export default {
         name: "UserInfo",
         mounted() {

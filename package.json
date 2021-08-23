@@ -12,6 +12,7 @@
     "echarts": "^5.1.2",
     "element-ui": "^2.15.1",
     "lodash": "^4.17.21",
+    "throttle-debounce": "^3.0.1",
     "vue": "^2.6.11",
     "vue-qr": "^2.3.0",
     "vue-router": "^3.2.0",

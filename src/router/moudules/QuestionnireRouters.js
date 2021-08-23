@@ -1,27 +1,21 @@
 export default [
   {
-    path: "/newQuestionnire",
-    name: "newQuestionnire",
-    component: () => import("../../views/newQuestionnire.vue"),
-  },
-  {
-    path: "/manageQuestionnire",
-    name: "manageQuestionnire",
-    component: () => import("../../views/manageQuestionnire.vue"),
+    path: "/editor",
+    component: () => import("../../views/form/editor/index.vue"),
   },
   {
     path: "/preview",
-    name: "Preview",
+    meta: { requireLogin: true },
     component: () => import("../../views/form/preview/index.vue"),
   },
   {
     path: "/resultAnalysis",
     name: "ResultAnalysis",
-    component: () => import("../../views/ResultAnalysis"),
+    component: () => import("../../views/form/result/ResultAnalysis.vue"),
   },
   {
     path: "/result",
     name: "Result",
-    component: () => import("../../views/Result"),
+    component: () => import("../../views/form/result/Result"),
   },
 ];

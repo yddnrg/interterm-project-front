@@ -185,7 +185,6 @@ export default {
     },
     activeId: {
       handler(val) {
-        console.log("activeId change？");
         oldActiveId = val;
       },
       immediate: true,
@@ -208,7 +207,6 @@ export default {
     },
   },
   mounted() {
-    console.log("hello");
     console.log(this.$route.query.key);
     // 复制对象 避免修改改变原始对象
     this.formConf = JSON.parse(JSON.stringify(formConf));
@@ -221,16 +219,21 @@ export default {
     this.$axios
       .post(`/api/questionnaire_info`, { qid: this.projectKey })
       .then((res) => {
-        this.formConf.title = res.data.data.title;
-        this.formConf.description = res.data.data.description;
+        console.log('questionnaire info')
+        console.log(res);
+        this.formConf.title = res.data.data.Questionnaire.title;
+        this.formConf.description = res.data.data.Questionnaire.description;
       });
     // 全局组件Id
-    this.idGlobal = 100;
-    // this.$axios
-    //   .get("/user/project/item/max-form-id", {
-    //     params: { key: this.projectKey },
-    //   })
-    //   .then((res) => {});
+
+    this.$axios
+      .post("/api/questionnaire/get_max_formItemId", {
+        projectKey: this.projectKey,
+      })
+      .then((res) => {
+        this.idGlobal = res.data.data.formItemId ? res.data.data.formItemId : 100;
+        console.log(this.idGlobal);
+      });
   },
   methods: {
     saveProjectInfo: debounce(430, true, function() {
@@ -265,6 +268,7 @@ export default {
       console.log("save Item");
       let isSuccess = false;
       let params = formItemConvertData(item, this.projectKey);
+      console.log(params);
       let pItem = item;
       await this.$axios
         .post("/api/questionnaire/create_question", params)
@@ -283,8 +287,8 @@ export default {
         })
         .then((res) => {
           let tmp = res.data.data.questionList;
-          console.log(res)
-          console.log(tmp)
+          console.log(res);
+          console.log(tmp);
           this.drawingList = tmp.map((item) => dbDataConvertForItemJson(item));
         });
     },
@@ -321,6 +325,11 @@ export default {
       params.formItemId = this.drawingList[obj.newIndex].__config__.formId;
       console.log(params);
       if (params.beforePosition || params.afterPosition) {
+        if (!params.beforePosition) {
+          params.beforePosition = 0;
+        } else if (!params.afterPosition) {
+          params.afterPosition = 0;
+        }
         this.$axios.post("/api/questionnaire/sort", params).then((res) => {
           this.drawingList[obj.newIndex].sort = res.data.sort;
         });
@@ -346,7 +355,9 @@ export default {
     createIdAndKey(item) {
       console.log("创建ItemId");
       const config = item.__config__;
+      console.log(this.idGlobal)
       config.formId = ++this.idGlobal;
+      console.log(this.idGlobal)
       config.renderKey = `${config.formId}${+new Date()}`; // 改变renderKey后可以实现强制更新组件
       if (config.layout === "colFormItem") {
         item.__vModel__ = `field${this.idGlobal}`;

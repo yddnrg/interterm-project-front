@@ -9,6 +9,8 @@ import "element-ui/lib/theme-chalk/index.css";
 
 import Axios from "axios";
 
+import _ from "lodash";
+
 Vue.config.productionTip = false;
 
 //注册element-ui
@@ -18,13 +20,14 @@ Vue.use(ElementUI);
 Axios.defaults.baseURL = "http://localhost:8889/"; //后端url
 Axios.defaults.withCredentials = true;
 Vue.prototype.$axios = Axios;
+Vue.prototype.$_ = _;
 
 //echarts
-import * as echarts from 'echarts/core';
-import 'echarts/lib/component/tooltip'
+import * as echarts from "echarts/core";
+import "echarts/lib/component/tooltip";
 import "echarts/lib/component/grid";
 import "echarts/lib/component/title";
-import { LineChart } from 'echarts/charts';
+import { LineChart } from "echarts/charts";
 echarts.use([LineChart]);
 
 new Vue({

@@ -3,28 +3,23 @@
     <el-container>
       <el-aside width="150px" class="leftMenu">
         <el-menu
-          default-active="/info"
+          default-active="/editor"
           class="el-menu-vertical-demo"
           :collapse="isCollapse"
           @open="handleOpen"
           @close="handleClose"
-          router
         >
-          <el-menu-item index="/editor">
+          <el-menu-item index="/editor" @click.native="createBlankTemplate">
             <i class="el-icon-edit"></i>
             <span slot="title">新建问卷</span>
           </el-menu-item>
-          <el-menu-item index="/manage">
+          <el-menu-item index="/manage" @click.native="manageQuestionnaire">
             <i class="el-icon-menu"></i>
             <span slot="title">管理问卷</span>
           </el-menu-item>
-          <el-menu-item index="/recycle">
+          <el-menu-item index="/recycle" @click.native="recycle">
             <i class="el-icon-delete"></i>
             <span slot="title">回收站</span>
-          </el-menu-item>
-          <el-menu-item index="/userinfo">
-            <i class="el-icon-setting"></i>
-            <span slot="title">管理个人信息</span>
           </el-menu-item>
         </el-menu>
       </el-aside>
@@ -32,7 +27,6 @@
         <router-view></router-view>
       </el-main>
     </el-container>
-    <el-button @click="createBlankTemplate">新建</el-button>
   </div>
 </template>
 
@@ -46,9 +40,6 @@ export default {
     handleClose(key, keyPath) {
       console.log(key, keyPath);
     },
-    goTo(path) {
-      this.$router.replace(path);
-    },
     createBlankTemplate() {
       this.$axios
         .post("/api/createQuestionnaire", {
@@ -57,12 +48,23 @@ export default {
           title: formConf.title,
         })
         .then((res) => {
+          console.log('create')
           console.log(res.data.data.Questionnaire);
           this.$router.push({
             path: "/editor",
             query: { key: res.data.data.Questionnaire.questionnaireID },
           });
         });
+    },
+    recycle() {
+      this.$router.push({
+        path: "/recycle",
+      });
+    },
+    manageQuestionnaire() {
+      this.$router.push({
+        path: "/manage",
+      });
     },
   },
 };
