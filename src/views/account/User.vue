@@ -5,7 +5,6 @@
         <el-menu
           default-active="/editor"
           class="el-menu-vertical-demo"
-          :collapse="isCollapse"
           @open="handleOpen"
           @close="handleClose"
         >
@@ -20,6 +19,10 @@
           <el-menu-item index="/recycle" @click.native="recycle">
             <i class="el-icon-delete"></i>
             <span slot="title">回收站</span>
+          </el-menu-item>
+          <el-menu-item index="/userInfo" @click.native="userInfo">
+            <i class="el-icon-message"></i>
+            <span slot="title">个人信息</span>
           </el-menu-item>
         </el-menu>
       </el-aside>
@@ -66,6 +69,11 @@ export default {
         path: "/manage",
       });
     },
+    userInfo() {
+      this.$router.push({
+        path: "/userInfo"
+      });
+    }
   },
 };
 </script>

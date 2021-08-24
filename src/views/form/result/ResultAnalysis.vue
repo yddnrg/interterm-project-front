@@ -8,14 +8,14 @@
         <div>
           <el-divider></el-divider>
           <div class="qHead">
-            <div v-if="item.isRequired" style="display: inline"><span style="color: red;">*</span></div>
+            <div v-if="item.must" style="display: inline"><span style="color: red;">*</span></div>
             <h4>第{{ item.id }}题：</h4>
             {{ item.topic }} [{{ item.type }}题]
             <br />
           </div>
           <div class="content">
             <div v-if="item.type === '填空'">
-              <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.num }}</h5>
+              <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
               <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
 
               <el-dialog :visible.sync="item.popup" width="70%">
@@ -121,14 +121,14 @@
                 <div>
                   <el-divider></el-divider>
                   <div class="qHead">
-                    <div v-if="item.isRequired" style="display: inline"><span style="color: red;">*</span></div>
+                    <div v-if="item.must" style="display: inline"><span style="color: red;">*</span></div>
                     <h4>第{{ item.id }}题：</h4>
                     {{ item.topic }} [{{ item.type }}题]
                     <br />
                   </div>
                   <div class="content">
                     <div v-if="item.type === '填空'">
-                      <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.num }}</h5>
+                      <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
                     </div>
                     <div v-else>
                       <div class="chart">
@@ -173,16 +173,18 @@ export default {
     this.$axios
       .post("/api/questionnaire/recycle", {
         // questionnaireID: this.$route.params.qid,
-        questionnaireID: 1,
+        questionnaireID: 323,
       })
       .then((Response) => {
         if (Response.data.status != 0) {
           this.$message({
-            message: Response.data.statusInfo.msg,
+            message: Response.data.msg,
             type: "error",
           });
         } else {
-          this.questionnaire = Response.data.data;
+          this.questionnaire = Response.data.data.questionnaire;
+          console.log('here')
+          console.log(this.questionnaire)
         }
       });
       this.$axios
@@ -200,36 +202,14 @@ export default {
           this.jsonExcel = Response.data.data;
         }
       });
+
+    var url=location.href;
+    this.qid = url.split("=")[1];
   },
   data() {
     return {
       dialogPdfVisible: false,
-      jsonExcel: [],
-    //   {
-    //     jsonField: {
-    //       序号: 'id',
-    //       时间: 'time',
-    //       第一题: 'q1',
-    //       第二题: 'q2',
-    //       第三题: 'q3',
-    //     },
-    //     jsonData: [
-    //       {
-    //         id: 1,
-    //         time: "2021",
-    //         q1: "a",
-    //         q2: "bc",
-    //         q3: "d",
-    //       },
-    //       {
-    //         id: 2,
-    //         time: "2021",
-    //         q1: "b",
-    //         q2: "acd",
-    //         q3: "c",
-    //       },
-    //     ],
-    //   },
+      qid: '',
       questionnaire: [],
       //   {
       //     id: "q01",

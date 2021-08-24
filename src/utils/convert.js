@@ -5,7 +5,6 @@
 import _ from 'lodash'
 import {
     inputComponents,
-    personalInfoComponents,
     selectComponents
 } from '@/components/generator/config'
 
@@ -54,7 +53,7 @@ export function dbDataConvertForItemJson(data) {
     }
     if (!typeMap.size > 0) {
         // 根据类型获取默认数据
-        _.concat(inputComponents, selectComponents, personalInfoComponents).forEach(item => {
+        _.concat(inputComponents, selectComponents).forEach(item => {
             typeMap.set(item.typeId, item)
         })
     }
@@ -64,7 +63,7 @@ export function dbDataConvertForItemJson(data) {
     let expandTmp = JSON.parse(data.expand)
     if (param) {
         Object.keys(param).forEach(key => {
-            let value = _.get(data.expand, key)
+            let value = _.get(expandTmp, key)
             _.set(jsonItem, param[key], value)
         })
     }
