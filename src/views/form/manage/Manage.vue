@@ -355,6 +355,7 @@ export default {
     folder(item) {},
   },
   mounted() {
+
     var input = document.getElementById("myInput");
     input.addEventListener("keyup", function(event) {
       event.preventDefault();

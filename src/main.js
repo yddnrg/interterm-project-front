@@ -17,6 +17,7 @@ Vue.config.productionTip = false;
 Vue.use(ElementUI);
 
 //设置axios
+// Axios.defaults.baseURL = "http://82.156.8.22:8888/"; //后端url
 Axios.defaults.baseURL = "http://localhost:8888/"; //后端url
 Axios.defaults.withCredentials = true;
 Vue.prototype.$axios = Axios;
