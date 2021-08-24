@@ -93,7 +93,14 @@
         screen: '全部',   // 筛选条件
         reverseOrder: false,
         id: '',   // 用户ID
-        questionnaires: [],
+        questionnaires: [{
+          ID: 422315624,  // 问卷ID
+          title: '关于生活费用的调查',  // 问卷标题
+          isIssued: true,   // 是否已发布
+          num: 4,  // 答卷数量
+          time: '2020-12-26 17:08', // 创建时间
+          isShowed: true,  // 是否显示，用于筛选，不需要后端传输，默认为true
+        },],
       }
     },
     methods: {

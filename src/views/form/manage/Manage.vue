@@ -86,8 +86,7 @@ import {deepClone} from "../../../utils";
 
 export default {
   name: 'Manage',
-  mounted () {
-
+  created () {
     this.axios.get('/api/getQuestionnaires').then((response) => {
       console.log(response.data);
       this.questionnaires = response.data.data.user.questionnaires;
