@@ -276,7 +276,7 @@ export default {
     },
     toAnalysis(item) {
       var param = item.questionnaireID;
-      var myurl = "/resultAnalysis" + "?" + "qid=" + param;
+      var myurl = "/resultAnalysis";
       window.location.assign(myurl);
     },
 
@@ -284,7 +284,7 @@ export default {
       item.status = 2;
       this.$axios
         .post("/api/stopIssue", {
-          questionnaireID: item.questionnaireID,
+          qid: item.questionnaireID,
         })
         .then((response) => {
           console.log(response.data);
@@ -297,7 +297,7 @@ export default {
       item.status = 1;
       this.$axios
         .post("/api/issue", {
-          questionnaireID: item.questionnaireID,
+          qid: item.questionnaireID,
         })
         .then((response) => {
           console.log(response.data);
@@ -309,8 +309,8 @@ export default {
     qCopy(item) {
       const clone = deepClone(item);
       this.$axios
-        .get("/api/questionnaireCopy", {
-          questionnaireID: item.questionnaireID,
+        .get("/api/copyQuestionnaire", {
+          qid: item.questionnaireID,
         })
         .then((response) => {
           console.log(response.data);

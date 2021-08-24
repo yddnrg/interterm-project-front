@@ -170,39 +170,39 @@ export default {
   components: { chart, chartTable },
   directives: { print },
   mounted() {
-    this.$axios
-      .post("/api/questionnaire/recycle", {
-        questionnaireID: this.$route.query.qid,
-        // questionnaireID: 323,
-      })
-      .then((Response) => {
-        console.log(Response.data.status);
-        if (Response.data.status != 0) {
-          this.$message({
-            message: Response.data.msg,
-            type: "error",
-          });
-        } else {
-          this.questionnaire = Response.data.data.questionnaire;
-          console.log("here");
-          console.log(this.questionnaire);
-        }
-      });
-    this.$axios
-      .post("/api/questionnaire/trans_excel", {
-        questionnaireID: this.$route.params.qid,
-        // questionnaireID: 1,
-      })
-      .then((Response) => {
-        if (Response.data.status != 0) {
-          this.$message({
-            message: Response.data.msg,
-            type: "error",
-          });
-        } else {
-          this.jsonExcel = Response.data.data;
-        }
-      });
+    // this.$axios
+    //   .post("/api/questionnaire/recycle", {
+    //     questionnaireID: this.$route.query.qid,
+    //     // questionnaireID: 323,
+    //   })
+    //   .then((Response) => {
+    //     console.log(Response.data.status);
+    //     if (Response.data.status != 0) {
+    //       this.$message({
+    //         message: Response.data.msg,
+    //         type: "error",
+    //       });
+    //     } else {
+    //       this.questionnaire = Response.data.data.questionnaire;
+    //       console.log("here");
+    //       console.log(this.questionnaire);
+    //     }
+    //   });
+    // this.$axios
+    //   .post("/api/questionnaire/trans_excel", {
+    //     questionnaireID: this.$route.params.qid,
+    //     // questionnaireID: 1,
+    //   })
+    //   .then((Response) => {
+    //     if (Response.data.status != 0) {
+    //       this.$message({
+    //         message: Response.data.msg,
+    //         type: "error",
+    //       });
+    //     } else {
+    //       this.jsonExcel = Response.data.data;
+    //     }
+    //   });
 
     var url = location.href;
     this.qid = url.split("=")[1];
