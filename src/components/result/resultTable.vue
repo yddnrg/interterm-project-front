@@ -21,15 +21,15 @@ export default {
   },
   mounted() {
     console.log(this.chartInfo);
-    for (let i = 0; i < this.chartInfo.xData.length; i++) {
-      this.tableInfo[i] = { name: this.chartInfo.xData[i], num: this.chartInfo.Data[i], per: Math.round((this.chartInfo.Data[i] * 100) / this.chartInfo.answerNumber) };
+    for (let i = 0; i < this.chartInfo.xdata.length; i++) {
+      this.tableInfo[i] = { name: this.chartInfo.xdata[i], num: this.chartInfo.Data[i], per: Math.round((this.chartInfo.Data[i] * 100) / this.chartInfo.answerNumber) };
     }
   },
   methods: {
     getSummaries(param) {
       const sums = [];
       sums[0] = "本题有效填写人数";
-      sums[1] = this.chartInfo.num;
+      sums[1] = this.chartInfo.answerNumber;
       return sums;
     },
   },
