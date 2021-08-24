@@ -88,10 +88,10 @@ export default {
   name: 'Manage',
   mounted () {
 
-    this.axios.get('/api/getQuestionnaires').then((response) => {
-      console.log(response.data);
-      this.questionnaires = response.data.data.user.questionnaires;
-    });
+    // this.$axios.get('/api/getQuestionnaires').then((response) => {
+    //   console.log(response.data);
+    //   this.questionnaires = response.data.data.user.questionnaires;
+    // });
 
   },
   data () {

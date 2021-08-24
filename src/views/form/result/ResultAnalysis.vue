@@ -111,7 +111,7 @@
         </div>
 
         <!-- pdf 预览 -->
-        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="80%" center="true">
+        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="80%" center>
           <div class="dialogPdf">
             <div class="pdfPreview" id="pdfDom">
               <div class="head">
@@ -172,8 +172,26 @@ export default {
   mounted() {
     this.$axios
       .post("/api/questionnaire/recycle", {
-        // questionnaireID: this.$route.params.qid,
-        questionnaireID: 323,
+        questionnaireID: this.$route.query.qid,
+        // questionnaireID: 323,
+      })
+      .then((Response) => {
+        console.log(Response.data.status);
+        if (Response.data.status != 0) {
+          this.$message({
+            message: Response.data.msg,
+            type: "error",
+          });
+        } else {
+          this.questionnaire = Response.data.data.questionnaire;
+          console.log("here");
+          console.log(this.questionnaire);
+        }
+      });
+    this.$axios
+      .post("/api/questionnaire/trans_excel", {
+        questionnaireID: this.$route.params.qid,
+        // questionnaireID: 1,
       })
       .then((Response) => {
         if (Response.data.status != 0) {
@@ -182,34 +200,18 @@ export default {
             type: "error",
           });
         } else {
-          this.questionnaire = Response.data.data.questionnaire;
-          console.log('here')
-          console.log(this.questionnaire)
-        }
-      });
-      this.$axios
-      .post("/api/questionnaire/trans_excel", {
-        // questionnaireID: this.$route.params.qid,
-        questionnaireID: 1,
-      })
-      .then((Response) => {
-        if (Response.data.status != 0) {
-          this.$message({
-            message: Response.data.statusInfo.msg,
-            type: "error",
-          });
-        } else {
           this.jsonExcel = Response.data.data;
         }
       });
 
-    var url=location.href;
+    var url = location.href;
     this.qid = url.split("=")[1];
   },
   data() {
     return {
       dialogPdfVisible: false,
-      qid: '',
+      qid: "",
+      jsonExcel: [],
       questionnaire: [],
       //   {
       //     id: "q01",

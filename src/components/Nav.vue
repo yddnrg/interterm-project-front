@@ -7,7 +7,7 @@
       </div>
       <el-menu :default-active="this.$route.path" id="navElMenu" class="el-menu-demo" mode="horizontal" active-text-color="#5698c3" router>
         <el-menu-item class="navMenuItem" index="/"><i class="el-icon-house"></i>首页</el-menu-item>
-        <el-menu-item class="navMenuItem" index="/userinfo" v-if="$store.state.isLogin"><i class="el-icon-user"></i>个人中心</el-menu-item>
+        <el-menu-item class="navMenuItem" index="/userinfo" style="margin-right:30px" v-if="$store.state.isLogin"><i class="el-icon-user"></i>个人中心</el-menu-item>
         <el-menu-item class="navMenuItem" index="/login" style="margin-right:30px" v-else><i class="el-icon-user"></i>尚未登录</el-menu-item>
       </el-menu>
     </div>
@@ -16,7 +16,6 @@
 
 <script>
 export default {
-//   name: Nav,
 };
 </script>
 
