@@ -1,18 +1,22 @@
 <template>
-  <div class="preview-container">
+  <div>
     预览
   </div>
 </template>
 
 <script>
 export default {
-  name: "PreView",
-  components: {},
+  name: "Preview",
   data() {
-    return {};
+    return {
+      
+    };
   },
-  mounted() {},
+  methods: {
+  }
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+
+</style>

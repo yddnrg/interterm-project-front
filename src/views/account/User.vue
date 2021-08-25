@@ -2,13 +2,7 @@
   <div class="user">
     <el-container class="container">
       <el-aside width="220px" class="leftMenu">
-        <el-menu
-          default-active="/editor"
-          class="el-menu-vertical-demo"
-          :collapse="isCollapse"
-          @open="handleOpen"
-          @close="handleClose"
-        >
+        <el-menu default-active="/userInfo" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose">
           <el-menu-item index="/editor" @click.native="createBlankTemplate">
             <i class="el-icon-edit"></i>
             <span slot="title">新建问卷</span>
@@ -24,6 +18,10 @@
           <el-menu-item index="/userInfo" @click.native="userInfo">
             <i class="el-icon-message"></i>
             <span slot="title">个人信息</span>
+          </el-menu-item>
+          <el-menu-item index="--" @click="logout">
+            <i class="el-icon-remove-outline"></i>
+            <span slot="title">退出登录</span>
           </el-menu-item>
         </el-menu>
       </el-aside>
@@ -52,7 +50,7 @@ export default {
           title: formConf.title,
         })
         .then((res) => {
-          console.log('create')
+          console.log("create");
           console.log(res.data.data.Questionnaire);
           this.$router.push({
             path: "/editor",
@@ -72,9 +70,16 @@ export default {
     },
     userInfo() {
       this.$router.push({
-        path: "/userInfo"
+        path: "/userInfo",
       });
-    }
+    },
+    logout() {
+      this.$message.success("退出登录");
+      this.$store.commit("updateState");
+      this.$router.push({
+        path: "/Index",
+      });
+    },
   },
 };
 </script>
@@ -85,8 +90,8 @@ export default {
 }
 
 .container {
-    padding: 40px 50px 60px;
-    height: 100%;
+  padding: 40px 50px 60px;
+  height: 100%;
 }
 
 .main {
@@ -94,6 +99,5 @@ export default {
 }
 
 .none {
-
 }
 </style>

@@ -8,14 +8,14 @@
         <div>
           <el-divider></el-divider>
           <div class="qHead">
-            <div v-if="item.isRequired" style="display: inline"><span style="color: red;">*</span></div>
+            <div v-if="item.must" style="display: inline"><span style="color: red;">*</span></div>
             <h4>第{{ item.id }}题：</h4>
             {{ item.topic }} [{{ item.type }}题]
             <br />
           </div>
           <div class="content">
             <div v-if="item.type === '填空'">
-              <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.num }}</h5>
+              <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
               <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
 
               <el-dialog :visible.sync="item.popup" width="70%">
@@ -100,11 +100,18 @@
       <div style="margin-bottom:50px">
         <!-- <el-button type="primary" round @click="getPdf('test')">导出为pdf</el-button> -->
         <div class="resultExportButton">
-          <el-button type="primary" style="width:200px;height:40px" round @click="dialogPdfVisible = true">导出为pdf</el-button>
+          <div style="text-align:center">
+            <el-button type="primary" style="width:180px;height:40px" round @click="dialogPdfVisible = true">导出为pdf</el-button>
+          </div>
+          <div style="text-align:center">
+            <download-excel class="export-excel-wrapper" :data="jsonExcel.field44" :fields="jsonExcel.field43" header="问卷统计结果" name="问卷数据.xls">
+              <el-button type="success" style="width:180px;height:40px" round>导出EXCEL</el-button>
+            </download-excel>
+          </div>
         </div>
 
         <!-- pdf 预览 -->
-        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="80%">
+        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="80%" center>
           <div class="dialogPdf">
             <div class="pdfPreview" id="pdfDom">
               <div class="head">
@@ -114,14 +121,14 @@
                 <div>
                   <el-divider></el-divider>
                   <div class="qHead">
-                    <div v-if="item.isRequired" style="display: inline"><span style="color: red;">*</span></div>
+                    <div v-if="item.must" style="display: inline"><span style="color: red;">*</span></div>
                     <h4>第{{ item.id }}题：</h4>
                     {{ item.topic }} [{{ item.type }}题]
                     <br />
                   </div>
                   <div class="content">
                     <div v-if="item.type === '填空'">
-                      <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.num }}</h5>
+                      <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
                     </div>
                     <div v-else>
                       <div class="chart">
@@ -157,140 +164,159 @@
 <script>
 import chart from "../../../components/result/chart.vue";
 import chartTable from "../../../components/result/resultTable.vue";
-import print from 'vue-print-nb';
+import print from "vue-print-nb";
 export default {
   name: "ResultAnalysis",
   components: { chart, chartTable },
   directives: { print },
   mounted() {
-    this.$axios
-      .post("/api/questionnaire/recycle", {
-        // questionnaireID: this.$route.params.qid,
-        questionnaireID: 1,
-      })
-      .then((Response) => {
-        if (Response.data.status != 0) {
-          this.$message({
-            message: Response.data.statusInfo.msg,
-            type: "error",
-          });
-        } else {
-          this.questionnaire = Response.data.data;
-        }
-      });
+    // this.$axios
+    //   .post("/api/questionnaire/recycle", {
+    //     questionnaireID: this.$route.query.qid,
+    //     // questionnaireID: 323,
+    //   })
+    //   .then((Response) => {
+    //     console.log(Response.data.status);
+    //     if (Response.data.status != 0) {
+    //       this.$message({
+    //         message: Response.data.msg,
+    //         type: "error",
+    //       });
+    //     } else {
+    //       this.questionnaire = Response.data.data.questionnaire;
+    //       console.log("here");
+    //       console.log(this.questionnaire);
+    //     }
+    //   });
+    // this.$axios
+    //   .post("/api/questionnaire/trans_excel", {
+    //     questionnaireID: this.$route.params.qid,
+    //     // questionnaireID: 1,
+    //   })
+    //   .then((Response) => {
+    //     if (Response.data.status != 0) {
+    //       this.$message({
+    //         message: Response.data.msg,
+    //         type: "error",
+    //       });
+    //     } else {
+    //       this.jsonExcel = Response.data.data;
+    //     }
+    //   });
 
-    var url=location.href;
+    var url = location.href;
     this.qid = url.split("=")[1];
   },
   data() {
     return {
       dialogPdfVisible: false,
-      qid: '',
-      questionnaire: [],
-      //   {
-      //     id: "q01",
-      //     title: "关于水果偏好的调查",
-      //     questions: [
-      //       {
-      //         id: 1,
-      //         topic: "姓名",
-      //         type: "填空",
-      //         popup: false,
-      //         num: 4,
-      //         isRequired: true,
-      //         details: [
-      //           {
-      //             id: 1,
-      //             time: "2021-8-21 15:06",
-      //             text: "xxy",
-      //           },
-      //           {
-      //             id: 2,
-      //             time: "2021-8-21 16:06",
-      //             text: "jyx",
-      //           },
-      //           {
-      //             id: 3,
-      //             time: "2021-8-21 17:06",
-      //             text: "hhy",
-      //           },
-      //           {
-      //             id: 4,
-      //             time: "2021-8-21 18:06",
-      //             text: "hdj",
-      //           },
-      //         ],
-      //       },
-      //       {
-      //         id: 2,
-      //         topic: "性别",
-      //         type: "单选",
-      //         popup: false,
-      //         num: 25,
-      //         isRequired: true,
-      //         details: [
-      //           {
-      //             id: 1,
-      //             time: "2021-8-21 18:06",
-      //             text: "M",
-      //           },
-      //           {
-      //             id: 2,
-      //             time: "2021-8-21 18:08",
-      //             text: "F",
-      //           },
-      //         ],
-      //         xData: ["M", "F"],
-      //         Data: [5, 20],
-      //         showType: "table",
-      //       },
-      //       {
-      //         id: 3,
-      //         topic: "喜欢的水果",
-      //         type: "多选",
-      //         popup: false,
-      //         details: [],
-      //         num: 25,
-      //         isRequired: true,
-      //         xData: ["苹果", "梨", "西瓜", "草莓"],
-      //         Data: [13, 12, 23, 22],
-      //         showType: "table",
-      //       },
-      //       {
-      //         id: 4,
-      //         topic: "讨厌的水果",
-      //         type: "多选",
-      //         popup: false,
-      //         details: [],
-      //         num: 0,
-      //         isRequired: true,
-      //         xData: [],
-      //         Data: [],
-      //         showType: "table",
-      //       },
-      //       {
-      //         id: 5,
-      //         topic: "你对苹果的喜爱程度",
-      //         type: "评分",
-      //         popup: false,
-      //         details: [],
-      //         num: [],
-      //         isRequired: true,
-      //         xData: [],
-      //         Data: [],
-      //         showType: "table",
-      //       },
-      //       {
-      //         id: 6,
-      //         topic: "你喜欢的其他水果",
-      //         type: "填空",
-      //         popup: false,
-      //         details: [],
-      //         num: 0,
-      //         isRequired: false,
-      //       },
-      //     ],
-      //   },
+      qid: "",
+      jsonExcel: [],
+      questionnaire: 
+        {
+          id: "q01",
+          title: "关于水果偏好的调查",
+          questions: [
+            {
+              id: 1,
+              topic: "姓名",
+              type: "填空",
+              popup: false,
+              answerNumber: 4,
+              must: true,
+              detailList: [
+                {
+                  userID: 1,
+                  answerTime: "2021-8-21 15:06",
+                  text: "xxy",
+                },
+                {
+                  userID: 2,
+                  answerTime: "2021-8-21 16:06",
+                  text: "jyx",
+                },
+                {
+                  userID: 3,
+                  answerTime: "2021-8-21 17:06",
+                  text: "hhy",
+                },
+                {
+                  userID: 4,
+                  answerTime: "2021-8-21 18:06",
+                  text: "hdj",
+                },
+              ],
+            },
+            {
+              id: 2,
+              topic: "性别",
+              type: "单选",
+              popup: false,
+              answerNumber: 25,
+              must: true,
+              detailList: [
+                {
+                  userID: 1,
+                  answerTime: "2021-8-21 18:06",
+                  text: "M",
+                },
+                {
+                  userID: 2,
+                  answerTime: "2021-8-21 18:08",
+                  text: "F",
+                },
+              ],
+              xdata: ["M", "F"],
+              Data: [5, 20],
+              showType: "table",
+            },
+            {
+              id: 3,
+              topic: "喜欢的水果",
+              type: "多选",
+              popup: false,
+              detailList: [],
+              answerNumber: 25,
+              must: true,
+              xdata: ["苹果", "梨", "西瓜", "草莓"],
+              Data: [13, 12, 23, 22],
+              showType: "table",
+            },
+            {
+              id: 4,
+              topic: "讨厌的水果",
+              type: "多选",
+              popup: false,
+              detailList: [],
+              num: 0,
+              isRequired: true,
+              xdata: [],
+              Data: [],
+              showType: "table",
+            },
+            {
+              id: 5,
+              topic: "你对苹果的喜爱程度",
+              type: "评分",
+              popup: false,
+              detailList: [],
+              answerNumber: [],
+              must: true,
+              xdata: [],
+              Data: [],
+              showType: "table",
+            },
+            {
+              id: 6,
+              topic: "你喜欢的其他水果",
+              type: "填空",
+              popup: false,
+              detailList: [],
+              answerNumber: 0,
+              must: false,
+            },
+          ],
+        },
     };
   },
   methods: {
@@ -351,7 +377,10 @@ export default {
 
 .resultExportButton {
   margin-top: 50px;
-  text-align: center;
+  margin-left: 30%;
+  margin-right: 30%;
+  display: flex;
+  justify-content: space-between;
 }
 
 .resultWarn {

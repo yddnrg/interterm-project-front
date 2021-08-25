@@ -31,20 +31,20 @@
   export default {
     name: "Result",
     mounted() {
-      this.$axios.get('/result', {
-        params: {
-          qid: this.qid,
-          aid: this.id,
-        }
-      })
-      .then((response) => {
-        console.log(response.data);
-        this.time = response.data.time;
-        this.questions = response.data.questions;
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+      // this.$axios.get('/result', {
+      //   params: {
+      //     qid: this.qid,
+      //     aid: this.id,
+      //   }
+      // })
+      // .then((response) => {
+      //   console.log(response.data);
+      //   this.time = response.data.time;
+      //   this.questions = response.data.questions;
+      // })
+      // .catch((error) => {
+      //   console.log(error);
+      // });
     },
     data () {
       return {

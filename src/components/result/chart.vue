@@ -31,7 +31,7 @@ export default {
         this.chart.setOption({
           tooltip: {},
           xAxis: {
-            data: this.chartInfo.xData,
+            data: this.chartInfo.xdata,
           },
           yAxis: {},
           series: [
@@ -65,8 +65,8 @@ export default {
         });
       } else if (this.chartInfo.showType == "pie") {
         let tmp = [];
-        for (var i = 0; i < this.chartInfo.xData.length; i++) {
-          tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xData[i] };
+        for (var i = 0; i < this.chartInfo.xdata.length; i++) {
+          tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xdata[i] };
         }
         this.chart.setOption({
           tooltip: {},
@@ -85,7 +85,7 @@ export default {
           tooltip: {},
           xAxis: {},
           yAxis: {
-            data: this.chartInfo.xData,
+            data: this.chartInfo.xdata,
           },
           series: [
             {
@@ -118,8 +118,8 @@ export default {
         });
       } else if (this.chartInfo.showType == "loop") {
         let tmp = [];
-        for (var i = 0; i < this.chartInfo.xData.length; i++) {
-          tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xData[i] };
+        for (var i = 0; i < this.chartInfo.xdata.length; i++) {
+          tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xdata[i] };
         }
         this.chart.setOption({
           tooltip: {},

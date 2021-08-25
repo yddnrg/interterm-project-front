@@ -17,6 +17,7 @@ Vue.config.productionTip = false;
 Vue.use(ElementUI);
 
 //设置axios
+// Axios.defaults.baseURL = "http://82.156.8.22:8888/"; //后端url
 Axios.defaults.baseURL = "http://localhost:8888/"; //后端url
 Axios.defaults.withCredentials = true;
 Vue.prototype.$axios = Axios;
@@ -31,12 +32,14 @@ import { LineChart } from "echarts/charts";
 echarts.use([LineChart]);
 
 //pdf
-import vueToPdf from 'vue-to-pdf';
- 
+import vueToPdf from "vue-to-pdf";
 Vue.use(vueToPdf);
-
 import htmlToPdf from "./components/result/htmlToPdf";
-Vue.use(htmlToPdf)
+Vue.use(htmlToPdf);
+
+//excel
+import JsonExcel from "vue-json-excel";
+Vue.component("downloadExcel", JsonExcel);
 
 new Vue({
   router,

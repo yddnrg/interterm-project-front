@@ -76,19 +76,6 @@
             />
           </el-form-item>
           <el-form-item
-            v-if="
-              activeData.__vModel__ !== undefined &&
-                activeData.__config__.showDefaultValue !== false
-            "
-            label="默认值"
-          >
-            <el-input
-              :value="setDefaultValue(activeData.__config__.defaultValue)"
-              placeholder="请输入默认值"
-              @input="onDefaultValueInput"
-            />
-          </el-form-item>
-          <el-form-item
             v-if="activeData.__config__.tag === 'el-checkbox-group'"
             label="至少应选"
           >
@@ -131,40 +118,6 @@
               v-model="activeData.__slot__.append"
               placeholder="请输入后缀"
             />
-          </el-form-item>
-          <el-form-item
-            v-if="activeData['prefix-icon'] !== undefined"
-            label="前图标"
-          >
-            <el-input
-              v-model="activeData['prefix-icon']"
-              placeholder="请输入前图标名称"
-            >
-              <el-button
-                slot="append"
-                icon="el-icon-thumb"
-                @click="openIconsDialog('prefix-icon')"
-              >
-                选择
-              </el-button>
-            </el-input>
-          </el-form-item>
-          <el-form-item
-            v-if="activeData['suffix-icon'] !== undefined"
-            label="后图标"
-          >
-            <el-input
-              v-model="activeData['suffix-icon']"
-              placeholder="请输入后图标名称"
-            >
-              <el-button
-                slot="append"
-                icon="el-icon-thumb"
-                @click="openIconsDialog('suffix-icon')"
-              >
-                选择
-              </el-button>
-            </el-input>
           </el-form-item>
           <el-form-item
             v-if="activeData.autosize !== undefined"
@@ -416,12 +369,6 @@
               v-model="activeData['show-score']"
               @change="rateScoreChange"
             />
-          </el-form-item>
-          <el-form-item
-            v-if="activeData['show-word-limit'] !== undefined"
-            label="输入统计"
-          >
-            <el-switch v-model="activeData['show-word-limit']" />
           </el-form-item>
           <el-form-item
             v-if="activeData.clearable !== undefined"
