@@ -166,41 +166,7 @@ export default {
       screen: "全部", // 筛选条件
       reverseOrder: false, // 是否为时间倒序，false表示时间正序
       /** questionnaires传入的顺序为时间正序，即按照创建时间从古至今的顺序排列 */
-      questionnaires: [
-        {
-          questionnaireID: 3, // 问卷ID
-          title: "关于生活费用的调查", // 问卷标题
-          status: true, // 是否已发布
-          recycled: 4, // 答卷数量
-          creationTime: "2020-12-26 17:08", // 创建时间
-          showed: true, // 是否显示，用于筛选，不需要后端传输，默认为true
-        },
-
-        {
-          questionnaireID: 155523455,
-          title: "关于课余生活的调查",
-          status: false,
-          recycled: 0,
-          creationTime: "2021-8-15 3:25",
-          showed: true,
-        },
-        {
-          questionnaireID: 511242362,
-          title: "关于全国中小学生课业繁重程度的调查",
-          status: false,
-          recycled: 0,
-          creationTime: "2021-6-25 15:20",
-          showed: true,
-        },
-        {
-          questionnaireID: 155555235,
-          title: "关于水果偏好的调查",
-          status: true,
-          recycled: 28,
-          creationTime: "2021-8-18 5:35",
-          showed: true,
-        },
-      ],
+      questionnaires: [],
     };
   },
   created() {
@@ -355,7 +321,6 @@ export default {
     folder(item) {},
   },
   mounted() {
-
     var input = document.getElementById("myInput");
     input.addEventListener("keyup", function(event) {
       event.preventDefault();
