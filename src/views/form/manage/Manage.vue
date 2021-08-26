@@ -5,7 +5,7 @@
         <el-header class="header">
           <h2>问卷列表</h2>
           <el-row style="display: inline">
-            <el-col :span="3"
+            <el-col :span="1"
               ><el-button
                 icon="el-icon-search"
                 type="primary"
@@ -13,7 +13,7 @@
                 @click="onSearch"
               ></el-button
             ></el-col>
-            <el-col :span="14">
+            <el-col :span="12">
               <el-input
                 id="myInput"
                 placeholder="请输入问卷名进行搜索..."
@@ -21,7 +21,7 @@
               >
               </el-input>
             </el-col>
-            <el-col :span="6"
+            <el-col :span="5"
               ><div class="grid-content bg-purple">
                 <el-dropdown
                   style="padding: 9px 20px;color: #A9A9A9"
@@ -38,7 +38,7 @@
                 </el-dropdown>
               </div></el-col
             >
-            <el-col :span="4"
+            <el-col :span="6"
               ><div class="grid-content bg-purple">
                 <el-dropdown
                   style="padding: 9px 20px;color: #A9A9A9"
