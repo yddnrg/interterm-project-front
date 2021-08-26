@@ -20,9 +20,9 @@ export default {
     };
   },
   mounted() {
-    console.log(this.chartInfo);
+    // console.log(this.chartInfo);
     for (let i = 0; i < this.chartInfo.xdata.length; i++) {
-      this.tableInfo[i] = { name: this.chartInfo.xdata[i], num: this.chartInfo.Data[i], per: Math.round((this.chartInfo.Data[i] * 100) / this.chartInfo.answerNumber) };
+      this.tableInfo[i] = { name: this.chartInfo.xdata[i], num: this.chartInfo.data[i], per: Math.round((this.chartInfo.data[i] * 100) / this.chartInfo.answerNumber) };
     }
   },
   methods: {
