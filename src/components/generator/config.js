@@ -182,58 +182,6 @@ export const selectComponents = [
         disabled: false
     },
     {
-        typeId: 'TIME',
-        __config__: {
-            label: '时间选择',
-            tag: 'el-time-picker',
-            tagIcon: 'time',
-            defaultValue: null,
-            span: 24,
-            showLabel: true,
-            showRegList: false,
-            layout: 'colFormItem',
-            labelWidth: null,
-            required: true,
-            regList: [],
-            changeTag: true,
-            document: 'https://element.eleme.cn/#/zh-CN/component/time-picker'
-        },
-        placeholder: '请选择',
-        style: {width: '100%'},
-        disabled: false,
-        clearable: true,
-        'picker-options': {
-            selectableRange: '00:00:00-23:59:59'
-        },
-        format: 'HH:mm:ss',
-        'value-format': 'HH:mm:ss'
-    },
-    {
-        typeId: 'DATE',
-        __config__: {
-            label: '日期选择',
-            tag: 'el-date-picker',
-            tagIcon: 'date',
-            defaultValue: null,
-            showLabel: true,
-            labelWidth: null,
-            span: 24,
-            layout: 'colFormItem',
-            required: true,
-            regList: [],
-            changeTag: true,
-            document: 'https://element.eleme.cn/#/zh-CN/component/date-picker'
-        },
-        placeholder: '请选择',
-        type: 'date',
-        style: {width: '100%'},
-        disabled: false,
-        clearable: true,
-        format: 'yyyy-MM-dd',
-        'value-format': 'yyyy-MM-dd',
-        readonly: false
-    },
-    {
         typeId: 'RATE',
         __config__: {
             label: '评分',

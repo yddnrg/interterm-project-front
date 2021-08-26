@@ -3,6 +3,7 @@
     <div class="left-board">
       <el-scrollbar class="left-scrollbar">
         <div class="components-list">
+          <i class="el-icon-back" @click="$router.back(-1)" />
           <div v-for="(item, listIndex) in leftComponents" :key="listIndex">
             <div class="components-title">
               {{ item.title }}
@@ -27,6 +28,9 @@
                 </div>
               </div>
             </draggable>
+          </div>
+          <div style="margin-top:50%;">
+            <el-button type="primary" @click="previewHandle">预览</el-button>
           </div>
         </div>
       </el-scrollbar>
@@ -161,7 +165,7 @@ export default {
       activeData: drawingDefalut ? drawingDefalut[0] : null,
       saveDrawingListDebounce: debounce(340, saveDrawingList),
       saveIdGlobalDebounce: debounce(340, saveIdGlobal),
-      projectKey: "1234",
+      projectKey: "",
       leftComponents: [
         {
           title: "输入型组件",
@@ -213,7 +217,6 @@ export default {
     },
   },
   mounted() {
-    console.log(this.$route.query.key);
     // 复制对象 避免修改改变原始对象
     this.formConf = JSON.parse(JSON.stringify(formConf));
     // 项目key
@@ -299,6 +302,7 @@ export default {
           console.log("item info");
           console.log(res);
           this.drawingList = res.data.data.questionList.map((item) => dbDataConvertForItemJson(item));
+          console.log(dbDataConvertForItemJson(res.data.data.questionList[1]))
         });
     },
     activeFormItem(currentItem) {
@@ -440,6 +444,12 @@ export default {
         });
       }
     },
+    previewHandle(){
+      this.$router.push({
+            path: "/preview",
+            query: { key: this.projectKey },
+          });
+    }
   },
 };
 </script>
@@ -474,4 +484,15 @@ export default {
     width: auto;
   }
 }
+.el-icon-back {
+    font-size: 22px;
+    font-weight: 550;
+    cursor: pointer;
+    color: #000;
+    margin-right: 75px;
+
+    &:hover {
+      color: rgb(32, 160, 255);
+    }
+  }
 </style>
