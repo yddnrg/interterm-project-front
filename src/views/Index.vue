@@ -74,7 +74,15 @@ export default {
   background: linear-gradient(60deg, #1e53f4, #1e53f4, #30cffd, #30cffd, #30cffd);
   z-index: -1;
 }
-
+.index1 {
+  mix-blend-mode: multiply;
+}
+.index2 {
+  mix-blend-mode: multiply;
+}
+.index3 {
+  mix-blend-mode: multiply;
+}
 .index1::before {
   content: "";
   background-size: 500px 300px;
