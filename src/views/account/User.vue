@@ -75,9 +75,9 @@ export default {
     },
     logout() {
       this.$message.success("退出登录");
-      this.$store.commit("updateState");
+      this.$store.commit("logout");
       this.$router.push({
-        path: "/Index",
+        path: "/",
       });
     },
   },

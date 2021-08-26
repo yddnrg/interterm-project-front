@@ -37,7 +37,7 @@ export default {
           series: [
             {
               type: "bar",
-              data: this.chartInfo.Data,
+              data: this.chartInfo.data,
               itemStyle: {
                 normal: {
                   color: {
@@ -65,8 +65,9 @@ export default {
         });
       } else if (this.chartInfo.showType == "pie") {
         let tmp = [];
+        console.log(this.chartInfo.xdata)
         for (var i = 0; i < this.chartInfo.xdata.length; i++) {
-          tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xdata[i] };
+          tmp[i] = { value: this.chartInfo.data[i], name: this.chartInfo.xdata[i] };
         }
         this.chart.setOption({
           tooltip: {},
@@ -90,7 +91,7 @@ export default {
           series: [
             {
               type: "bar",
-              data: this.chartInfo.Data,
+              data: this.chartInfo.data,
               itemStyle: {
                 normal: {
                   color: {
@@ -119,7 +120,7 @@ export default {
       } else if (this.chartInfo.showType == "loop") {
         let tmp = [];
         for (var i = 0; i < this.chartInfo.xdata.length; i++) {
-          tmp[i] = { value: this.chartInfo.Data[i], name: this.chartInfo.xdata[i] };
+          tmp[i] = { value: this.chartInfo.data[i], name: this.chartInfo.xdata[i] };
         }
         this.chart.setOption({
           tooltip: {},

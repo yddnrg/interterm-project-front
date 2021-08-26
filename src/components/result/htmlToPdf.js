@@ -3,15 +3,16 @@ import html2Canvas from "html2canvas";
 import JsPDF from "jspdf";
 export default {
   install(Vue, options) {
-    Vue.prototype.getPdf = function(title) {
-      html2Canvas(document.querySelector("#pdfDom"), {
+    Vue.prototype.getPdf = function(title, id) {
+      html2Canvas(document.querySelector(id), {
         allowTaint: true,
       }).then(function(canvas) {
+        // console.log(document.querySelector(id).offsetWidth);
         let contentWidth = canvas.width;
         let contentHeight = canvas.height;
         let pageHeight = contentHeight;
         let leftHeight = contentHeight;
-        // console.log(contentWidth,contentHeight,pageHeight,leftHeight)
+        // console.log(contentWidth, contentHeight, pageHeight, leftHeight);
         let position = 0;
         let imgWidth = contentWidth;
         let imgHeight = contentHeight;

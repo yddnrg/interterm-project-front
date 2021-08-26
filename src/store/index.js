@@ -7,10 +7,17 @@ import createPersistedState from "vuex-persistedstate";
 export default new Vuex.Store({
   state: {
     isLogin: false,
+    userName: "",
   },
   mutations: {
-    updateState(state) {
-      state.isLogin = !state.isLogin;
+    login(state) {
+      state.isLogin = true;
+    },
+    logout(state) {
+      state.isLogin = false;
+    },
+    nameChange(state, name) {
+      state.userName = name;
     },
   },
   actions: {},
