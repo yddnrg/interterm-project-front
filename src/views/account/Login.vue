@@ -3,12 +3,15 @@
     <div class="logo-content">
       <span class="hello">Hello ，</span>
       <span class="tips">欢迎使用问卷星球！</span>
-      <el-tabs v-if="formType == 'login'" v-model="loginType" class="login-form-tab">
+      <el-tabs
+        v-if="formType == 'login'"
+        v-model="loginType"
+        class="login-form-tab"
+      >
         <el-tab-pane label="账号密码登录" name="account">
           <el-form
             ref="accountLoginForm"
             :model="loginForm"
-            :rules="accountLoginRules"
             class="account-login-form"
             hide-required-asterisk
             label-position="top"
@@ -17,17 +20,32 @@
             @keyup.enter.native="loginHandle"
           >
             <el-form-item prop="account">
-              <el-input v-model="loginForm.username" autocomplete="off" placeholder="请输入用户名/邮箱" prefix-icon="el-icon-user-solid" />
+              <el-input
+                v-model="loginForm.username"
+                autocomplete="off"
+                placeholder="请输入用户名/邮箱"
+                prefix-icon="el-icon-user-solid"
+              />
             </el-form-item>
             <el-form-item prop="password">
-              <el-input v-model="loginForm.password" autocomplete="off" placeholder="请输入密码" prefix-icon="el-icon-lock" show-password />
+              <el-input
+                v-model="loginForm.password"
+                autocomplete="off"
+                placeholder="请输入密码"
+                prefix-icon="el-icon-lock"
+                show-password
+              />
             </el-form-item>
             <el-form-item>
               <el-button type="primary" @click="loginHandle">登录</el-button>
             </el-form-item>
           </el-form>
-          <el-link class="link-btn-left" @click="toForgetPwdHandle">忘记密码？</el-link>
-          <el-link class="link-btn-right" @click="formType = 'reg'">立即注册</el-link>
+          <el-link class="link-btn-left" @click="toForgetPwdHandle"
+            >忘记密码？</el-link
+          >
+          <el-link class="link-btn-right" @click="formType = 'reg'"
+            >立即注册</el-link
+          >
         </el-tab-pane>
       </el-tabs>
       <register v-else @success="registerSuccessHandle" />
@@ -174,7 +192,7 @@ export default {
 ::v-deep .el-input__inner {
   height: 39px !important;
   line-height: 39px !important;
-  background: #f2f2f2 !important;
+  background: #ececec !important;
   border: none;
 }
 
@@ -182,5 +200,17 @@ export default {
   background: #408efc;
   border-radius: 10px;
   width: 145px;
+}
+
+.el-icon-back {
+  font-size: 22px;
+  font-weight: 550;
+  cursor: pointer;
+  color: #000;
+  margin-right: 75px;
+
+  &:hover {
+    color: rgb(32, 160, 255);
+  }
 }
 </style>
