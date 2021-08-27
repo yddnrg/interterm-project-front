@@ -5,15 +5,31 @@
         <el-header class="header">
           <h2>问卷列表</h2>
           <el-row style="display: inline">
-            <el-col :span="3"><el-button icon="el-icon-search" type="primary" id="myBtn" @click="onSearch"></el-button></el-col>
-            <el-col :span="2"></el-col>
-            <el-col :span="14">
-              <el-input id="myInput" placeholder="请输入问卷名进行搜索..." v-model="searchText"> </el-input>
+            <el-col :span="1"
+              ><el-button
+                icon="el-icon-search"
+                type="primary"
+                id="myBtn"
+                @click="onSearch"
+              ></el-button
+            ></el-col>
+            <el-col :span="12">
+              <el-input
+                id="myInput"
+                placeholder="请输入问卷名进行搜索..."
+                v-model="searchText"
+              >
+              </el-input>
             </el-col>
-            <el-col :span="6"
+            <el-col :span="5"
               ><div class="grid-content bg-purple">
-                <el-dropdown style="padding: 9px 20px;color: #A9A9A9" @command="changeScreen">
-                  <span class="el-dropdown-link"> {{ screen }}<i class="el-icon-arrow-down el-icon--right"></i> </span>
+                <el-dropdown
+                  style="padding: 9px 20px;color: #A9A9A9"
+                  @command="changeScreen"
+                >
+                  <span class="el-dropdown-link">
+                    {{ screen }}<i class="el-icon-arrow-down el-icon--right"></i>
+                  </span>
                   <el-dropdown-menu slot="dropdown">
                     <el-dropdown-item command="0">全部</el-dropdown-item>
                     <el-dropdown-item command="1">已发布</el-dropdown-item>
@@ -22,11 +38,24 @@
                 </el-dropdown>
               </div></el-col
             >
-            <el-col :span="0"
+            <el-col :span="6"
               ><div class="grid-content bg-purple">
-                <el-button type="text" style="color: #A9A9A9" v-if="reverseOrder" @click="changePositiveOrder"> 时间倒序 <i class="el-icon-d-caret el-icon--right"></i> </el-button>
-                <el-button type="text" style="color: #A9A9A9" v-else @click="changeReverseOrder"> 时间正序 <i class="el-icon-d-caret el-icon--right"></i> </el-button></div
-            ></el-col>
+                <el-dropdown
+                  style="padding: 9px 20px;color: #A9A9A9"
+                  @command="changeSortType"
+                >
+                  <span class="el-dropdown-link">
+                    {{ sortType }}<i class="el-icon-arrow-down el-icon--right"></i>
+                  </span>
+                  <el-dropdown-menu slot="dropdown">
+                    <el-dropdown-item command="0">时间正序</el-dropdown-item>
+                    <el-dropdown-item command="1">时间倒序</el-dropdown-item>
+                    <el-dropdown-item command="2">答卷正序</el-dropdown-item>
+                    <el-dropdown-item command="3">答卷倒序</el-dropdown-item>
+                  </el-dropdown-menu>
+                </el-dropdown>
+              </div></el-col
+            >
           </el-row>
         </el-header>
 
@@ -61,10 +90,36 @@
                       <el-button type="text" icon="el-icon-s-order" @click="toSheet(item)">答卷查看&下载</el-button>
                     </el-col>
                     <el-col style="float: right" :span="5">
-                      <el-button type="text" icon="el-icon-video-pause" style="color: #2c3e50" v-if="item.status == 1" @click="stopIssue(item)">停止</el-button>
-                      <el-button type="text" icon="el-icon-video-play" style="color: #2c3e50" v-else @click="issue(item)">发布</el-button>
-                      <el-button type="text" icon="el-icon-copy-document" style="color: #2c3e50" @click="qCopy(item)">复制</el-button>
-                      <el-button type="text" icon="el-icon-delete" style="color: #2c3e50" @click="qDelete(item)">删除</el-button>
+                      <el-button
+                        type="text"
+                        icon="el-icon-video-pause"
+                        style="color: #2c3e50"
+                        v-if="item.status == 1"
+                        @click="stopIssue(item)"
+                        >停止</el-button
+                      >
+                      <el-button
+                        type="text"
+                        icon="el-icon-video-play"
+                        style="color: #2c3e50"
+                        v-else
+                        @click="issue(item)"
+                        >发布</el-button
+                      >
+                      <el-button
+                        type="text"
+                        icon="el-icon-copy-document"
+                        style="color: #2c3e50"
+                        @click="questionnaireCopy(item)"
+                        >复制</el-button
+                      >
+                      <el-button
+                        type="text"
+                        icon="el-icon-delete"
+                        style="color: #2c3e50"
+                        @click="questionnaireDelete(item)"
+                        >删除</el-button
+                      >
                       <!--                    <el-button type="text" icon="el-icon-folder" style="color: #2c3e50" @click="folder(item)">文件夹</el-button>-->
                     </el-col>
                   </el-row>
@@ -87,6 +142,7 @@ export default {
     return {
       searchText: "", // 搜索框内容
       screen: "全部", // 筛选条件
+      sortType: '时间倒序', // 排序方式
       reverseOrder: false, // 是否为时间倒序，false表示时间正序
       /** questionnaires传入的顺序为时间正序，即按照创建时间从古至今的顺序排列 */
       questionnaires: [],
@@ -133,10 +189,12 @@ export default {
       console.log(response.data);
       this.questionnaires = response.data.data.questionnaireList;
     });
+    this.changeReverseOrderByTime();
   },
   inject: ["reload"],
 
   methods: {
+    /** 筛选是否发布 */
     changeScreen(i) {
       switch (i) {
         case "0":
@@ -168,20 +226,38 @@ export default {
         item.showed = !(item.status == 1);
       }
     },
-    changePositiveOrder() {
-      this.reverseOrder = false;
+
+    /** 更改排序方式 */
+    changeSortType(i) {
+      switch (i) {
+        case "0": this.sortType = "时间正序"; this.changePositiveOrderByTime(); break;
+        case "1": this.sortType = "时间倒序"; this.changeReverseOrderByTime(); break;
+        case "2": this.sortType = "答卷正序"; this.changePositiveOrderByNum(); break;
+        case "3": this.sortType = "答卷倒序"; this.changeReverseOrderByNum(); break;
+      }
+    },
+    changePositiveOrderByTime() {
+      this.questionnaires.sort(function(a, b) {
+        return a.creationTime < b.creationTime ? -1 : 1;
+      });
+    },
+    changeReverseOrderByTime() {
       this.questionnaires.sort(function(a, b) {
         return a.creationTime < b.creationTime ? 1 : -1;
       });
-      this.questionnaires = this.questionnaires.reverse();
     },
-    changeReverseOrder() {
-      this.reverseOrder = true;
+    changePositiveOrderByNum() {
       this.questionnaires.sort(function(a, b) {
-        return a.creationTime < b.creationTime ? 1 : -1;
+        return a.recycled < b.recycled ? 1 : -1;
+      });
+    },
+    changeReverseOrderByNum() {
+      this.questionnaires.sort(function(a, b) {
+        return a.recycled < b.recycled ? -1 : 1;
       });
     },
 
+    /** 关键词搜索问卷标题 */
     onSearch() {
       for (let item of this.questionnaires) {
         if (item.title.indexOf(this.searchText) !== -1) item.showed = true;
@@ -189,6 +265,7 @@ export default {
       }
     },
 
+    /** 跳转到编辑、发送、分析页面 */
     toEdit(item) {
       var param = item.questionnaireID;
       var myurl = "/editor" + "?" + "key=" + param;
@@ -204,12 +281,8 @@ export default {
       var myurl = "/resultAnalysis" + "?" + "qid=" + param;
       this.$router.push(myurl);
     },
-    toSheet(item) {
-      var param = item.questionnaireID;
-      var myurl = "/answerSheet" + "?" + "qid=" + param;
-      this.$router.push(myurl);
-    },
 
+    /** 问卷发布/停止/复制/删除功能 */
     stopIssue(item) {
       item.status = 2;
       this.$axios
@@ -244,7 +317,7 @@ export default {
           console.log(error.data);
         });
     },
-    qCopy(item) {
+    questionnaireCopy(item) {
       const clone = deepClone(item);
       this.$axios
         .post("/api/copyQuestionnaire", {
@@ -252,14 +325,16 @@ export default {
         })
         .then((response) => {
           console.log(response.data);
-          this.$message({
-            type: "success",
-            message: "复制成功!",
-          });
-          this.reload();
+          clone.questionnaireID =
+            response.data.data.questionnaire.questionnaireID;
+          clone.title = response.data.data.questionnaire.title;
+          clone.creationTime = response.data.data.questionnaire.createdTime;
+          clone.status = 2;
+          clone.recycled = 0;
+          this.questionnaires.push(clone);
         });
     },
-    qDelete(item) {
+    questionnaireDelete(item) {
       this.$confirm("是否删除该问卷?", "提示", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
@@ -291,7 +366,9 @@ export default {
     },
     folder(item) {},
   },
+
   mounted() {
+    /** 监听键盘回车 */
     var input = document.getElementById("myInput");
     input.addEventListener("keyup", function(event) {
       event.preventDefault();
@@ -300,6 +377,7 @@ export default {
       }
     });
 
+    /** 规范时间格式 */
     Date.prototype.Format = function(fmt) {
       // author: meizz
       var o = {
