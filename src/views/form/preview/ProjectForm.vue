@@ -234,24 +234,4 @@ export default {
 .submit-btn-form-item button {
   width: 20%;
 }
-
-@media screen and (max-width: 750px) {
-  .project-form {
-    margin: 0;
-    width: 100% !important;
-    background-color: white;
-  }
-  .logo-img {
-    max-height: 2.94rem;
-  }
-  .submit-btn-form-item {
-    text-align: center;
-  }
-  .submit-btn-form-item button {
-    width: 80%;
-  }
-  .project-form .describe-html img {
-    width: 95vw !important;
-  }
-}
 </style>

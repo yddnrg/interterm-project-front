@@ -60,23 +60,37 @@ export default {
         showBtns: true,
       },
       writeStatus: 0,
+      secretKey: "",
     };
   },
   async created() {
-    let key = this.$route.params.key;
-    this.projectConfig.projectKey = key;
+    this.secretkey = this.$route.params.key;
+    this.turnKey();
     this.queryProjectSetting();
   },
   methods: {
-    queryProjectSetting() {
+    turnKey() {
       this.$axios
-        .post(`/api/questionnaire_info`, { qid: this.projectConfig.projectKey })
+        .post(`/api/turn_key`, { secretKey: this.secretKey })
         .then((res) => {
-          console.log("questionnaire info");
-          console.log(res);
-          this.project = res.data.data.Questionnaire;
-          this.writeStatus = this.project.status == 0 ? 0 : 1;
+          this.projectConfig.projectKey = res.data.data.QuestionnaireID;
         });
+    },
+    queryProjectSetting() {
+      if (this.projectKey) {
+        this.$axios
+          .post(`/api/questionnaire_info`, {
+            qid: this.projectConfig.projectKey,
+          })
+          .then((res) => {
+            console.log("questionnaire info");
+            console.log(res);
+            this.project = res.data.data.Questionnaire;
+            this.writeStatus = this.project.status == 0 ? 0 : 1;
+          });
+      } else {
+        this.writeStatus = 0;
+      }
     },
     openPublicResultHandle() {
       let projectKey = this.projectConfig.projectKey;
@@ -95,6 +109,8 @@ export default {
     submitForm(data) {
       // 完成时间
       let inActiveTime = document.getElementById("inActiveTime").innerText;
+      console.log(data.formModel);
+      console.log(data.labelFormModel);
       this.$api
         .post("/user/project/result/create", {
           completeTime: inActiveTime,
