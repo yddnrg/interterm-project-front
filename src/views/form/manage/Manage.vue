@@ -86,7 +86,8 @@
                     <el-col :span="14">
                       <el-button type="text" icon="el-icon-edit" @click="toEdit(item)">编辑问卷</el-button>
                       <el-button type="text" icon="el-icon-s-promotion" @click="toSend(item)">发送问卷</el-button>
-                      <el-button type="text" icon="el-icon-s-data" @click="toAnalysis(item)">分析&下载</el-button>
+                      <el-button type="text" icon="el-icon-s-data" @click="toAnalysis(item)">数据分析</el-button>
+                      <el-button type="text" icon="el-icon-s-order" @click="toSheet(item)">答卷查看&下载</el-button>
                     </el-col>
                     <el-col style="float: right" :span="5">
                       <el-button
@@ -190,6 +191,7 @@ export default {
     });
     this.changeReverseOrderByTime();
   },
+  inject: ["reload"],
 
   methods: {
     /** 筛选是否发布 */
@@ -279,16 +281,25 @@ export default {
       var myurl = "/resultAnalysis" + "?" + "qid=" + param;
       this.$router.push(myurl);
     },
+    toSheet(item) {
+      var param = item.questionnaireID;
+      var myurl = "/answerSheet" + "?" + "qid=" + param;
+      this.$router.push(myurl);
+    },
 
     /** 问卷发布/停止/复制/删除功能 */
     stopIssue(item) {
       item.status = 2;
       this.$axios
-        .post("/api/stopIssue", {
+        .post("/api/closeQuestionnaire", {
           qid: item.questionnaireID,
         })
         .then((response) => {
-          console.log(response.data);
+          console.log("stop issue");
+          this.$message({
+            message: "问卷已停止",
+            type: "success",
+          });
         })
         .catch((error) => {
           console.log(error.data);
@@ -297,11 +308,15 @@ export default {
     issue(item) {
       item.status = 1;
       this.$axios
-        .post("/api/issue", {
+        .post("/api/startQuestionnaire", {
           qid: item.questionnaireID,
         })
         .then((response) => {
-          console.log(response.data);
+          console.log("issue");
+          this.$message({
+            message: "问卷已发布",
+            type: "success",
+          });
         })
         .catch((error) => {
           console.log(error.data);
@@ -310,18 +325,16 @@ export default {
     questionnaireCopy(item) {
       const clone = deepClone(item);
       this.$axios
-        .get("/api/copyQuestionnaire", {
+        .post("/api/copyQuestionnaire", {
           qid: item.questionnaireID,
         })
         .then((response) => {
           console.log(response.data);
-          clone.questionnaireID =
-            response.data.data.questionnaire.questionnaireID;
-          clone.title = response.data.data.questionnaire.title;
-          clone.creationTime = response.data.data.questionnaire.createdTime;
-          clone.status = 2;
-          clone.recycled = 0;
-          this.questionnaires.push(clone);
+          this.$message({
+            type: "success",
+            message: "复制成功!",
+          });
+          this.reload();
         });
     },
     questionnaireDelete(item) {
@@ -340,11 +353,11 @@ export default {
             .then((response) => {
               console.log(response.data);
               this.questionnaires.pop(item);
-
               this.$message({
                 type: "success",
                 message: "删除成功!",
               });
+              this.reload();
             });
         })
         .catch(() => {
@@ -405,8 +418,8 @@ export default {
 
 .qMain {
   background-color: #ffffff;
-  border: 1px solid #d8d8d8;
-  border-radius: 5px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
   height: 110px;
   margin-bottom: 20px;
 }

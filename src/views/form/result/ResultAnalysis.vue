@@ -112,7 +112,7 @@
         </div>
 
         <!-- pdf 预览 -->
-        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="65%" center>
+        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="75%" center>
           <div class="dialogPdf">
             <div class="pdfPreview" id="pdfDom">
               <div class="head">
@@ -192,7 +192,7 @@ export default {
       });
     this.$axios
       .post("/api/questionnaire/trans_excel", {
-        questionnaireID: this.$route.params.qid,
+        questionnaireID: this.$route.query.qid,
         // questionnaireID: 1,
       })
       .then((Response) => {
@@ -202,8 +202,9 @@ export default {
             type: "error",
           });
         } else {
-          this.jsonExcel = Response.data.data;
+          this.excelList = Response.data.data.excelList;
           console.log("excel");
+          console.log(Response.data.data.excelList);
         }
       });
 
@@ -216,12 +217,13 @@ export default {
       qid: "",
       jsonExcel: [],
       questionnaire: [],
-      excelList: [
-        ["id", "姓名",'性别', "第一题"],
-        [1, '张三', '男','苹果'],
-        [2, '李四', '男','西瓜'],
-        [3, '王五', '女','香蕉'],
-      ],
+      excelList: [],
+      //   [
+      //     ["id", "姓名",'性别', "第一题"],
+      //     [1, '张三', '男','苹果'],
+      //     [2, '李四', '男','西瓜'],
+      //     [3, '王五', '女','香蕉'],
+      //   ],
       //   {
       //     id: "q01",
       //     title: "关于水果偏好的调查",
@@ -338,6 +340,7 @@ export default {
       let workSheet = XLSX.utils.aoa_to_sheet(aoa);
       let workBook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workBook, workSheet, "sheet1");
+      console.log("out before");
       XLSX.writeFile(workBook, "统计结果.xlsx");
     },
   },
