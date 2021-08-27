@@ -1,14 +1,29 @@
 <template>
   <div class="user">
     <el-container class="container">
+      <el-drawer title="请选择要创建的问卷类型" :visible.sync="drawer" direction="ltr">
+        <div class="questionnaireTypeButton">
+          <el-button @click="createNormal" class="manageNewButton" type="info" plain>普通问卷</el-button>
+        </div>
+        <div class="questionnaireTypeButton">
+          <el-button @click="createVote" class="manageNewButton" type="info" plain>投票问卷</el-button>
+        </div>
+        <div class="questionnaireTypeButton">
+          <el-button @click="createApply" class="manageNewButton" type="info" plain>报名问卷</el-button>
+        </div>
+        <div class="questionnaireTypeButton">
+          <el-button @click="createTest" class="manageNewButton" type="info" plain>考试问卷</el-button>
+        </div>
+        <div class="questionnaireTypeButton">
+          <el-button @click="createPunch" class="manageNewButton" type="info" plain>疫情打卡问卷</el-button>
+        </div>
+      </el-drawer>
       <el-aside width="220px" class="leftMenu">
         <div>
-          <el-button class="newBlank" @click="createBlankTemplate" type="primary"><i class="el-icon-edit"></i>  新建问卷</el-button>
+          <el-button class="newBlank" @click="beginDrawer" type="primary"><i class="el-icon-edit"></i> 新建问卷</el-button>
         </div>
         <el-menu class="userMenu" default-active="/manage" @open="handleOpen" @close="handleClose">
-          <el-menu-item index="/manage" @click.native="manageQuestionnaire">
-            <i style="margin-right:0" class="el-icon-menu"></i>管理问卷
-          </el-menu-item>
+          <el-menu-item index="/manage" @click.native="manageQuestionnaire"> <i style="margin-right:0" class="el-icon-menu"></i>管理问卷 </el-menu-item>
           <el-menu-item index="/recycle" @click.native="recycle">
             <i style="margin-right:0" class="el-icon-delete"></i>
             <span slot="title">回收站</span>
@@ -33,6 +48,11 @@
 <script>
 import { formConf } from "@/components/generator/config";
 export default {
+  data() {
+    return {
+      drawer: false,
+    };
+  },
   methods: {
     handleOpen(key, keyPath) {
       console.log(key, keyPath);
@@ -43,7 +63,7 @@ export default {
     createBlankTemplate() {
       this.$axios
         .post("/api/createQuestionnaire", {
-          questionnaireType: "0",
+          questionnaireType: 0,
           description: formConf.description,
           title: formConf.title,
         })
@@ -55,6 +75,10 @@ export default {
             query: { key: res.data.data.Questionnaire.questionnaireID },
           });
         });
+    },
+    beginDrawer() {
+      console.log("drawer");
+      this.drawer = true;
     },
     recycle() {
       this.$router.push({
@@ -78,6 +102,86 @@ export default {
         path: "/",
       });
     },
+    createNormal() {
+      this.$axios
+        .post("/api/createQuestionnaire", {
+          questionnaireType: 0,
+          description: formConf.description,
+          title: formConf.title,
+        })
+        .then((res) => {
+          console.log("create");
+          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          this.$router.push({
+            path: "/editor",
+            query: { key: res.data.data.Questionnaire.questionnaireID, type: 0 },
+          });
+        });
+    },
+    createVote() {
+      this.$axios
+        .post("/api/createQuestionnaire", {
+          questionnaireType: 1,
+          description: formConf.description,
+          title: formConf.title,
+        })
+        .then((res) => {
+          console.log("create");
+          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          this.$router.push({
+            path: "/editor",
+            query: { key: res.data.data.Questionnaire.questionnaireID, type: 1 },
+          });
+        });
+    },
+    createApply() {
+      this.$axios
+        .post("/api/createQuestionnaire", {
+          questionnaireType: 2,
+          description: formConf.description,
+          title: formConf.title,
+        })
+        .then((res) => {
+          console.log("create");
+          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          this.$router.push({
+            path: "/editor",
+            query: { key: res.data.data.Questionnaire.questionnaireID, type: 2 },
+          });
+        });
+    },
+    createTest() {
+      this.$axios
+        .post("/api/createQuestionnaire", {
+          questionnaireType: 3,
+          description: formConf.description,
+          title: formConf.title,
+        })
+        .then((res) => {
+          console.log("create");
+          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          this.$router.push({
+            path: "/editor",
+            query: { key: res.data.data.Questionnaire.questionnaireID, type: 3 },
+          });
+        });
+    },
+  },
+  createPunch() {
+    this.$axios
+      .post("/api/createQuestionnaire", {
+        questionnaireType: 4,
+        description: formConf.description,
+        title: formConf.title,
+      })
+      .then((res) => {
+        console.log("create");
+        console.log(typeof res.data.data.Questionnaire.questionnaireID);
+        this.$router.push({
+          path: "/editor",
+          query: { key: res.data.data.Questionnaire.questionnaireID, type: 4 },
+        });
+      });
   },
 };
 </script>
@@ -112,5 +216,18 @@ export default {
   border-radius: 8px;
   margin-top: 20px;
   text-align: center;
+}
+
+.questionnaireTypeButton {
+  margin: 40px 80px 40px 100px;
+  height: 50px;
+}
+
+.manageNewButton {
+  width: 80%;
+  height: 50px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
 }
 </style>

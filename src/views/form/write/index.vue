@@ -1,42 +1,32 @@
 <template>
-  <div class="write-container">
-    <h1 id="inActiveTime" style="display: none;" />
-    <div v-if="writeStatus == 0" class="title-icon-view">
-      <div class="icon-view-error">
-        <i class="el-icon-close all-icon" />
+  <div class="writeMain">
+    <div class="write-container">
+      <h1 id="inActiveTime" style="display: none;" />
+      <div v-if="writeStatus == 0" class="title-icon-view">
+        <div class="icon-view-error">
+          <i class="el-icon-close all-icon" />
+        </div>
+        <p style="text-align: center;">
+          <span>问卷不存在或未开放</span>
+        </p>
       </div>
-      <p style="text-align: center;">
-        <span>问卷不存在或未开放</span>
-      </p>
-    </div>
-    <div v-if="writeStatus == 1">
-      <project-form
-        v-if="projectConfig.projectKey"
-        :project-config="projectConfig"
-        @submit="submitForm"
-      />
-    </div>
-    <div v-if="writeStatus == 2" class="title-icon-view">
-      <div class="icon-view-success">
-        <i class="el-icon-check all-icon" />
+      <div v-if="writeStatus == 1">
+        <project-form v-if="projectConfig.projectKey" :project-config="projectConfig" @submit="submitForm" />
       </div>
-      <p style="text-align: center;">
-        <span>您已完成本次填写，感谢您的帮助与支持</span>
-      </p>
-      <el-button
-        v-if="project.questionnaireType == 1"
-        type="primary"
-        @click="openPublicResultHandle"
-      >
-        查看数据
-      </el-button>
-      <el-button
-        v-if="project.questionnaireType == 3"
-        type="primary"
-        @click="openExamResultHandle"
-      >
-        查看考试结果
-      </el-button>
+      <div v-if="writeStatus == 2" class="title-icon-view">
+        <div class="icon-view-success">
+          <i class="el-icon-check all-icon" />
+        </div>
+        <p style="text-align: center;">
+          <span>您已完成本次填写，感谢您的帮助与支持</span>
+        </p>
+        <el-button v-if="project.questionnaireType == 1" type="primary" @click="openPublicResultHandle">
+          查看数据
+        </el-button>
+        <el-button v-if="project.questionnaireType == 3" type="primary" @click="openExamResultHandle">
+          查看考试结果
+        </el-button>
+      </div>
     </div>
   </div>
 </template>
@@ -62,21 +52,37 @@ export default {
       writeStatus: 0,
     };
   },
-  async created() {
+  mounted() {
+    console.log(this.$store.state.isLogin);
+    this.$axios.get("/api/my_info").then((response) => {
+      console.log(response.data);
+    });
+  },
+  created() {
     let key = this.$route.params.key;
     this.projectConfig.projectKey = key;
     this.queryProjectSetting();
   },
   methods: {
     queryProjectSetting() {
-      this.$axios
-        .post(`/api/questionnaire_info`, { qid: this.projectConfig.projectKey })
-        .then((res) => {
-          console.log("questionnaire info");
-          console.log(res);
-          this.project = res.data.data.Questionnaire;
-          this.writeStatus = this.project.status == 0 ? 0 : 1;
-        });
+      this.$axios.post("/api/questionnaire_info", { qid: this.projectConfig.projectKey }).then((res) => {
+        console.log("questionnaire info");
+        console.log(res);
+        this.project = res.data.data.Questionnaire;
+        this.writeStatus = this.project.status == 0 ? 0 : 1;
+      });
+      this.project.questionnaireType = 1;
+      if (this.project.questionnaireType == 1) {
+        if (!this.$store.state.isLogin) {
+          this.$message({
+            message: "投票问卷 请先登录",
+            type: "warning",
+            duration: 5000,
+          });
+          this.$router.push("/login");
+          
+        }
+      }
     },
     openPublicResultHandle() {
       let projectKey = this.projectConfig.projectKey;
@@ -116,14 +122,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.writeMain {
+  margin-top: 50px;
+}
+
 .write-container {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
+  margin: 0 auto;
+  background-color: white;
+  width: 80%;
+  border-radius: 10px;
+  padding: 20px;
 }
 
 .title-icon-view {
+  margin-top: 50px;
   display: flex;
   align-items: center;
   align-content: center;
@@ -131,6 +143,7 @@ export default {
   flex-direction: column;
   height: 100%;
   width: 100%;
+  margin-bottom: 100px;
 }
 
 .icon-view-error {
@@ -142,6 +155,7 @@ export default {
   align-content: center;
   align-items: center;
   justify-content: center;
+  margin-bottom: 20px;
 }
 
 .icon-view-success {

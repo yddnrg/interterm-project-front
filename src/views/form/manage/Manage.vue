@@ -1,6 +1,5 @@
 <template>
   <div class="about">
-    <keep-alive>
       <el-container>
         <el-header class="header">
           <h2>问卷列表</h2>
@@ -74,7 +73,6 @@
           </div>
         </el-main>
       </el-container>
-    </keep-alive>
   </div>
 </template>
 

@@ -3,49 +3,21 @@
     <div class="logo-content">
       <span class="hello">Hello ，</span>
       <span class="tips">欢迎使用问卷星球！</span>
-      <el-tabs
-        v-if="formType == 'login'"
-        v-model="loginType"
-        class="login-form-tab"
-      >
+      <el-tabs v-if="formType == 'login'" v-model="loginType" class="login-form-tab">
         <el-tab-pane label="账号密码登录" name="account">
-          <el-form
-            ref="accountLoginForm"
-            :model="loginForm"
-            class="account-login-form"
-            hide-required-asterisk
-            label-position="top"
-            size="small"
-            status-icon
-            @keyup.enter.native="loginHandle"
-          >
+          <el-form ref="accountLoginForm" :model="loginForm" class="account-login-form" hide-required-asterisk label-position="top" size="small" status-icon @keyup.enter.native="loginHandle">
             <el-form-item prop="account">
-              <el-input
-                v-model="loginForm.username"
-                autocomplete="off"
-                placeholder="请输入用户名/邮箱"
-                prefix-icon="el-icon-user-solid"
-              />
+              <el-input v-model="loginForm.username" autocomplete="off" placeholder="请输入用户名/邮箱" prefix-icon="el-icon-user-solid" />
             </el-form-item>
             <el-form-item prop="password">
-              <el-input
-                v-model="loginForm.password"
-                autocomplete="off"
-                placeholder="请输入密码"
-                prefix-icon="el-icon-lock"
-                show-password
-              />
+              <el-input v-model="loginForm.password" autocomplete="off" placeholder="请输入密码" prefix-icon="el-icon-lock" show-password />
             </el-form-item>
             <el-form-item>
               <el-button type="primary" @click="loginHandle">登录</el-button>
             </el-form-item>
           </el-form>
-          <el-link class="link-btn-left" @click="toForgetPwdHandle"
-            >忘记密码？</el-link
-          >
-          <el-link class="link-btn-right" @click="formType = 'reg'"
-            >立即注册</el-link
-          >
+          <el-link class="link-btn-left" @click="toForgetPwdHandle">忘记密码？</el-link>
+          <el-link class="link-btn-right" @click="formType = 'reg'">立即注册</el-link>
         </el-tab-pane>
       </el-tabs>
       <register v-else @success="registerSuccessHandle" />
@@ -105,7 +77,12 @@ export default {
           if (Response.data.status === 0) {
             this.$message.success("登录成功");
             this.$store.commit("login");
-            this.$router.push("/manage");
+            if (this.$store.state.voteUrl != "") {
+              let myurl = this.$store.state.voteUrl;
+              this.$store.commit("resetUrl");
+            } else {
+              this.$router.push("/manage");
+            }
           } else {
             this.$message.warning(Response.data.msg);
           }
