@@ -130,6 +130,7 @@ import {
   formConf,
   inputComponents,
   selectComponents,
+  geoComponents
 } from "@/components/generator/config";
 import { deepClone } from "@/utils";
 import { dbDataConvertForItemJson, formItemConvertData } from "@/utils/convert";
@@ -174,6 +175,10 @@ export default {
         {
           title: "选择型组件",
           list: selectComponents,
+        },
+        {
+          title: "地理型组件",
+          list: geoComponents,
         },
       ],
     };
@@ -302,7 +307,7 @@ export default {
           console.log("item info");
           console.log(res);
           this.drawingList = res.data.data.questionList.map((item) => dbDataConvertForItemJson(item));
-          console.log(dbDataConvertForItemJson(res.data.data.questionList[1]))
+          console.log(dbDataConvertForItemJson(res.data.data.questionList[0]))
         });
     },
     activeFormItem(currentItem) {

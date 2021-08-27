@@ -19,7 +19,7 @@ const processType = {
 
 const layouts = {
   colFormItem(h, scheme) {
-    console.log("colFormItem");
+    // console.log("colFormItem");
     const config = scheme.__config__;
     const listeners = buildListeners.call(this, scheme);
     const { formConfCopy } = this;
@@ -51,7 +51,7 @@ const layouts = {
     );
   },
   rowFormItem(h, scheme) {
-    console.log("rowFormItem");
+    // console.log("rowFormItem");
     let child = renderChildren.apply(this, arguments);
     if (scheme.type === "flex") {
       child = (
@@ -74,7 +74,7 @@ const layouts = {
 
 function renderFrom(h) {
   const { formConfCopy } = this;
-  console.log("renderForm");
+  // console.log("renderForm");
   return (
     <el-row gutter={formConfCopy.gutter}>
       <el-form
@@ -97,7 +97,7 @@ function renderFrom(h) {
 // eslint-disable-next-line no-unused-vars
 function formBtns(h) {
   const { formConfCopy } = this;
-  console.log("formBtns");
+  // console.log("formBtns");
   let style = {
     "background-color": formConfCopy.submitBtnColor,
     "border-color": formConfCopy.submitBtnColor,
@@ -141,7 +141,7 @@ function formBtns(h) {
 }
 
 function renderFormItem(h, elementList) {
-  console.log("renderFormItem");
+  // console.log("renderFormItem");
   return elementList.map((scheme) => {
     const config = scheme.__config__;
     const layout = layouts[config.layout];
@@ -154,14 +154,14 @@ function renderFormItem(h, elementList) {
 }
 
 function renderChildren(h, scheme) {
-  console.log("renderChildren");
+  // console.log("renderChildren");
   const config = scheme.__config__;
   if (!Array.isArray(config.children)) return null;
   return renderFormItem.call(this, h, config.children);
 }
 
 function setValue(event, config, scheme) {
-  console.log("setValue");
+  // console.log("setValue");
   this.$set(config, "defaultValue", event);
   this.$set(this[this.formConf.formModel], scheme.__vModel__, event);
   setValueLabel.call(this, event, config, scheme);
@@ -171,7 +171,7 @@ function setValue(event, config, scheme) {
  * radio checkbox 其他输入框值处理
  */
 function setOtherValueLabel(event, config) {
-  console.log("setOtherValueLabel");
+  // console.log("setOtherValueLabel");
   let value = this[this.formConf.formModel][config.__vModel__];
   // 临时保存其他的选项值
   this.$nextTick(() => {
@@ -180,7 +180,7 @@ function setOtherValueLabel(event, config) {
       `${config.__vModel__}other`,
       event
     );
-    console.log(this[this.formConf.labelFormModel]);
+    // console.log(this[this.formConf.labelFormModel]);
     setValueLabel.call(this, value, config.__config__, config);
   });
 }
@@ -194,7 +194,7 @@ function setOtherValueLabel(event, config) {
  * @param scheme
  */
 function setValueLabel(event, config, scheme) {
-  console.log("setValueLabel");
+  // console.log("setValueLabel");
   // 需要处理的类型 如果是input等则不需要处理
   let tagOptionKey = processType[config.tag];
   if (tagOptionKey) {
@@ -229,9 +229,9 @@ function setValueLabel(event, config, scheme) {
     } else {
       // 单选 其他自定义输入
       if (event == 0) {
-        console.log(
-          this[this.formConf.labelFormModel][`${scheme.__vModel__}other`]
-        );
+        // console.log(
+        //   this[this.formConf.labelFormModel][`${scheme.__vModel__}other`]
+        // );
         // 如果选择了其他，把label存在field字段，把输入框内容存在fieldother字段
         let item = _.find(_.get(scheme, tagOptionKey), { value: event });
         this.$set(
@@ -272,7 +272,7 @@ function setValueLabel(event, config, scheme) {
 }
 
 function getObject(array, key, value) {
-  console.log("getObject");
+  // console.log("getObject");
   let o;
   array.some(function iter(a) {
     if (a[key] === value) {
@@ -285,7 +285,7 @@ function getObject(array, key, value) {
 }
 
 function buildListeners(scheme) {
-  console.log("buildListeners");
+  // console.log("buildListeners");
   const config = scheme.__config__;
   const methods = this.formConf.__methods__ || {};
   const listeners = {};
@@ -336,7 +336,7 @@ export default {
   },
   methods: {
     initLabelFormData(componentList, formData) {
-      console.log("initLabelFormData");
+      // console.log("initLabelFormData");
       // 获取选择项选中的显示的值
       componentList.forEach((cur) => {
         let temConfig = cur.__config__;
@@ -372,7 +372,7 @@ export default {
       });
     },
     initFormData(componentList, formData) {
-      console.log("initFormData");
+      // console.log("initFormData");
       // 设置默认值
       componentList.forEach((cur) => {
         const config = cur.__config__;
@@ -386,6 +386,7 @@ export default {
     buildRules(componentList, rules) {
       console.log("buildRules");
       componentList.forEach((cur) => {
+        console.log(cur);
         let flag = "";
         if (flag) {
           console.log("return");
@@ -394,6 +395,7 @@ export default {
         const config = cur.__config__;
         // 处理其他输入必填校验
         const validateOtherInput = (rule, value, callback) => {
+          console.log("校验")
           // 0 等于选中其他
           if (value == 0 || (Array.isArray(value) && value.includes(0))) {
             if (!this[this.formConf.labelFormModel][`${rule.field}other`]) {
@@ -406,6 +408,7 @@ export default {
           }
         };
         if (Array.isArray(config.regList)) {
+          console.log("Array");
           // 必填其他输入框校验
           if (["RADIO", "CHECKBOX"].includes(cur.typeId)) {
             const required = {
@@ -437,12 +440,12 @@ export default {
       });
     },
     resetForm() {
-      console.log("resetForm");
+      // console.log("resetForm");
       this.formConfCopy = deepClone(this.formConf);
       this.$refs[this.formConf.formRef].resetFields();
     },
     submitForm() {
-      console.log("submitForm");
+      // console.log("submitForm");
       this.$refs[this.formConf.formRef].validate((valid) => {
         if (!valid) {
           setTimeout(() => {

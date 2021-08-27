@@ -1,6 +1,5 @@
 <template>
   <div class="write-container">
-    <h1 id="inActiveTime" style="display: none;" />
     <div v-if="writeStatus == 0" class="title-icon-view">
       <div class="icon-view-error">
         <i class="el-icon-close all-icon" />
@@ -10,11 +9,7 @@
       </p>
     </div>
     <div v-if="writeStatus == 1">
-      <project-form
-        v-if="projectConfig.projectKey"
-        :project-config="projectConfig"
-        @submit="submitForm"
-      />
+      <project-form :project-config="projectConfig" @submit="submitForm" />
     </div>
     <div v-if="writeStatus == 2" class="title-icon-view">
       <div class="icon-view-success">
@@ -52,7 +47,6 @@ export default {
   props: {},
   data() {
     return {
-      inActiveTime: 0,
       project: {},
       projectConfig: {
         projectKey: "",
@@ -64,20 +58,50 @@ export default {
     };
   },
   async created() {
-    this.secretkey = this.$route.params.key;
-    this.turnKey();
+    /** 规范时间格式 */
+    Date.prototype.Format = function(fmt) {
+      // author: meizz
+      var o = {
+        "M+": this.getMonth() + 1, // 月份
+        "d+": this.getDate(), // 日
+        "h+": this.getHours(), // 小时
+        "m+": this.getMinutes(), // 分
+        "s+": this.getSeconds(), // 秒
+        "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+        S: this.getMilliseconds(), // 毫秒
+      };
+      if (/(y+)/.test(fmt))
+        fmt = fmt.replace(
+          RegExp.$1,
+          (this.getFullYear() + "").substr(4 - RegExp.$1.length)
+        );
+      for (var k in o)
+        if (new RegExp("(" + k + ")").test(fmt))
+          fmt = fmt.replace(
+            RegExp.$1,
+            RegExp.$1.length == 1
+              ? o[k]
+              : ("00" + o[k]).substr(("" + o[k]).length)
+          );
+      return fmt;
+    };
+    // this.secretkey = this.$route.params.key;
+    // this.turnKey();
+    this.projectConfig.projectKey = this.$route.query.key;
+    console.log(this.projectConfig.projectKey);
     this.queryProjectSetting();
   },
   methods: {
-    turnKey() {
-      this.$axios
-        .post(`/api/turn_key`, { secretKey: this.secretKey })
-        .then((res) => {
-          this.projectConfig.projectKey = res.data.data.QuestionnaireID;
-        });
-    },
+    // turnKey() {
+    //   this.$axios
+    //     .post(`/api/turn_key`, { secretKey: this.secretKey })
+    //     .then((res) => {
+    //       this.projectConfig.projectKey = res.data.data.QuestionnaireID;
+    //     });
+    // },
     queryProjectSetting() {
-      if (this.projectKey) {
+      console.log("queryProjectSetting");
+      if (this.projectConfig.projectKey) {
         this.$axios
           .post(`/api/questionnaire_info`, {
             qid: this.projectConfig.projectKey,
@@ -86,7 +110,8 @@ export default {
             console.log("questionnaire info");
             console.log(res);
             this.project = res.data.data.Questionnaire;
-            this.writeStatus = this.project.status == 0 ? 0 : 1;
+            // this.writeStatus = this.project.status == 0 ? 0 : 1;
+            this.writeStatus = 1;
           });
       } else {
         this.writeStatus = 0;
@@ -107,16 +132,14 @@ export default {
       });
     },
     submitForm(data) {
-      // 完成时间
-      let inActiveTime = document.getElementById("inActiveTime").innerText;
       console.log(data.formModel);
       console.log(data.labelFormModel);
-      this.$api
-        .post("/user/project/result/create", {
-          completeTime: inActiveTime,
+      this.$axios
+        .post("/api/fillQuestionnaire", {
+          completeTime: new Date().Format("yyyy-MM-dd hh:mm:ss"),
           projectKey: this.projectConfig.projectKey,
           originalData: data.formModel,
-          processData: data.labelFormModel,
+          processData: JSON.stringify(data.labelFormModel),
         })
         .then(() => {
           this.writeStatus = 2;
