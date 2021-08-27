@@ -45,13 +45,13 @@ export default {
     createBlankTemplate() {
       this.$axios
         .post("/api/createQuestionnaire", {
-          questionnaireType: 0,
+          questionnaireType: "0",
           description: formConf.description,
           title: formConf.title,
         })
         .then((res) => {
           console.log("create");
-          console.log(res.data.data.Questionnaire);
+          console.log(typeof res.data.data.Questionnaire.questionnaireID);
           this.$router.push({
             path: "/editor",
             query: { key: res.data.data.Questionnaire.questionnaireID },

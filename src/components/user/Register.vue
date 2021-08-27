@@ -47,7 +47,6 @@
               oninput="value=value.replace(/[^\d]/g,'')"
               placeholder="请输入验证码"
             >
-              <font-icon slot="prefix" class=" el-input__icon fa fa-shield" />
             </el-input>
             <el-button
               :disabled="emailValidateCodeBtn"

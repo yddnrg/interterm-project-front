@@ -1,17 +1,23 @@
 export default [
   {
     path: "/editor",
+    name: "Editor",
     component: () => import("../../views/form/editor/index.vue"),
   },
   {
     path: "/preview",
-    meta: { requireLogin: true },
+    name: "Preview",
     component: () => import("../../views/form/preview/index.vue"),
   },
   {
     path: "/resultAnalysis",
     name: "ResultAnalysis",
     component: () => import("../../views/form/result/ResultAnalysis.vue"),
+  },
+  {
+    path: "/write",
+    name: "Write",
+    component: () => import("../../views/form/write/index.vue"),
   },
   {
     path: "/result",
