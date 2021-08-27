@@ -2,7 +2,7 @@
   <div class="user">
     <el-container class="container">
       <el-aside width="220px" class="leftMenu">
-        <el-menu default-active="/userInfo" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose">
+        <el-menu :default-active="$route.path" class="el-menu-vertical-demo" @open="handleOpen" @close="handleClose">
           <el-menu-item index="/editor" @click.native="createBlankTemplate">
             <i class="el-icon-edit"></i>
             <span slot="title">新建问卷</span>

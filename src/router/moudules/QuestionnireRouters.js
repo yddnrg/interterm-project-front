@@ -18,4 +18,9 @@ export default [
     name: "Result",
     component: () => import("../../views/form/result/Result"),
   },
+  {
+    path: "/examResult",
+    name: "ExamResult",
+    component: () => import("../../views/form/result/ExamResult.vue")
+  }
 ];
