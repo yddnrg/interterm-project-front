@@ -7,8 +7,8 @@
       </div>
       <el-menu :default-active="this.$route.path" id="navElMenu" class="el-menu-demo" mode="horizontal" active-text-color="#5698c3" router>
         <el-menu-item class="navMenuItem" index="/"><i class="el-icon-house"></i>首页</el-menu-item>
-        <el-menu-item class="navMenuItem" index="/manage" style="margin-right:30px" v-if="$store.state.isLogin"><i class="el-icon-user"></i>{{ userName }}</el-menu-item>
-        <el-menu-item class="navMenuItem" index="/login" style="margin-right:30px" v-else><i class="el-icon-user"></i>尚未登录</el-menu-item>
+        <el-menu-item class="navMenuItem" index="/manage" v-if="$store.state.isLogin"><i class="el-icon-user"></i>{{ userName }}</el-menu-item>
+        <el-menu-item class="navMenuItem" index="/login" v-else><i class="el-icon-user"></i>尚未登录</el-menu-item>
       </el-menu>
     </div>
   </div>
@@ -55,7 +55,6 @@ export default {
   align-items: center;
   background-color: white;
   box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
 }
 .navIcon {
   width: 300px;

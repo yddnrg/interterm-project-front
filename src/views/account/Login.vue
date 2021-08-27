@@ -87,7 +87,7 @@ export default {
           if (Response.data.status === 0) {
             this.$message.success("登录成功");
             this.$store.commit("login");
-            this.$router.push("/user/home");
+            this.$router.push("/manage");
           } else {
             this.$message.warning(Response.data.msg);
           }

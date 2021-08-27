@@ -18,4 +18,9 @@ export default [
     name: "Result",
     component: () => import("../../views/form/result/Result"),
   },
+  {
+    path: "/answerSheet",
+    name: "AnswerSheet",
+    component: () => import("../../views/form/result/AnswerSheet.vue"),
+  },
 ];

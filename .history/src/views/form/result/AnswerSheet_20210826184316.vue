@@ -1,0 +1,79 @@
+<template>
+  <div class="nav">
+    <div class="answerSheetMain">
+      <el-table :data="answerSheet" border style="width: 100%">
+        <el-table-column fixed prop="id" label="ID" width="120"> </el-table-column>
+        <el-table-column prop="time" label="时间" width="300"> </el-table-column>
+        <el-table-column prop="name" label="作答者" width="180"> </el-table-column>
+        <el-table-column fixed="right" label="查看问卷" width="120">
+          <template slot-scope="scope">
+            <el-button @click="toInfo(scope.row)" type="text">查看</el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class="answerToExcel">
+            <el-button type="success" @click="exportExcel" style="width:180px;height:40px" round>导出EXCEL</el-button>
+          </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      answerSheet: [],
+    };
+  },
+  mounted() {
+    this.$axios
+      .post("/api/questionnaire/answerlist", {
+        questionnaireID: this.$route.query.qid,
+      })
+      .then((Response) => {
+        if (Response.data.status != 0) {
+          this.$message({
+            message: Response.data.msg,
+            type: "error",
+          });
+        } else {
+          console.log("answerSheet");
+          console.log(Response.data.data);
+          this.answerSheet = Response.data.data.answerList;
+        }
+      });
+  },
+  methods: {
+    toInfo(item) {
+        let thisAid = item.userID;
+    //   let thisAid = 114514;
+      this.$router.push({
+          path:"/result",
+          query:{
+              qid:this.$route.query.qid,
+              aid:thisAid
+          }
+      })
+    },
+  },
+};
+</script>
+
+<style scoped>
+.nav {
+  background-color: #ffffff;
+  margin: 50px 200px 0;
+  padding-bottom: 15px;
+  height: 100%;
+}
+
+.answerSheetMain {
+  margin: 0 auto;
+  padding: 50px;
+}
+
+.answerToExcel{
+    text-align: center;
+    margin-top: 80px;
+}
+</style>
