@@ -155,7 +155,7 @@
 }
 
 .container {
-    padding: 10px 0 80px;
+    padding: 0 0 80px;
     height: 100%;
 }
 
@@ -164,6 +164,8 @@
     height: 540px;
     background-color: #FFFFFF;
     padding-left: 100px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 
 .avatar {
@@ -177,6 +179,8 @@
 .info_main {
     background-color: #FFFFFF;
     margin-left: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 
 h2 {
