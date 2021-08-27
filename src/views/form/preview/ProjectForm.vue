@@ -40,7 +40,6 @@ export default {
     projectConfig: {
       projectKey: "",
       showBtns: true,
-      // 项目种类  1 普通  2模板
       projectKind: 1,
     },
   },

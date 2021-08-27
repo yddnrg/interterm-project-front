@@ -23,10 +23,16 @@ export default {
               />
             </el-radio>
           );
-        } else {
+        } else if (item.tot == 0) {
           list.push(
             <el-radio label={item.value} border={conf.border}>
               {item.label}
+            </el-radio>
+          );
+        } else {
+          list.push(
+            <el-radio label={item.value} border={conf.border}>
+              {item.label}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;总人数:{item.tot}&nbsp;&nbsp;&nbsp;剩余人数:{item.rest}
             </el-radio>
           );
         }

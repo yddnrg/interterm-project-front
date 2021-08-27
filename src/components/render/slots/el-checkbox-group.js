@@ -27,10 +27,16 @@ export default {
               />
             </div>
           );
-        } else {
+        } else if (item.tot == 0) {
           list.push(
             <el-checkbox label={item.value} border={conf.border}>
               {item.label}
+            </el-checkbox>
+          );
+        } else {
+          list.push(
+            <el-checkbox label={item.value} border={conf.border}>
+              {item.label}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;总人数:{item.tot}&nbsp;&nbsp;&nbsp;剩余人数:{item.rest}
             </el-checkbox>
           );
         }

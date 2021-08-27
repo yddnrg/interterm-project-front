@@ -114,6 +114,7 @@
             :active-data="activeData"
             :form-conf="formConf"
             :show-field="!!drawingList.length"
+            :project-type="projectType"
             @tag-change="tagChange"
             @data-change="updateProjectItemInfo"
         />
@@ -167,6 +168,7 @@ export default {
       saveDrawingListDebounce: debounce(340, saveDrawingList),
       saveIdGlobalDebounce: debounce(340, saveIdGlobal),
       projectKey: "",
+      projectType:0,
       leftComponents: [
         {
           title: "输入型组件",
@@ -237,6 +239,7 @@ export default {
         console.log(res);
         this.formConf.title = res.data.data.Questionnaire.title;
         this.formConf.description = res.data.data.Questionnaire.description;
+        this.projectType=res.data.data.Questionnaire.questionnaireType;
       });
     // 全局组件Id
 
@@ -262,6 +265,11 @@ export default {
     }),
     updateProjectItemInfo(val) {
       console.log("update Item");
+      val.__slot__.options.forEach((item)=>{
+        if(item.tot!=0){
+        item.rest=item.tot
+        }
+      })
       let data = formItemConvertData(val, this.projectKey);
       console.log(data);
       this.$axios
@@ -373,7 +381,6 @@ export default {
     createIdAndKey(item) {
       console.log("创建ItemId");
       const config = item.__config__;
-      console.log(this.idGlobal)
       config.formId = ++this.idGlobal;
       console.log(this.idGlobal)
       config.renderKey = `${config.formId}${+new Date()}`; // 改变renderKey后可以实现强制更新组件

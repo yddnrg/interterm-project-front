@@ -43,7 +43,7 @@ export default {
     createBlankTemplate() {
       this.$axios
         .post("/api/createQuestionnaire", {
-          questionnaireType: 0,
+          questionnaireType: 2,
           description: formConf.description,
           title: formConf.title,
         })
