@@ -46,63 +46,64 @@
 export default {
   name: "ExamResult",
   mounted() {
-    // this.$axios.get('/api/exam_result', {
-    //   params: {
-    //     qid: this.qid,
-    //     aid: this.id,
-    //   }
-    // })
-    // .then((response) => {
-    //   console.log(response.data);
-    //   this.time = response.data.time;
-    //   this.totalScore = response.data.totalScore
-    //   this.score = response.data.score
-    //   this.correct = response.data.correct
-    //   this.questions = response.data.questions;
-    // })
-    // .catch((error) => {
-    //   console.log(error);
-    // });
+    this.$axios.get('/api/test_result', {
+      params: {
+        questionnaireID: this.qid,
+        userID: this.id,
+      }
+    })
+    .then((response) => {
+      console.log(response.data);
+      this.time = response.data.time;
+      this.totalScore = response.data.totalScore
+      this.score = response.data.score
+      this.correct = response.data.correct
+      this.questions = response.data.questions;
+    })
+    .catch((error) => {
+      console.log(error);
+    });
   },
   data() {
     return {
       qid: this.$route.query.qid,
       id: this.$route.query.aid,
-      time: "2021-8-22 14:55",
-      totalScore: 100,
-      score: 30,
-      correct: 3,
+      time: "",
+      totalScore: 0,
+      score: 0,
+      correct: 0,
 
       questions: [
-        {
-          id: 1,
-          topic: "姓名",
-          type: "填空",
-          text: "jyx",
-          answer: "zxc",
-          score: 10,
-          isRequired: true,
-        },
-        {
-          id: 2,
-          topic: "性别",
-          type: "单选",
-          options: ["A", "B", "C", "F"],
-          text: "F",
-          answer: "F",
-          score: 10,
-          isRequired: true,
-        },
-        {
-          id: 3,
-          topic: "喜欢的水果",
-          type: "多选",
-          options: ["西瓜", "草莓", "苹果"],
-          text: "西瓜 草莓",
-          answer: "西瓜 草莓 苹果",
-          score: 10,
-          isRequired: true,
-        },
+      //本地测试数据  
+      // {
+        //   id: 1,
+        //   topic: "姓名",
+        //   type: "填空",
+        //   text: "jyx",
+        //   answer: "zxc",
+        //   score: 10,
+        //   isRequired: true,
+        // },
+        // {
+        //   id: 2,
+        //   topic: "性别",
+        //   type: "单选",
+        //   options: ["A", "B", "C", "F"],
+        //   text: "F",
+        //   answer: "F",
+        //   score: 10,
+        //   isRequired: true,
+        // },
+        // {
+        //   id: 3,
+        //   topic: "喜欢的水果",
+        //   type: "多选",
+        //   options: ["西瓜", "草莓", "苹果"],
+        //   text: "西瓜 草莓",
+        //   answer: "西瓜 草莓 苹果",
+        //   score: 10,
+        //   isRequired: true,
+        // },
       ],
     };
   },
