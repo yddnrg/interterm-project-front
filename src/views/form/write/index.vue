@@ -10,7 +10,7 @@
     </div>
     <div v-if="writeStatus == 1">
 <!--         右上方显示剩余时间-->
-      <div class="leftTime-block" v-if="project.questionnaireType===3">
+      <div class="leftTime-block" v-if="project.questionnaireType===3&&settings.endDate!==null">
         <p class="date">{{leftTime}}</p>
       </div>
       <project-form

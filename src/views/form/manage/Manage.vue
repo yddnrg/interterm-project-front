@@ -13,7 +13,7 @@
                 @click="onSearch"
               ></el-button
             ></el-col>
-            <el-col :span="12">
+            <el-col :span="11">
               <el-input
                 id="myInput"
                 placeholder="请输入问卷名进行搜索..."
@@ -21,7 +21,7 @@
               >
               </el-input>
             </el-col>
-            <el-col :span="5"
+            <el-col :span="6"
               ><div class="grid-content bg-purple">
                 <el-dropdown
                   style="padding: 9px 20px;color: #A9A9A9"
@@ -60,7 +60,7 @@
         </el-header>
 
         <el-main class="main">
-          <div v-for="item in questionnaires" v-show="item.showed">
+          <div v-for="item in questionnaires" v-show="item.isShowed&&(item.status===flag1)||(item.status!==flag2)">
             <div class="qMain">
               <div class="content">
                 <div class="qHead">
@@ -142,9 +142,10 @@ export default {
     return {
       searchText: "", // 搜索框内容
       screen: "全部", // 筛选条件
+      flag1: 0,
+      flag2: 0,
       sortType: '时间倒序', // 排序方式
       reverseOrder: false, // 是否为时间倒序，false表示时间正序
-      /** questionnaires传入的顺序为时间正序，即按照创建时间从古至今的顺序排列 */
       questionnaires: [],
     //   [
     //     {
@@ -197,35 +198,26 @@ export default {
     /** 筛选是否发布 */
     changeScreen(i) {
       switch (i) {
-        case "0":
-          this.screen = "全部";
-          this.sortAll();
-          break;
-        case "1":
-          this.screen = "已发布";
-          this.sortIsIssued();
-          break;
-        default:
-          this.screen = "未发布";
-          this.sortUnIssued();
-          break;
+        case "0": this.screen = "全部"; this.flag1 = 0; this.flag2 = 0; break;
+        case "1": this.screen = "已发布"; this.flag1 = 1; this.flag2 = 0; break;
+        default: this.screen = "未发布"; this.flag1 = 0; this.flag2 = 1; break;
       }
     },
-    sortAll() {
-      for (let item of this.questionnaires) {
-        item.showed = true;
-      }
-    },
-    sortIsIssued() {
-      for (let item of this.questionnaires) {
-        item.showed = item.status == 1;
-      }
-    },
-    sortUnIssued() {
-      for (let item of this.questionnaires) {
-        item.showed = !(item.status == 1);
-      }
-    },
+    // sortAll() {
+    //   for (let item of this.questionnaires) {
+    //     item.showed = true;
+    //   }
+    // },
+    // sortIsIssued() {
+    //   for (let item of this.questionnaires) {
+    //     item.showed = item.status == 1;
+    //   }
+    // },
+    // sortUnIssued() {
+    //   for (let item of this.questionnaires) {
+    //     item.showed = !(item.status == 1);
+    //   }
+    // },
 
     /** 更改排序方式 */
     changeSortType(i) {
@@ -352,7 +344,7 @@ export default {
             })
             .then((response) => {
               console.log(response.data);
-              this.questionnaires.pop(item);
+              // this.questionnaires.pop(item);
               this.$message({
                 type: "success",
                 message: "删除成功!",

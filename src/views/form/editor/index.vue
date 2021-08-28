@@ -286,11 +286,12 @@ export default {
     this.$axios
       .post(`/api/questionnaire_info`, { qid: this.projectKey })
       .then((res) => {
-        console.log('questionnaire info')
+        console.log('questionnaire info');
         console.log(res);
         this.formConf.title = res.data.data.Questionnaire.title;
         this.formConf.description = res.data.data.Questionnaire.description;
         this.projectType=res.data.data.Questionnaire.questionnaireType;
+        this.settings = res.data.data.Settings;
       });
     // 全局组件Id
 
