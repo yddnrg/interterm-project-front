@@ -5,11 +5,6 @@ export default [
     component: () => import("../../views/account/Login.vue"),
   },
   {
-    path: "/find_password",
-    name: "FindPsw",
-    component: () => import("../../views/account/FindPsw.vue"),
-  },
-  {
     path: "/user/home",
     name: "User",
     component: () => import("../../views/account/User.vue"),
