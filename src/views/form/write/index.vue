@@ -9,7 +9,15 @@
       </p>
     </div>
     <div v-if="writeStatus == 1">
-      <project-form :project-config="projectConfig" @submit="submitForm" />
+      <!--         右上方显示剩余时间-->
+      <div class="leftTime-block" v-if="project.questionnaireType === 3">
+        <p class="date">{{ leftTime }}</p>
+      </div>
+      <project-form
+        v-if="projectConfig.projectKey"
+        :project-config="projectConfig"
+        @submit="submitForm"
+      />
     </div>
     <div v-if="writeStatus == 2" class="title-icon-view">
       <div class="icon-view-success">
@@ -18,10 +26,18 @@
       <p style="text-align: center;">
         <span>您已完成本次填写，感谢您的帮助与支持</span>
       </p>
-      <el-button v-if="project.questionnaireType == 1" type="primary" @click="openPublicResultHandle">
+      <el-button
+        v-if="project.questionnaireType === 1"
+        type="primary"
+        @click="openPublicResultHandle"
+      >
         查看数据
       </el-button>
-      <el-button v-if="project.questionnaireType == 3" type="primary" @click="openExamResultHandle">
+      <el-button
+        v-if="project.questionnaireType === 3"
+        type="primary"
+        @click="openExamResultHandle"
+      >
         查看考试结果
       </el-button>
     </div>
@@ -39,13 +55,16 @@ export default {
   props: {},
   data() {
     return {
-      project: {},
+      inActiveTime: 0,
+      project: { questionnaireType: 3 },
       projectConfig: {
         projectKey: "",
         preview: false,
         showBtns: true,
       },
-      writeStatus: 0,
+      writeStatus: 1,
+      leftTime: "", // 剩余时间
+      endTime: "2021-8-28 12:00:00", // 截止时间，project.endTime
       secretKey: "",
     };
   },
@@ -82,6 +101,7 @@ export default {
     this.projectConfig.projectKey = this.$route.query.key;
     console.log(this.projectConfig.projectKey);
     this.queryProjectSetting();
+    this.countTime();
   },
   mounted() {
     console.log(this.$store.state.isLogin);
@@ -158,6 +178,41 @@ export default {
           }
         });
     },
+
+    /** 计算剩余时间 */
+    countTime() {
+      var now = Date.parse(new Date()) / 1000; // 获取当前时间，单位为秒
+      var end = Date.parse(new Date(this.endTime)) / 1000; // 设置截止时间
+      var left = end - now; // 时间差
+      if (left >= 0) {
+        var h = Math.floor(left / 60 / 60)
+          .toString()
+          .padStart(2, "0");
+        var m = Math.floor((left / 60) % 60)
+          .toString()
+          .padStart(2, "0");
+        var s = Math.floor(left % 60)
+          .toString()
+          .padStart(2, "0");
+        this.leftTime = h + ":" + m + ":" + s;
+        if (left === 30)
+          this.$message({
+            type: "warning",
+            message: "考试即将结束，请尽快提交",
+            duration: 6000,
+          });
+        if (left === 0) this.stopQuestionnaire();
+        //console.log(left);
+        setTimeout(this.countTime, 1000);
+      } else {
+        this.writeStatus = 2;
+        console.log(this.writeStatus);
+      }
+    },
+    /** 回收问卷 */
+    stopQuestionnaire() {
+      console.log("stop");
+    },
   },
 };
 </script>
@@ -214,5 +269,21 @@ export default {
   text-align: center;
   color: white;
   font-size: 30px;
+}
+
+.leftTime-block {
+  text-align: center;
+  color: #408efc;
+  background-color: #ffffff;
+  position: fixed;
+  width: 100px;
+  margin-left: 85%;
+  margin-top: 60px;
+  border: #2c3e50 2px;
+  border-radius: 10px;
+}
+
+.el-message--error {
+  top: 100px !important;
 }
 </style>

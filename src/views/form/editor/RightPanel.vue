@@ -226,9 +226,37 @@
                 添加其他
               </el-button>
             </div>
-            <el-divider />
+<!--            <el-divider />-->
           </template>
 
+          <!--  两个input需绑定新的参数：activeData.score, activeData.answer -->
+          <template v-if="projectType===3">
+            <el-divider>分数设置</el-divider>
+            <div>
+              <el-form class="exam-el-form">
+                <el-form-item
+                  label="本题分数"
+                >
+                  <el-input-number
+                    size="small"
+                    :min="0"
+                    placeholder="分数"
+                  />
+                </el-form-item>
+                <el-form-item
+                  label="正确答案"
+                >
+                  <el-input
+                    size="small"
+                    placeholder="请输入本题正确答案"
+                    @input="changeRenderKey"
+                  />
+                </el-form-item>
+              </el-form>
+            </div>
+          </template>
+
+          <el-divider />
           <el-form-item
             v-if="
               activeData.__config__.showLabel !== undefined &&
@@ -536,5 +564,12 @@ export default {
 }
 .node-icon {
   color: #bebfc3;
+}
+
+.exam-el-form {
+  padding-left: 20px;
+  .el-input {
+    width: 77%;
+  }
 }
 </style>

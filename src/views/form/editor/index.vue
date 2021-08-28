@@ -29,8 +29,10 @@
               </div>
             </draggable>
           </div>
-          <div style="margin-top:50%;">
-            <el-button type="primary" @click="previewHandle">预览</el-button>
+          <div class="editor-button">
+            <el-button type="primary" @click="dialogVisible=true">问卷设置</el-button><br/><br/>
+            <el-button type="primary" plain @click="previewHandle">预览</el-button><br/>
+            <el-button type="primary" plain >保存</el-button><br/>
           </div>
         </div>
       </el-scrollbar>
@@ -109,15 +111,58 @@
         </el-row>
       </el-scrollbar>
     </div>
-            <right-panel
-            v-if="activeData"
-            :active-data="activeData"
-            :form-conf="formConf"
-            :show-field="!!drawingList.length"
-            :project-type="projectType"
-            @tag-change="tagChange"
-            @data-change="updateProjectItemInfo"
-        />
+      <right-panel
+      v-if="activeData"
+      :active-data="activeData"
+      :form-conf="formConf"
+      :show-field="!!drawingList.length"
+      @tag-change="tagChange"
+      @data-change="updateProjectItemInfo"
+    />
+
+    <!--  问卷设置  -->
+    <div>
+      <el-dialog
+        title="问卷设置"
+        :visible.sync="dialogVisible"
+        width="40%"
+        >
+        <el-col>
+          <div>
+            <span>起始时间</span>
+            <el-date-picker
+              v-model="settings.startDate"
+              type="datetime"
+              placeholder="选择问卷开始时间">
+            </el-date-picker>
+          </div>
+        </el-col>
+        <el-col>
+          <div>
+            <span>结束时间</span>
+            <el-date-picker
+              v-model="settings.endDate"
+              type="datetime"
+              placeholder="选择问卷结束时间">
+            </el-date-picker>
+          </div>
+        </el-col>
+        <el-col>
+          <div>
+            <span>最大填写人数</span>
+            <el-input-number
+              size="medium"
+              v-model="settings.maxNum"
+              :min="0"
+              placeholder="人数"
+            />
+          </div>
+        </el-col>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="dialogVisible = false">取 消</el-button>
+          <el-button type="primary" @click="dialogVisible = false">确 定</el-button>
+        </span>
+      </el-dialog>
     </div>
   </div>
 </template>
@@ -161,13 +206,18 @@ export default {
       drawingData: {},
       activeId: drawingDefalut.length != 0 ? drawingDefalut[0].formId : 0,
       formData: {},
-      dialogVisible: false,
+      dialogVisible: false,   // 显示问卷设置的弹窗
       generateConf: null,
       showFileName: false,
       activeData: drawingDefalut ? drawingDefalut[0] : null,
       saveDrawingListDebounce: debounce(340, saveDrawingList),
       saveIdGlobalDebounce: debounce(340, saveIdGlobal),
       projectKey: "",
+      settings: {
+        startDate: null,  // 问卷设置中的起始时间
+        endDate: null,    // 截止时间
+        maxNum: 0,    // 最大问卷数量
+      },
       projectType:0,
       leftComponents: [
         {
@@ -507,4 +557,20 @@ export default {
       color: rgb(32, 160, 255);
     }
   }
+
+.el-dialog .el-col {
+  padding-bottom: 30px;
+  span {
+    padding-right: 20px;
+  }
+}
+
+.editor-button {
+  margin-top: 50%;
+  text-align: center;
+  .el-button {
+    width: 160px;
+    margin-bottom: 10px;
+  }
+}
 </style>
