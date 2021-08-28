@@ -125,6 +125,7 @@
       <el-dialog
         title="问卷设置"
         :visible.sync="dialogVisible"
+        :before-close="dialogCancel"
         width="40%"
         >
         <el-col>
@@ -159,8 +160,8 @@
           </div>
         </el-col>
         <span slot="footer" class="dialog-footer">
-          <el-button @click="dialogVisible = false">取 消</el-button>
-          <el-button type="primary" @click="dialogVisible = false">确 定</el-button>
+          <el-button @click="dialogCancel">取 消</el-button>
+          <el-button type="primary" @click="changeSettings">确 定</el-button>
         </span>
       </el-dialog>
     </div>
@@ -511,8 +512,57 @@ export default {
             path: "/preview",
             query: { key: this.projectKey },
           });
-    }
+    },
+    dialogCancel() {
+      this.dialogVisible = false;
+      this.settings = [];
+    },
+    changeSettings() {
+      console.log(this.settings.endDate.Format('yyyy-MM-dd hh:mm:ss'));
+      this.$axios.post('/api/changeSettings', {
+        startDate: this.settings.startDate.Format('yyyy-MM-dd hh:mm:ss'),
+        endDate: this.settings.endDate.Format('yyyy-MM-dd hh:mm:ss'),
+        maxNum: this.settings.maxNum,
+        qid: this.projectKey,
+      }).then((res) => {
+        console.log('changeSettings info: ' + res);
+        this.$message({
+          type: 'success',
+          message: '修改成功'
+        });
+      });
+      this.dialogVisible = false;
+    },
   },
+  async created() {
+    /** 规范时间格式 */
+    Date.prototype.Format = function(fmt) {
+      // author: meizz
+      var o = {
+        "M+": this.getMonth() + 1, // 月份
+        "d+": this.getDate(), // 日
+        "h+": this.getHours(), // 小时
+        "m+": this.getMinutes(), // 分
+        "s+": this.getSeconds(), // 秒
+        "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+        S: this.getMilliseconds(), // 毫秒
+      };
+      if (/(y+)/.test(fmt))
+        fmt = fmt.replace(
+          RegExp.$1,
+          (this.getFullYear() + "").substr(4 - RegExp.$1.length)
+        );
+      for (var k in o)
+        if (new RegExp("(" + k + ")").test(fmt))
+          fmt = fmt.replace(
+            RegExp.$1,
+            RegExp.$1.length == 1
+              ? o[k]
+              : ("00" + o[k]).substr(("" + o[k]).length)
+          );
+      return fmt;
+    };
+  }
 };
 </script>
 

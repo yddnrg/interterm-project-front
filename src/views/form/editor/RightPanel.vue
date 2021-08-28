@@ -249,7 +249,6 @@
                   <el-input
                     size="small"
                     placeholder="请输入本题正确答案"
-                    @input="changeRenderKey"
                   />
                 </el-form-item>
               </el-form>

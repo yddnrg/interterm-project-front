@@ -56,7 +56,8 @@ export default {
   data() {
     return {
       inActiveTime: 0,
-      project: { questionnaireType: 3 },
+      project: {},
+      settings: {},
       projectConfig: {
         projectKey: "",
         preview: false,
@@ -64,7 +65,7 @@ export default {
       },
       writeStatus: 1,
       leftTime: '',   // 剩余时间
-      endTime: '2021-8-28 12:00:00',  // 截止时间，project.endTime
+      endTime: '2021-8-28 12:00:00',  // 截止时间，settings.endDate
       secretKey: "",
     };
   },
@@ -122,6 +123,7 @@ export default {
             console.log("questionnaire info");
             console.log(res);
             this.project = res.data.data.Questionnaire;
+            this.settings = res.data.data.Settings;
             // this.writeStatus = this.project.status == 0 ? 0 : 1;
             this.writeStatus = 1;
           });
@@ -166,7 +168,7 @@ export default {
     /** 计算剩余时间 */
     countTime() {
       var now = Date.parse(new Date())/1000;   // 获取当前时间，单位为秒
-      var end = Date.parse(new Date(this.endTime))/1000;  // 设置截止时间
+      var end = Date.parse(new Date(this.settings.endDate))/1000;  // 设置截止时间
       var left = end - now;   // 时间差
       if (left >= 0) {
         var h = Math.floor(left/60/60).toString().padStart(2, '0');
