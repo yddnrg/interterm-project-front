@@ -58,7 +58,7 @@ export default {
       this.totalScore = response.data.totalScore
       this.score = response.data.score
       this.correct = response.data.correct
-      this.questions = response.data.questions;
+      this.questions = response.data.field15;
     })
     .catch((error) => {
       console.log(error);
