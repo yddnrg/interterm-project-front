@@ -60,7 +60,7 @@
                           path: '/result',
                           query: {
                             qid: questionnaire.id,
-                            aid: scope.$index + 1,
+                            aid: item.detailList.userID,
                           },
                         }"
                       >

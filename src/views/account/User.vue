@@ -22,7 +22,7 @@
         <div>
           <el-button class="newBlank" @click="beginDrawer" type="primary"><i class="el-icon-plus"></i> 新建问卷</el-button>
         </div>
-        <el-menu class="userMenu" default-active="/manage" @open="handleOpen" @close="handleClose">
+        <el-menu class="userMenu" :default-active="this.$route.path" @open="handleOpen" @close="handleClose">
           <el-menu-item index="/manage" @click.native="manageQuestionnaire"> <i style="margin-right:0" class="el-icon-menu"></i>管理问卷 </el-menu-item>
           <el-menu-item index="/recycle" @click.native="recycle">
             <i style="margin-right:0" class="el-icon-delete"></i>
