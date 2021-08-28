@@ -14,24 +14,17 @@
     <div v-if="writeStatus == 2" class="title-icon-view">
       <div class="icon-view-success">
         <i class="el-icon-check all-icon" />
+        </div>
+        <p style="text-align: center;">
+          <span>您已完成本次填写，感谢您的帮助与支持</span>
+        </p>
+        <el-button v-if="project.questionnaireType == 1" type="primary" @click="openPublicResultHandle">
+          查看数据
+        </el-button>
+        <el-button v-if="project.questionnaireType == 3" type="primary" @click="openExamResultHandle">
+          查看考试结果
+        </el-button>
       </div>
-      <p style="text-align: center;">
-        <span>您已完成本次填写，感谢您的帮助与支持</span>
-      </p>
-      <el-button
-        v-if="project.questionnaireType == 1"
-        type="primary"
-        @click="openPublicResultHandle"
-      >
-        查看数据
-      </el-button>
-      <el-button
-        v-if="project.questionnaireType == 3"
-        type="primary"
-        @click="openExamResultHandle"
-      >
-        查看考试结果
-      </el-button>
     </div>
   </div>
 </template>
@@ -91,6 +84,12 @@ export default {
     console.log(this.projectConfig.projectKey);
     this.queryProjectSetting();
   },
+  mounted() {
+    console.log(this.$store.state.isLogin);
+    this.$axios.get("/api/my_info").then((response) => {
+      console.log(response.data);
+    });
+  },
   methods: {
     // turnKey() {
     //   this.$axios
@@ -110,6 +109,16 @@ export default {
             console.log("questionnaire info");
             console.log(res);
             this.project = res.data.data.Questionnaire;
+            if (this.project.questionnaireType == 1) {
+              if (!this.$store.state.isLogin) {
+                this.$message({
+                  message: "投票问卷 请先登录",
+                  type: "warning",
+                  duration: 5000,
+                });
+                this.$router.push("/login");
+              }
+            }
             // this.writeStatus = this.project.status == 0 ? 0 : 1;
             this.writeStatus = 1;
           });
@@ -155,14 +164,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.writeMain {
+  margin-top: 50px;
+}
+
 .write-container {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
+  margin: 0 auto;
+  background-color: white;
+  width: 80%;
+  border-radius: 10px;
+  padding: 20px;
 }
 
 .title-icon-view {
+  margin-top: 50px;
   display: flex;
   align-items: center;
   align-content: center;
@@ -170,6 +185,7 @@ export default {
   flex-direction: column;
   height: 100%;
   width: 100%;
+  margin-bottom: 100px;
 }
 
 .icon-view-error {
@@ -181,6 +197,7 @@ export default {
   align-content: center;
   align-items: center;
   justify-content: center;
+  margin-bottom: 20px;
 }
 
 .icon-view-success {

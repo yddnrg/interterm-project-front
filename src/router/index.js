@@ -2,9 +2,9 @@ import Vue from "vue";
 import VueRouter from "vue-router";
 //这里引用路由文件
 
-import accountRouters from "./moudules/AccountRouters";
+import accountRouters from "./moudules/AccountRouters.js";
 import homeRouters from "./moudules/HomeRouters.js";
-import QuestionnireRouters from './moudules/QuestionnireRouters'
+import QuestionnireRouters from './moudules/QuestionnireRouters.js'
 
 Vue.use(VueRouter);
 

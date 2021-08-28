@@ -22,7 +22,7 @@ export default [
   {
     path: "/result",
     name: "Result",
-    component: () => import("../../views/form/result/Result"),
+    component: () => import("../../views/form/result/Result.vue"),
   },
   {
     path: "/answerSheet",
