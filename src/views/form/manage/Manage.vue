@@ -283,7 +283,7 @@ export default {
     stopIssue(item) {
       item.status = 2;
       this.$axios
-        .post("/api/stopIssue", {
+        .post("/api/closeQuestionnaire", {
           qid: item.questionnaireID,
         })
         .then((response) => {
@@ -296,7 +296,7 @@ export default {
     issue(item) {
       item.status = 1;
       this.$axios
-        .post("/api/issue", {
+        .post("/api/startQuestionnaire", {
           qid: item.questionnaireID,
         })
         .then((response) => {
@@ -355,7 +355,6 @@ export default {
     folder(item) {},
   },
   mounted() {
-
     var input = document.getElementById("myInput");
     input.addEventListener("keyup", function(event) {
       event.preventDefault();

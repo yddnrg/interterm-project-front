@@ -13,6 +13,11 @@ import _ from "lodash";
 
 Vue.config.productionTip = false;
 
+//复制至剪切板的组件
+import VueClipboard from 'vue-clipboard2' 
+VueClipboard.config.autoSetContainer = true
+Vue.use(VueClipboard)
+
 //注册element-ui
 Vue.use(ElementUI);
 

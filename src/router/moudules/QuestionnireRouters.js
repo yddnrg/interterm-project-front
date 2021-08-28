@@ -22,5 +22,10 @@ export default [
     path: "/examResult",
     name: "ExamResult",
     component: () => import("../../views/form/result/ExamResult.vue")
+  },
+  {
+    path: "/send",
+    name: "Send",
+    component: () => import("../../views/form/manage/Send.vue")
   }
 ];
