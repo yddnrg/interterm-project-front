@@ -345,7 +345,7 @@ export default {
       })
         .then(() => {
           console.log(item.questionnaireID);
-          /** 该接口需要把给定ID的问卷从列表中删除，并添加进回收站的删除列表，删除时间会作为参数传入 */
+          /** 该接口需要把给定ID的问卷从列表中删除，并添加进回收站的删除列表 */
           this.$axios
             .post("/api/deleteQuestionnaireToBin", {
               qid: item.questionnaireID,
