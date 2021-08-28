@@ -153,122 +153,6 @@
               <template slot="append"> 个字符 </template>
             </el-input>
           </el-form-item>
-          <el-form-item
-            v-if="
-              activeData.type !== undefined &&
-                'el-date-picker' === activeData.__config__.tag
-            "
-            label="时间类型"
-          >
-            <el-select
-              v-model="activeData.type"
-              :style="{ width: '100%' }"
-              placeholder="请选择时间类型"
-              @change="dateTypeChange"
-            >
-              <el-option
-                v-for="(item, index) in dateOptions"
-                :key="index"
-                :label="item.label"
-                :value="item.value"
-              />
-            </el-select>
-          </el-form-item>
-          <el-form-item
-            v-if="activeData.__config__.fileSize !== undefined"
-            label="文件大小"
-          >
-            <el-input
-              v-model.number="activeData.__config__.fileSize"
-              placeholder="请输入文件大小"
-            >
-              <el-select
-                slot="append"
-                v-model="activeData.__config__.sizeUnit"
-                :style="{ width: '66px' }"
-              >
-                <el-option label="KB" value="KB" />
-                <el-option label="MB" value="MB" />
-                <el-option label="GB" value="GB" />
-              </el-select>
-            </el-input>
-          </el-form-item>
-          <!--          <el-form-item v-if="activeData.action !== undefined" label="上传地址">-->
-          <!--            <el-input v-model="activeData.action" placeholder="请输入上传地址" clearable />-->
-          <!--          </el-form-item>-->
-          <el-form-item
-            v-if="activeData['list-type'] !== undefined"
-            label="列表类型"
-          >
-            <el-radio-group v-model="activeData['list-type']" size="small">
-              <el-radio-button label="text"> text </el-radio-button>
-              <el-radio-button label="picture"> picture </el-radio-button>
-              <el-radio-button label="picture-card">
-                picture-card
-              </el-radio-button>
-            </el-radio-group>
-          </el-form-item>
-          <el-form-item
-            v-if="
-              activeData.type !== undefined &&
-                activeData.__config__.tag === 'el-button'
-            "
-            label="按钮类型"
-          >
-            <el-select v-model="activeData.type" :style="{ width: '100%' }">
-              <el-option label="primary" value="primary" />
-              <el-option label="success" value="success" />
-              <el-option label="warning" value="warning" />
-              <el-option label="danger" value="danger" />
-              <el-option label="info" value="info" />
-              <el-option label="text" value="text" />
-            </el-select>
-          </el-form-item>
-          <el-form-item
-            v-if="activeData.__config__.buttonText !== undefined"
-            v-show="'picture-card' !== activeData['list-type']"
-            label="按钮文字"
-          >
-            <el-input
-              v-model="activeData.__config__.buttonText"
-              placeholder="请输入按钮文字"
-            />
-          </el-form-item>
-          <el-form-item
-            v-if="activeData.__config__.tag === 'el-button'"
-            label="按钮文字"
-          >
-            <el-input
-              v-model="activeData.__slot__.default"
-              placeholder="请输入按钮文字"
-            />
-          </el-form-item>
-          <el-form-item
-            v-if="activeData['range-separator'] !== undefined"
-            label="分隔符"
-          >
-            <el-input
-              v-model="activeData['range-separator']"
-              placeholder="请输入分隔符"
-            />
-          </el-form-item>
-          <el-form-item
-            v-if="activeData['picker-options'] !== undefined"
-            label="时间段"
-          >
-            <el-input
-              v-model="activeData['picker-options'].selectableRange"
-              placeholder="请输入时间段"
-            />
-          </el-form-item>
-          <el-form-item v-if="activeData.format !== undefined" label="时间格式">
-            <el-input
-              :value="activeData.format"
-              placeholder="请输入时间格式"
-              @input="setTimeValue($event)"
-            />
-          </el-form-item>
-
           <template
             v-if="
               ['el-checkbox-group', 'el-radio-group', 'el-select'].indexOf(
@@ -294,6 +178,13 @@
                 <el-input
                   v-model="item.label"
                   placeholder="选项名"
+                  size="small"
+                />
+                <el-input
+                  v-if="projectType == 2"
+                  v-model="item.tot"
+                  placeholder="额定报名人数"
+                  oninput="value=value.replace(/[^\d]/g,'')"
                   size="small"
                 />
                 <div
@@ -339,7 +230,7 @@
           </template>
 
           <!--  两个input需绑定新的参数：activeData.score, activeData.answer -->
-          <template v-if="questionnaireType===3">
+          <template v-if="projectType===3">
             <el-divider>分数设置</el-divider>
             <div>
               <el-form class="exam-el-form">
@@ -439,8 +330,6 @@
 </template>
 
 <script>
-import { isArray } from "util";
-import { isNumberStr } from "@/utils";
 import {
   inputComponents,
   selectComponents,
@@ -450,17 +339,6 @@ import { debounce } from "throttle-debounce";
 import draggable from "vuedraggable";
 import _ from "lodash";
 
-const dateTimeFormat = {
-  date: "yyyy-MM-dd",
-  week: "yyyy 第 WW 周",
-  month: "yyyy-MM",
-  year: "yyyy",
-  datetime: "yyyy-MM-dd HH:mm:ss",
-  daterange: "yyyy-MM-dd",
-  monthrange: "yyyy-MM",
-  datetimerange: "yyyy-MM-dd HH:mm:ss",
-};
-
 // 使changeRenderKey在目标组件改变时可用
 const needRerenderList = ["tinymce"];
 
@@ -468,7 +346,7 @@ export default {
   components: {
     draggable,
   },
-  props: ["showField", "activeData", "formConf"],
+  props: ["showField", "activeData", "formConf", "projectType"],
   data() {
     return {
       currentTab: "field",
@@ -476,57 +354,9 @@ export default {
       dialogVisible: false,
       iconsVisible: false,
       currentIconModel: null,
-      dateTypeOptions: [
-        {
-          label: "日(date)",
-          value: "date",
-        },
-        {
-          label: "周(week)",
-          value: "week",
-        },
-        {
-          label: "月(month)",
-          value: "month",
-        },
-        {
-          label: "年(year)",
-          value: "year",
-        },
-        {
-          label: "日期时间(datetime)",
-          value: "datetime",
-        },
-      ],
-      dateRangeTypeOptions: [
-        {
-          label: "日期范围(daterange)",
-          value: "daterange",
-        },
-        {
-          label: "月范围(monthrange)",
-          value: "monthrange",
-        },
-        {
-          label: "日期时间范围(datetimerange)",
-          value: "datetimerange",
-        },
-      ],
     };
   },
   computed: {
-    dateOptions() {
-      if (
-        this.activeData.type !== undefined &&
-        this.activeData.__config__.tag === "el-date-picker"
-      ) {
-        if (this.activeData["start-placeholder"] === undefined) {
-          return this.dateTypeOptions;
-        }
-        return this.dateRangeTypeOptions;
-      }
-      return [];
-    },
     tagList() {
       return [
         {
@@ -543,9 +373,7 @@ export default {
       return this.activeData.__config__.tag;
     },
     isShowMax() {
-      return (
-        ["el-input-number", "el-slider", "el-rate"].indexOf(this.activeTag) > -1
-      );
+      return ["el-rate"].indexOf(this.activeTag) > -1;
     },
   },
   watch: {
@@ -581,6 +409,8 @@ export default {
               ) + 1
             : lastItem.value + 1
           : 1,
+        tot: 0,
+        rest: 0,
       });
     },
     async blukAddSelectItems() {
@@ -645,49 +475,11 @@ export default {
       const index = children.findIndex((d) => d.id === data.id);
       children.splice(index, 1);
     },
-    setDefaultValue(val) {
-      if (Array.isArray(val)) {
-        return val.join(",");
-      }
-      if (typeof val === "boolean") {
-        return `${val}`;
-      }
-      return val;
-    },
-    onDefaultValueInput(str) {
-      if (isArray(this.activeData.__config__.defaultValue)) {
-        // 数组
-        this.$set(
-          this.activeData.__config__,
-          "defaultValue",
-          str.split(",").map((val) => (isNumberStr(val) ? +val : val))
-        );
-      } else if (["true", "false"].indexOf(str) > -1) {
-        // 布尔
-        this.$set(this.activeData.__config__, "defaultValue", JSON.parse(str));
-      } else {
-        // 字符串和数字
-        this.$set(
-          this.activeData.__config__,
-          "defaultValue",
-          isNumberStr(str) ? +str : str
-        );
-      }
-    },
-    setTimeValue(val, type) {
-      const valueFormat = type === "week" ? dateTimeFormat.date : val;
-      this.$set(this.activeData.__config__, "defaultValue", null);
-      this.$set(this.activeData, "value-format", valueFormat);
-      this.$set(this.activeData, "format", val);
-    },
     spanChange(val) {
       this.formConf.span = val;
     },
     multipleChange(val) {
       this.$set(this.activeData.__config__, "defaultValue", val ? [] : "");
-    },
-    dateTypeChange(val) {
-      this.setTimeValue(dateTimeFormat[val], val);
     },
     rateTextChange(val) {
       if (val) this.activeData["show-score"] = false;

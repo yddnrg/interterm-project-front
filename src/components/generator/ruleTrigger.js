@@ -8,5 +8,4 @@ export default {
     'el-radio-group': 'change',
     'el-checkbox-group': 'change',
     'el-rate': 'change',
-    tinymce: 'blur'
 }

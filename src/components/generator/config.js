@@ -1,208 +1,253 @@
 // 表单属性【右面板】
 export const formConf = {
-    formRef: 'elForm',
-    formModel: 'formData',
-    size: 'mini',
-    labelPosition: 'top',
-    labelWidth: 100,
-    formRules: 'rules',
-    gutter: 20,
-    disabled: false,
-    span: 24,
-    title: '问卷名称',
-    description: '为了给您提供更好的服务，希望您能抽出几分钟时间，将您的感受和建议告诉我们，我们非常重视每位\n' +
-    '用户的宝贵意见，期待您的参与！现在我们就马上开始吧！',
-    formBtns: true,
-    unFocusedComponentBorder: true
-}
+  formRef: "elForm",
+  formModel: "formData",
+  size: "mini",
+  labelPosition: "top",
+  labelWidth: 100,
+  formRules: "rules",
+  gutter: 20,
+  disabled: false,
+  span: 24,
+  title: "问卷名称",
+  description:
+    "为了给您提供更好的服务，希望您能抽出几分钟时间，将您的感受和建议告诉我们，我们非常重视每位\n" +
+    "用户的宝贵意见，期待您的参与！现在我们就马上开始吧！",
+  formBtns: true,
+  unFocusedComponentBorder: true,
+};
 
 // 输入型组件 【左面板】
 export const inputComponents = [
-    {
+  {
     // 组件的自定义配置
-        typeId: 'INPUT',
-        __config__: {
-            label: '单行文本',
-            labelWidth: null,
-            showLabel: true,
-            changeTag: true,
-            tag: 'el-input',
-            tagIcon: 'input',
-            defaultValue: undefined,
-            required: true,
-            layout: 'colFormItem',
-            span: 24,
-            document: 'https://element.eleme.cn/#/zh-CN/component/input',
-            // 正则校验规则
-            regList: []
-        },
-        // 组件的插槽属性
-        __slot__: {
-            prepend: '',
-            append: ''
-        },
-        // 其余的为可直接写在组件标签上的属性
-        placeholder: '请输入',
-        style: {width: '100%'},
-        clearable: true,
-        'prefix-icon': '',
-        'suffix-icon': '',
-        maxlength: null,
-        'show-word-limit': false,
-        readonly: false,
-        disabled: false
+    typeId: "INPUT",
+    __config__: {
+      label: "单行文本",
+      labelWidth: null,
+      showLabel: true,
+      changeTag: true,
+      tag: "el-input",
+      tagIcon: "input",
+      defaultValue: undefined,
+      required: true,
+      layout: "colFormItem",
+      span: 24,
+      document: "https://element.eleme.cn/#/zh-CN/component/input",
+      // 正则校验规则
+      regList: [],
     },
-    {
-        typeId: 'TEXTAREA',
-        __config__: {
-            label: '多行文本',
-            labelWidth: null,
-            showLabel: true,
-            tag: 'el-input',
-            tagIcon: 'textarea',
-            defaultValue: undefined,
-            required: true,
-            layout: 'colFormItem',
-            span: 24,
-            regList: [],
-            changeTag: true,
-            document: 'https://element.eleme.cn/#/zh-CN/component/input'
-        },
-        type: 'textarea',
-        placeholder: '请输入',
-        autosize: {
-            minRows: 4,
-            maxRows: 4
-        },
-        style: {width: '100%'},
-        maxlength: null,
-        'show-word-limit': false,
-        readonly: false,
-        disabled: false
+    // 组件的插槽属性
+    __slot__: {
+      prepend: "",
+      append: "",
     },
-]
+    // 其余的为可直接写在组件标签上的属性
+    placeholder: "请输入",
+    style: { width: "100%" },
+    clearable: true,
+    "prefix-icon": "",
+    "suffix-icon": "",
+    maxlength: null,
+    "show-word-limit": false,
+    readonly: false,
+    disabled: false,
+  },
+  {
+    typeId: "TEXTAREA",
+    __config__: {
+      label: "多行文本",
+      labelWidth: null,
+      showLabel: true,
+      tag: "el-input",
+      tagIcon: "textarea",
+      defaultValue: undefined,
+      required: true,
+      layout: "colFormItem",
+      span: 24,
+      regList: [],
+      changeTag: true,
+      document: "https://element.eleme.cn/#/zh-CN/component/input",
+    },
+    type: "textarea",
+    placeholder: "请输入",
+    autosize: {
+      minRows: 4,
+      maxRows: 4,
+    },
+    style: { width: "100%" },
+    maxlength: null,
+    "show-word-limit": false,
+    readonly: false,
+    disabled: false,
+  },
+];
 
 // 选择型组件 【左面板】
 export const selectComponents = [
-    {
-        typeId: 'SELECT',
-        __config__: {
-            label: '下拉选择',
-            showLabel: true,
-            labelWidth: null,
-            tag: 'el-select',
-            tagIcon: 'select',
-            layout: 'colFormItem',
-            span: 24,
-            required: true,
-            regList: [],
-            changeTag: true,
-            document: 'https://element.eleme.cn/#/zh-CN/component/select'
-        },
-        __slot__: {
-            options: [{
-                label: '选项一',
-                value: 1
-            }, {
-                label: '选项二',
-                value: 2
-            }]
-        },
-        placeholder: '请选择',
-        style: {width: '100%'},
-        clearable: true,
-        disabled: false,
-        filterable: false,
-        multiple: false
+  {
+    typeId: "SELECT",
+    __config__: {
+      label: "下拉选择",
+      showLabel: true,
+      labelWidth: null,
+      tag: "el-select",
+      tagIcon: "select",
+      layout: "colFormItem",
+      span: 24,
+      required: true,
+      regList: [],
+      changeTag: true,
+      document: "https://element.eleme.cn/#/zh-CN/component/select",
     },
-    {
-        typeId: 'RADIO',
-        __config__: {
-            label: '单选框组',
-            labelWidth: null,
-            showLabel: true,
-            showRegList: false,
-            tag: 'el-radio-group',
-            tagIcon: 'radio',
-            changeTag: true,
-            defaultValue: undefined,
-            layout: 'colFormItem',
-            span: 24,
-            optionType: 'default',
-            regList: [],
-            required: true,
-            border: false,
-            document: 'https://element.eleme.cn/#/zh-CN/component/radio'
+    __slot__: {
+      options: [
+        {
+          label: "选项一",
+          value: 1,
+          rest: 0,
+          tot: 0,
         },
-        __slot__: {
-            options: [{
-                label: '选项一',
-                value: 1
-            }, {
-                label: '选项二',
-                value: 2
-            }]
+        {
+          label: "选项二",
+          value: 2,
+          rest: 0,
+          tot: 0,
         },
-        style: {},
-        size: 'medium',
-        disabled: false
+      ],
     },
-    {
-        typeId: 'CHECKBOX',
-        __config__: {
-            label: '多选框组',
-            tag: 'el-checkbox-group',
-            tagIcon: 'checkbox',
-            defaultValue: [],
-            span: 24,
-            showLabel: true,
-            showRegList: false,
-            labelWidth: null,
-            layout: 'colFormItem',
-            optionType: 'default',
-            required: true,
-            regList: [],
-            changeTag: true,
-            border: false,
-            document: 'https://element.eleme.cn/#/zh-CN/component/checkbox'
-        },
-        __slot__: {
-            options: [{
-                label: '选项一',
-                value: 1
-            }, {
-                label: '选项二',
-                value: 2
-            }]
-        },
-        style: {},
-        size: 'medium',
-        min: null,
-        max: null,
-        disabled: false
+    placeholder: "请选择",
+    style: { width: "100%" },
+    clearable: true,
+    disabled: false,
+    filterable: false,
+    multiple: false,
+  },
+  {
+    typeId: "RADIO",
+    __config__: {
+      label: "单选框组",
+      labelWidth: null,
+      showLabel: true,
+      showRegList: false,
+      tag: "el-radio-group",
+      tagIcon: "radio",
+      changeTag: true,
+      defaultValue: undefined,
+      layout: "colFormItem",
+      span: 24,
+      optionType: "default",
+      regList: [],
+      required: true,
+      border: false,
+      document: "https://element.eleme.cn/#/zh-CN/component/radio",
     },
-    {
-        typeId: 'RATE',
-        __config__: {
-            label: '评分',
-            tag: 'el-rate',
-            tagIcon: 'rate',
-            defaultValue: 0,
-            span: 24,
-            showLabel: true,
-            showRegList: false,
-            labelWidth: null,
-            layout: 'colFormItem',
-            required: true,
-            regList: [],
-            changeTag: true,
-            document: 'https://element.eleme.cn/#/zh-CN/component/rate'
+    __slot__: {
+      options: [
+        {
+          label: "选项一",
+          value: 1,
+          rest: 0,
+          tot: 0,
         },
-        style: {},
-        max: 5,
-        'allow-half': false,
-        'show-text': false,
-        'show-score': false,
-        disabled: false
+        {
+          label: "选项二",
+          value: 2,
+          rest: 0,
+          tot: 0,
+        },
+      ],
     },
-]
+    style: {},
+    size: "medium",
+    disabled: false,
+  },
+  {
+    typeId: "CHECKBOX",
+    __config__: {
+      label: "多选框组",
+      tag: "el-checkbox-group",
+      tagIcon: "checkbox",
+      defaultValue: [],
+      span: 24,
+      showLabel: true,
+      showRegList: false,
+      labelWidth: null,
+      layout: "colFormItem",
+      optionType: "default",
+      required: true,
+      regList: [],
+      changeTag: true,
+      border: false,
+      document: "https://element.eleme.cn/#/zh-CN/component/checkbox",
+    },
+    __slot__: {
+      options: [
+        {
+          label: "选项一",
+          value: 1,
+          tot: 0,
+          rest: 0,
+        },
+        {
+          label: "选项二",
+          value: 2,
+          tot: 0,
+          rest: 0,
+        },
+      ],
+    },
+    style: {},
+    size: "medium",
+    min: null,
+    max: null,
+    disabled: false,
+  },
+  {
+    typeId: "RATE",
+    __config__: {
+      label: "评分",
+      tag: "el-rate",
+      tagIcon: "rate",
+      defaultValue: 0,
+      span: 24,
+      showLabel: true,
+      showRegList: false,
+      labelWidth: null,
+      layout: "colFormItem",
+      required: true,
+      regList: [],
+      changeTag: true,
+      document: "https://element.eleme.cn/#/zh-CN/component/rate",
+    },
+    style: {},
+    max: 5,
+    "allow-half": false,
+    "show-text": false,
+    "show-score": false,
+    disabled: false,
+  },
+];
+//地理
+export const geoComponents = [
+  {
+    typeId: "INPUT_MAP",
+    __config__: {
+      label: "地理位置",
+      labelWidth: null,
+      showLabel: true,
+      changeTag: false,
+      tag: "input-map",
+      tagIcon: "input",
+      defaultValue: undefined,
+      required: true,
+      layout: "colFormItem",
+      span: 24,
+      showRegList: false,
+      regList: [],
+      document: "https://element.eleme.cn/#/zh-CN/component/input",
+    },
+    placeholder: "请选择位置",
+    style: { width: "100%" },
+  },
+];

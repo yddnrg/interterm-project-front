@@ -1,6 +1,5 @@
 <template>
   <div class="write-container">
-    <h1 id="inActiveTime" style="display: none;" />
     <div v-if="writeStatus == 0" class="title-icon-view">
       <div class="icon-view-error">
         <i class="el-icon-close all-icon" />
@@ -10,7 +9,7 @@
       </p>
     </div>
     <div v-if="writeStatus == 1">
-      <!--   右上方显示剩余时间   -->
+<!--         右上方显示剩余时间-->
       <div class="leftTime-block" v-if="project.questionnaireType===3">
         <p class="date">{{leftTime}}</p>
       </div>
@@ -37,23 +36,21 @@
       <el-button
         v-if="project.questionnaireType === 3"
         type="primary"
-        @click="showExamResult=true"
+        @click="openExamResultHandle"
       >
         查看考试结果
       </el-button>
-      <ExamResult v-if="showExamResult" :questionnaire="project"></ExamResult>
     </div>
   </div>
 </template>
 
 <script>
 import ProjectForm from "../preview/ProjectForm";
-import ExamResult from "./ExamResult";
 
 export default {
   name: "Write",
   components: {
-    ProjectForm, ExamResult
+    ProjectForm
   },
   props: {},
   data() {
@@ -67,26 +64,70 @@ export default {
       },
       writeStatus: 1,
       leftTime: '',   // 剩余时间
-      endTime: '2021-8-27 23:25:00',  // 截止时间，project.endTime
-      showExamResult: false,
+      endTime: '2021-8-28 12:00:00',  // 截止时间，project.endTime
+      secretKey: "",
     };
   },
   async created() {
-    let key = this.$route.params.key;
-    this.projectConfig.projectKey = key;
+    /** 规范时间格式 */
+    Date.prototype.Format = function(fmt) {
+      // author: meizz
+      var o = {
+        "M+": this.getMonth() + 1, // 月份
+        "d+": this.getDate(), // 日
+        "h+": this.getHours(), // 小时
+        "m+": this.getMinutes(), // 分
+        "s+": this.getSeconds(), // 秒
+        "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+        S: this.getMilliseconds(), // 毫秒
+      };
+      if (/(y+)/.test(fmt))
+        fmt = fmt.replace(
+          RegExp.$1,
+          (this.getFullYear() + "").substr(4 - RegExp.$1.length)
+        );
+      for (var k in o)
+        if (new RegExp("(" + k + ")").test(fmt))
+          fmt = fmt.replace(
+            RegExp.$1,
+            RegExp.$1.length == 1
+              ? o[k]
+              : ("00" + o[k]).substr(("" + o[k]).length)
+          );
+      return fmt;
+    };
+    // this.secretkey = this.$route.params.key;
+    // this.turnKey();
+    this.projectConfig.projectKey = this.$route.query.key;
+    console.log(this.projectConfig.projectKey);
     this.queryProjectSetting();
     this.countTime();
   },
   methods: {
+    // turnKey() {
+    //   this.$axios
+    //     .post(`/api/turn_key`, { secretKey: this.secretKey })
+    //     .then((res) => {
+    //       this.projectConfig.projectKey = res.data.data.QuestionnaireID;
+    //     });
+    // },
     queryProjectSetting() {
-      this.$axios
-        .post(`/api/questionnaire_info`, { qid: this.projectConfig.projectKey })
-        .then((res) => {
-          console.log("questionnaire info");
-          console.log(res);
-          this.project = res.data.data.Questionnaire;
-          this.writeStatus = this.project.status == 0 ? 0 : 1;
-        });
+      console.log("queryProjectSetting");
+      if (this.projectConfig.projectKey) {
+        this.$axios
+          .post(`/api/questionnaire_info`, {
+            qid: this.projectConfig.projectKey,
+          })
+          .then((res) => {
+            console.log("questionnaire info");
+            console.log(res);
+            this.project = res.data.data.Questionnaire;
+            // this.writeStatus = this.project.status == 0 ? 0 : 1;
+            this.writeStatus = 1;
+          });
+      } else {
+        this.writeStatus = 0;
+      }
     },
     openPublicResultHandle() {
       let projectKey = this.projectConfig.projectKey;
@@ -103,14 +144,14 @@ export default {
       });
     },
     submitForm(data) {
-      // 完成时间
-      let inActiveTime = document.getElementById("inActiveTime").innerText;
-      this.$api
-        .post("/user/project/result/create", {
-          completeTime: inActiveTime,
+      console.log(data.formModel);
+      console.log(data.labelFormModel);
+      this.$axios
+        .post("/api/fillQuestionnaire", {
+          completeTime: new Date().Format("yyyy-MM-dd hh:mm:ss"),
           projectKey: this.projectConfig.projectKey,
           originalData: data.formModel,
-          processData: data.labelFormModel,
+          processData: JSON.stringify(data.labelFormModel),
         })
         .then(() => {
           this.writeStatus = 2;

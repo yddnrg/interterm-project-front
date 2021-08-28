@@ -11,6 +11,10 @@ import Axios from "axios";
 
 import _ from "lodash";
 
+import GlobalCompnent from "@/components/GlobalCompnent.js";
+
+Vue.use(GlobalCompnent);
+
 Vue.config.productionTip = false;
 
 //注册element-ui
