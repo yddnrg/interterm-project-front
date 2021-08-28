@@ -14,17 +14,16 @@
     <div v-if="writeStatus == 2" class="title-icon-view">
       <div class="icon-view-success">
         <i class="el-icon-check all-icon" />
-        </div>
-        <p style="text-align: center;">
-          <span>您已完成本次填写，感谢您的帮助与支持</span>
-        </p>
-        <el-button v-if="project.questionnaireType == 1" type="primary" @click="openPublicResultHandle">
-          查看数据
-        </el-button>
-        <el-button v-if="project.questionnaireType == 3" type="primary" @click="openExamResultHandle">
-          查看考试结果
-        </el-button>
       </div>
+      <p style="text-align: center;">
+        <span>您已完成本次填写，感谢您的帮助与支持</span>
+      </p>
+      <el-button v-if="project.questionnaireType == 1" type="primary" @click="openPublicResultHandle">
+        查看数据
+      </el-button>
+      <el-button v-if="project.questionnaireType == 3" type="primary" @click="openExamResultHandle">
+        查看考试结果
+      </el-button>
     </div>
   </div>
 </template>
