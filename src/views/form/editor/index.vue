@@ -5,7 +5,7 @@
         <div class="components-list">
           <div class="editorType">
             <span>问卷类型:</span>
-            <span style="color:#408efc">{{questionnaireType}}</span>
+            <span style="color:#408efc">{{ questionnaireType }}</span>
           </div>
           <el-divider></el-divider>
           <div v-for="(item, listIndex) in leftComponents" :key="listIndex">
@@ -21,7 +21,12 @@
               draggable=".components-item"
               @end="onEnd"
             >
-              <div v-for="(element, index) in item.list" :key="index" class="components-item" @click="addComponent(element)">
+              <div
+                v-for="(element, index) in item.list"
+                :key="index"
+                class="components-item"
+                @click="addComponent(element)"
+              >
                 <div class="components-body">
                   {{ element.__config__.label }}
                 </div>
@@ -29,16 +34,24 @@
             </draggable>
           </div>
           <div class="editor-button">
-            <el-button type="primary" @click="dialogVisible=true">问卷设置</el-button><br/><br/>
-            <el-button type="primary" plain @click="previewHandle">预览</el-button><br/>
-            <el-button type="primary" plain >保存</el-button><br/>
+            <el-button type="primary" @click="dialogVisible = true"
+              >问卷设置</el-button
+            ><br /><br />
+            <el-button type="primary" plain @click="previewHandle"
+              >预览</el-button
+            ><br />
+            <el-button type="primary" plain>保存</el-button><br />
           </div>
         </div>
       </el-scrollbar>
     </div>
     <div class="center-board">
       <el-scrollbar class="center-scrollbar">
-        <el-row v-if="formConf" :gutter="formConf.gutter" class="center-board-row">
+        <el-row
+          v-if="formConf"
+          :gutter="formConf.gutter"
+          class="center-board-row"
+        >
           <el-row align="middle" justify="center" type="flex">
             <el-col class="form-head-title">
               <h4
@@ -72,8 +85,19 @@
             </el-col>
           </el-row>
           <el-divider class="form-head-divider" />
-          <el-form :disabled="formConf.disabled" :label-position="formConf.labelPosition" :label-width="formConf.labelWidth + 'px'" :size="formConf.size">
-            <draggable :animation="340" :list="drawingList" class="drawing-board" group="componentsGroup" @end="onItemEnd">
+          <el-form
+            :disabled="formConf.disabled"
+            :label-position="formConf.labelPosition"
+            :label-width="formConf.labelWidth + 'px'"
+            :size="formConf.size"
+          >
+            <draggable
+              :animation="340"
+              :list="drawingList"
+              class="drawing-board"
+              group="componentsGroup"
+              @end="onItemEnd"
+            >
               <draggable-item
                 v-for="(item, index) in drawingList"
                 :key="item.renderKey"
@@ -95,11 +119,12 @@
         </el-row>
       </el-scrollbar>
     </div>
-      <right-panel
+    <right-panel
       v-if="activeData"
       :active-data="activeData"
       :form-conf="formConf"
       :show-field="!!drawingList.length"
+      :project-type="projectType"
       @tag-change="tagChange"
       @data-change="updateProjectItemInfo"
     />
@@ -111,14 +136,15 @@
         :visible.sync="dialogVisible"
         :before-close="dialogCancel"
         width="40%"
-        >
+      >
         <el-col>
           <div>
             <span>起始时间</span>
             <el-date-picker
               v-model="settings.startDate"
               type="datetime"
-              placeholder="选择问卷开始时间">
+              placeholder="选择问卷开始时间"
+            >
             </el-date-picker>
           </div>
         </el-col>
@@ -128,7 +154,8 @@
             <el-date-picker
               v-model="settings.endDate"
               type="datetime"
-              placeholder="选择问卷结束时间">
+              placeholder="选择问卷结束时间"
+            >
             </el-date-picker>
           </div>
         </el-col>
@@ -161,7 +188,7 @@ import {
   formConf,
   inputComponents,
   selectComponents,
-  geoComponents
+  geoComponents,
 } from "@/components/generator/config";
 import { deepClone } from "@/utils";
 import { dbDataConvertForItemJson, formItemConvertData } from "@/utils/convert";
@@ -191,7 +218,7 @@ export default {
       drawingData: {},
       activeId: drawingDefalut.length != 0 ? drawingDefalut[0].formId : 0,
       formData: {},
-      dialogVisible: false,   // 显示问卷设置的弹窗
+      dialogVisible: false, // 显示问卷设置的弹窗
       generateConf: null,
       showFileName: false,
       activeData: drawingDefalut ? drawingDefalut[0] : null,
@@ -200,11 +227,11 @@ export default {
       questionnaireType: "",
       projectKey: "",
       settings: {
-        startDate: null,  // 问卷设置中的起始时间
-        endDate: null,    // 截止时间
-        maxNum: 0,    // 最大问卷数量
+        startDate: null, // 问卷设置中的起始时间
+        endDate: null, // 截止时间
+        maxNum: 0, // 最大问卷数量
       },
-      projectType:0,
+      projectType: 0,
       leftComponents: [
         {
           title: "输入型组件",
@@ -226,10 +253,15 @@ export default {
     // eslint-disable-next-line func-names
     "activeData.__config__.label": function(val, oldVal) {
       console.log("监听到当前选中组件标题变化");
-      if (this.activeData.placeholder === undefined || !this.activeData.__config__.tag || oldActiveId !== this.activeId) {
+      if (
+        this.activeData.placeholder === undefined ||
+        !this.activeData.__config__.tag ||
+        oldActiveId !== this.activeId
+      ) {
         return;
       }
-      this.activeData.placeholder = this.activeData.placeholder.replace(oldVal, "") + val;
+      this.activeData.placeholder =
+        this.activeData.placeholder.replace(oldVal, "") + val;
     },
     activeId: {
       handler(val) {
@@ -266,11 +298,11 @@ export default {
     this.$axios
       .post('/api/questionnaire_info', { qid: this.projectKey })
       .then((res) => {
-        console.log('questionnaire info');
+        console.log("questionnaire info");
         console.log(res);
         this.formConf.title = res.data.data.Questionnaire.title;
         this.formConf.description = res.data.data.Questionnaire.description;
-        this.projectType=res.data.data.Questionnaire.questionnaireType;
+        this.projectType = res.data.data.Questionnaire.questionnaireType;
         this.settings = res.data.data.Settings;
       });
     // 全局组件Id
@@ -280,7 +312,9 @@ export default {
         projectKey: this.projectKey,
       })
       .then((res) => {
-        this.idGlobal = res.data.data.formItemId ? res.data.data.formItemId : 100;
+        this.idGlobal = res.data.data.formItemId
+          ? res.data.data.formItemId
+          : 100;
         console.log(this.idGlobal);
       });
 
@@ -311,16 +345,23 @@ export default {
     }),
     updateProjectItemInfo(val) {
       console.log("update Item");
-      val.__slot__.options.forEach((item)=>{
-        if(item.tot!=0){
-        item.rest=item.tot
-        }
-      })
+      if (
+        ["el-checkbox-group", "el-radio-group"].indexOf(val.__config__.tag) > -1
+      ) {
+        val.__slot__.options.forEach((item) => {
+          if (item.tot != 0) {
+            item.rest = item.tot;
+          }
+        });
+      }
+
       let data = formItemConvertData(val, this.projectKey);
       console.log(data);
-      this.$axios.post("/api/questionnaire/update_question", data).then((res) => {
-        console.log(res);
-      });
+      this.$axios
+        .post("/api/questionnaire/update_question", data)
+        .then((res) => {
+          console.log(res);
+        });
     },
     deleteProjectItemInfo(val) {
       console.log("delete Item");
@@ -340,11 +381,13 @@ export default {
       let params = formItemConvertData(item, this.projectKey);
       console.log(params);
       let pItem = item;
-      await this.$axios.post("/api/questionnaire/create_question", params).then((res) => {
-        console.log(res);
-        pItem.sort = res.data.data.question.sort;
-        isSuccess = true;
-      });
+      await this.$axios
+        .post("/api/questionnaire/create_question", params)
+        .then((res) => {
+          console.log(res);
+          pItem.sort = res.data.data.question.sort;
+          isSuccess = true;
+        });
       return isSuccess;
     },
     queryProjectItems() {
@@ -356,8 +399,10 @@ export default {
         .then((res) => {
           console.log("item info");
           console.log(res);
-          this.drawingList = res.data.data.questionList.map((item) => dbDataConvertForItemJson(item));
-          console.log(dbDataConvertForItemJson(res.data.data.questionList[0]))
+          this.drawingList = res.data.data.questionList.map((item) =>
+            dbDataConvertForItemJson(item)
+          );
+          console.log(dbDataConvertForItemJson(res.data.data.questionList[0]));
         });
     },
     activeFormItem(currentItem) {
@@ -434,7 +479,9 @@ export default {
         delete config.label; // rowFormItem无需配置label属性
       }
       if (Array.isArray(config.children)) {
-        config.children = config.children.map((childItem) => this.createIdAndKey(childItem));
+        config.children = config.children.map((childItem) =>
+          this.createIdAndKey(childItem)
+        );
       }
       return item;
     },
@@ -459,6 +506,8 @@ export default {
       this.deleteProjectItemInfo(item);
     },
     tagChange(newTag) {
+      console.log("newTag");
+      console.log(newTag);
       newTag = this.cloneComponent(newTag);
       const config = newTag.__config__;
       newTag.__vModel__ = this.activeData.__vModel__;
@@ -469,7 +518,10 @@ export default {
       this.activeData.__config__.tagIcon = config.tagIcon;
       this.activeData.__config__.document = config.document;
       this.activeData.typeId = newTag.typeId;
-      if (typeof this.activeData.__config__.defaultValue === typeof config.defaultValue) {
+      if (
+        typeof this.activeData.__config__.defaultValue ===
+        typeof config.defaultValue
+      ) {
         config.defaultValue = this.activeData.__config__.defaultValue;
       }
       Object.keys(newTag).forEach((key) => {
@@ -483,39 +535,44 @@ export default {
     },
     updateDrawingList(newTag, list) {
       console.log("updateDrawingList");
-      const index = list.findIndex((item) => item.__config__.formId === this.activeId);
+      const index = list.findIndex(
+        (item) => item.__config__.formId === this.activeId
+      );
       if (index > -1) {
         list.splice(index, 1, newTag);
       } else {
         list.forEach((item) => {
-          if (Array.isArray(item.__config__.children)) this.updateDrawingList(newTag, item.__config__.children);
+          if (Array.isArray(item.__config__.children))
+            this.updateDrawingList(newTag, item.__config__.children);
         });
       }
     },
     previewHandle() {
       this.$router.push({
-            path: "/preview",
-            query: { key: this.projectKey },
-          });
+        path: "/preview",
+        query: { key: this.projectKey },
+      });
     },
     dialogCancel() {
       this.dialogVisible = false;
       this.settings = [];
     },
     changeSettings() {
-      console.log(this.settings.endDate.Format('yyyy-MM-dd hh:mm:ss'));
-      this.$axios.post('/api/changeSettings', {
-        startDate: this.settings.startDate.Format('yyyy-MM-dd hh:mm:ss'),
-        endDate: this.settings.endDate.Format('yyyy-MM-dd hh:mm:ss'),
-        maxNum: this.settings.maxNum,
-        qid: this.projectKey,
-      }).then((res) => {
-        console.log('changeSettings info: ' + res);
-        this.$message({
-          type: 'success',
-          message: '修改成功'
+      console.log(this.settings.endDate.Format("yyyy-MM-dd hh:mm:ss"));
+      this.$axios
+        .post("/api/changeSettings", {
+          startDate: this.settings.startDate.Format("yyyy-MM-dd hh:mm:ss"),
+          endDate: this.settings.endDate.Format("yyyy-MM-dd hh:mm:ss"),
+          maxNum: this.settings.maxNum,
+          qid: this.projectKey,
+        })
+        .then((res) => {
+          console.log("changeSettings info: " + res);
+          this.$message({
+            type: "success",
+            message: "修改成功",
+          });
         });
-      });
       this.dialogVisible = false;
     },
   },
@@ -547,7 +604,7 @@ export default {
           );
       return fmt;
     };
-  }
+  },
 };
 </script>
 
@@ -618,14 +675,6 @@ export default {
   }
 }
 
-.components-list {
-  margin-top: 20px;
-}
-
-.editorType {
-  font-size: 18px;
-  font-weight: bold;
-
 .el-dialog .el-col {
   padding-bottom: 30px;
   span {
@@ -640,5 +689,14 @@ export default {
     width: 160px;
     margin-bottom: 10px;
   }
+}
+
+.components-list {
+  margin-top: 20px;
+}
+
+.editorType {
+  font-size: 18px;
+  font-weight: bold;
 }
 </style>

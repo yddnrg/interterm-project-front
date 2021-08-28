@@ -24,31 +24,39 @@
           </div>
         </div>
         <div v-else>
+          <project-form
+            v-if="projectConfig.projectKey"
+            :project-config="projectConfig"
+            @submit="submitForm"
+          />
           <!--         右上方显示剩余时间-->
-      <div class="leftTime-block" v-if="project.questionnaireType===3&&settings.endDate!==null">
-        <p class="date">{{leftTime}}</p>
-      </div>
-      <project-form
-        v-if="projectConfig.projectKey"
-        :project-config="projectConfig"
-        @submit="submitForm"
-      />
+          <div class="leftTime-block">
+            <p class="date">{{ leftTime }}</p>
+          </div>
         </div>
       </div>
-      <div v-if="writeStatus == 2" class="title-icon-view">
-        <div class="icon-view-success">
-          <i class="el-icon-check all-icon" />
-        </div>
-        <p style="text-align: center;">
-          <span>您已完成本次填写，感谢您的帮助与支持</span>
-        </p>
-        <el-button v-if="project.questionnaireType == 1" type="primary" @click="openPublicResultHandle">
-          查看数据
-        </el-button>
-        <el-button v-if="project.questionnaireType == 3" type="primary" @click="openExamResultHandle">
-          查看考试结果
-        </el-button>
+    </div>
+    <div v-if="writeStatus == 2" class="title-icon-view">
+      <div class="icon-view-success">
+        <i class="el-icon-check all-icon" />
       </div>
+      <p style="text-align: center;">
+        <span>您已完成本次填写，感谢您的帮助与支持</span>
+      </p>
+      <el-button
+        v-if="project.questionnaireType === 1"
+        type="primary"
+        @click="openPublicResultHandle"
+      >
+        查看数据
+      </el-button>
+      <el-button
+        v-if="project.questionnaireType === 3"
+        type="primary"
+        @click="openExamResultHandle"
+      >
+        查看考试结果
+      </el-button>
     </div>
   </div>
 </template>
@@ -59,7 +67,7 @@ import ProjectForm from "../preview/ProjectForm";
 export default {
   name: "Write",
   components: {
-    ProjectForm
+    ProjectForm,
   },
   props: {},
   data() {
@@ -72,12 +80,11 @@ export default {
         preview: false,
         showBtns: true,
       },
-      writeStatus: 0,
-      onceFilled: false,
       writeStatus: 1,
-      leftTime: '',   // 剩余时间
-      endTime: '2021-8-28 12:00:00',  // 截止时间，settings.endDate
+      leftTime: "", // 剩余时间
+      endTime: "2021-8-29 12:45:00", // 截止时间，settings.endDate
       secretKey: "",
+      onceFilled: false,
     };
   },
   async created() {
@@ -113,7 +120,12 @@ export default {
     this.projectConfig.projectKey = this.$route.query.key;
     console.log(this.projectConfig.projectKey);
     this.queryProjectSetting();
-    this.countTime();
+  },
+  mounted() {
+    console.log(this.$store.state.isLogin);
+    this.$axios.get("/api/my_info").then((response) => {
+      console.log(response.data);
+    });
   },
   methods: {
     // turnKey() {
@@ -137,40 +149,41 @@ export default {
             this.settings = res.data.data.Settings;
             // this.writeStatus = this.project.status == 0 ? 0 : 1;
             this.writeStatus = 1;
+            this.countTime();
           });
+        this.project.questionnaireType = 1;
+        //如果是投票问卷
+        if (this.project.questionnaireType == 1) {
+          //未登录
+          if (!this.$store.state.isLogin) {
+            this.$store.commit("setUrl", this.$route.params.key);
+            this.$message({
+              message: "投票问卷 请先登录",
+              type: "warning",
+              duration: 5000,
+            });
+            this.$router.push("/login");
+          }
+          //已登录
+          else {
+            this.$axios
+              .post("/api/answer_record", {
+                questionnaireID: this.projectConfig.projectKey,
+                userID: this.$store.state.userID,
+              })
+              .then((response) => {
+                console.log(response.data);
+                //填写过
+                if (!response.data.data.answerSituation) {
+                  this.onceFilled = true;
+                }
+              });
+          }
+        }
       } else {
         this.writeStatus = 0;
-        
       }
-      this.project.questionnaireType = 1;
-      //如果是投票问卷
-      if (this.project.questionnaireType == 1) {
-        //未登录
-        if (!this.$store.state.isLogin) {
-          this.$store.commit("setUrl", this.$route.params.key);
-          this.$message({
-            message: "投票问卷 请先登录",
-            type: "warning",
-            duration: 5000,
-          });
-          this.$router.push("/login");
-        }
-        //已登录
-        else {
-          this.$axios
-            .post("/api/answer_record", {
-              questionnaireID: this.projectConfig.projectKey,
-              userID: this.$store.state.userID,
-            })
-            .then((response) => {
-              console.log(response.data);
-              //填写过
-              if (!response.data.data.answerSituation) {
-                this.onceFilled = true;
-              }
-            });
-        }
-    }},
+    },
     openPublicResultHandle() {
       let projectKey = this.projectConfig.projectKey;
       this.$router.replace({
@@ -207,21 +220,31 @@ export default {
 
     /** 计算剩余时间 */
     countTime() {
-      var now = Date.parse(new Date())/1000;   // 获取当前时间，单位为秒
-      var end = Date.parse(new Date(this.settings.endDate))/1000;  // 设置截止时间
-      var left = end - now;   // 时间差
+      console.log(this.settings);
+      if (this.settings.endDate == null) {
+        return;
+      }
+      var now = Date.parse(new Date()) / 1000; // 获取当前时间，单位为秒
+      var end = Date.parse(new Date(this.settings.endDate)) / 1000; // 设置截止时间
+      var left = end - now; // 时间差
       if (left >= 0) {
-        var h = Math.floor(left/60/60).toString().padStart(2, '0');
-        var m = (Math.floor((left/60)%60)).toString().padStart(2, '0');
-        var s = Math.floor(left%60).toString().padStart(2, '0');
+        var h = Math.floor(left / 60 / 60)
+          .toString()
+          .padStart(2, "0");
+        var m = Math.floor((left / 60) % 60)
+          .toString()
+          .padStart(2, "0");
+        var s = Math.floor(left % 60)
+          .toString()
+          .padStart(2, "0");
         this.leftTime = h + ":" + m + ":" + s;
         if (left === 30)
           this.$message({
-            type: 'warning',
-            message:'考试即将结束，请尽快提交',
+            type: "warning",
+            message: "考试即将结束，请尽快提交",
             duration: 6000,
           });
-        if (left===0) this.stopQuestionnaire();
+        if (left === 0) this.stopQuestionnaire();
         //console.log(left);
         setTimeout(this.countTime, 1000);
       } else {
@@ -231,9 +254,8 @@ export default {
     },
     /** 回收问卷 */
     stopQuestionnaire() {
-      console.log('stop');
+      console.log("stop");
     },
-
   },
 };
 </script>
@@ -293,6 +315,21 @@ export default {
   font-size: 30px;
 }
 
+.leftTime-block {
+  text-align: center;
+  color: #408efc;
+  background-color: #ffffff;
+  position: fixed;
+  width: 100px;
+  margin-left: 82%;
+  margin-top: 60px;
+  border: #2c3e50 2px;
+  border-radius: 10px;
+}
+
+.el-message--error {
+  top: 100px !important;
+}
 .havingFilled {
   margin-top: 50px;
   margin-bottom: 50px;
