@@ -28,7 +28,8 @@
             <h4>第{{ item.id }}题：</h4>
             {{ item.topic }} [{{ item.type }}题]({{ item.score }}分)<br />
           </div>
-          <div class="text">你的答案：{{ item.text }}</div>
+          <div v-if="item.text === item.answer" class="green">你的答案：{{ item.text }}</div>
+          <div v-else class="red">你的答案：{{ item.text }}</div>
           <div class="answer">参考答案：{{ item.answer }}</div>
         </div>
       </el-main>
@@ -131,8 +132,13 @@ export default {
   display: inline;
 }
 
-.text {
+.green {
   padding-top: 20px;
-  color: #409eff;
+  color: #0db645;
+}
+
+.red {
+  padding-top: 20px;
+  color: #da1e1ede;
 }
 </style>
