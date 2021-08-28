@@ -24,6 +24,8 @@ export const inputComponents = [
     typeId: "INPUT",
     __config__: {
       label: "单行文本",
+      score: 0,
+      answer: "",
       labelWidth: null,
       showLabel: true,
       changeTag: true,
@@ -57,6 +59,8 @@ export const inputComponents = [
     typeId: "TEXTAREA",
     __config__: {
       label: "多行文本",
+      score: 0,
+      answer: "",
       labelWidth: null,
       showLabel: true,
       tag: "el-input",
@@ -89,6 +93,8 @@ export const selectComponents = [
     typeId: "SELECT",
     __config__: {
       label: "下拉选择",
+      score: 0,
+      answer: "",
       showLabel: true,
       labelWidth: null,
       tag: "el-select",
@@ -127,6 +133,8 @@ export const selectComponents = [
     typeId: "RADIO",
     __config__: {
       label: "单选框组",
+      score: 0,
+      answer: "",
       labelWidth: null,
       showLabel: true,
       showRegList: false,
@@ -166,6 +174,8 @@ export const selectComponents = [
     typeId: "CHECKBOX",
     __config__: {
       label: "多选框组",
+      score: 0,
+      answer: "",
       tag: "el-checkbox-group",
       tagIcon: "checkbox",
       defaultValue: [],
@@ -207,6 +217,8 @@ export const selectComponents = [
     typeId: "RATE",
     __config__: {
       label: "评分",
+      score: 0,
+      answer: "",
       tag: "el-rate",
       tagIcon: "rate",
       defaultValue: 0,
@@ -234,6 +246,8 @@ export const geoComponents = [
     typeId: "INPUT_MAP",
     __config__: {
       label: "地理位置",
+      score: 0,
+      answer: "",
       labelWidth: null,
       showLabel: true,
       changeTag: false,

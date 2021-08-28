@@ -119,26 +119,6 @@
               placeholder="请输入后缀"
             />
           </el-form-item>
-          <el-form-item
-            v-if="activeData.autosize !== undefined"
-            label="最小行数"
-          >
-            <el-input-number
-              v-model="activeData.autosize.minRows"
-              :min="1"
-              placeholder="最小行数"
-            />
-          </el-form-item>
-          <el-form-item
-            v-if="activeData.autosize !== undefined"
-            label="最大行数"
-          >
-            <el-input-number
-              v-model="activeData.autosize.maxRows"
-              :min="1"
-              placeholder="最大行数"
-            />
-          </el-form-item>
           <el-form-item v-if="isShowMax" label="最大值">
             <el-input-number v-model="activeData.max" placeholder="最大值" />
           </el-form-item>
@@ -226,30 +206,31 @@
                 添加其他
               </el-button>
             </div>
-<!--            <el-divider />-->
+            <!--            <el-divider />-->
           </template>
 
           <!--  两个input需绑定新的参数：activeData.score, activeData.answer -->
-          <template v-if="projectType===3">
+          <template
+            v-if="
+              projectType == 3 &&
+                ['el-checkbox-group', 'el-radio-group', 'el-input'].indexOf(
+                  activeData.__config__.tag
+                ) > -1
+            "
+          >
             <el-divider>分数设置</el-divider>
             <div>
               <el-form class="exam-el-form">
-                <el-form-item
-                  label="本题分数"
-                >
+                <el-form-item label="本题分数">
                   <el-input-number
+                    v-model="activeData.__config__.score"
                     size="small"
                     :min="0"
                     placeholder="分数"
                   />
                 </el-form-item>
-                <el-form-item
-                  label="正确答案"
-                >
-                  <el-input
-                    size="small"
-                    placeholder="请输入本题正确答案"
-                  />
+                <el-form-item label="正确答案">
+                  <el-input size="small" placeholder="请输入本题正确答案" />
                 </el-form-item>
               </el-form>
             </div>

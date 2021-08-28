@@ -10,7 +10,7 @@
     </div>
     <div v-if="writeStatus == 1">
       <!--         右上方显示剩余时间-->
-      <div class="leftTime-block" v-if="project.questionnaireType === 3">
+      <div class="leftTime-block" v-if="project.questionnaireType === 0">
         <p class="date">{{ leftTime }}</p>
       </div>
       <project-form
@@ -64,8 +64,8 @@ export default {
         showBtns: true,
       },
       writeStatus: 1,
-      leftTime: '',   // 剩余时间
-      endTime: '2021-8-28 12:00:00',  // 截止时间，settings.endDate
+      leftTime: "", // 剩余时间
+      endTime: "2021-8-29 12:45:00", // 截止时间，settings.endDate
       secretKey: "",
     };
   },
@@ -102,7 +102,6 @@ export default {
     this.projectConfig.projectKey = this.$route.query.key;
     console.log(this.projectConfig.projectKey);
     this.queryProjectSetting();
-    this.countTime();
   },
   mounted() {
     console.log(this.$store.state.isLogin);
@@ -140,9 +139,8 @@ export default {
               }
             }
             this.settings = res.data.data.Settings;
-
-            // this.writeStatus = this.project.status == 0 ? 0 : 1;
-            this.writeStatus = 1;
+            this.writeStatus = this.project.status == 0 ? 0 : 1;
+            this.countTime();
           });
       } else {
         this.writeStatus = 0;
@@ -184,9 +182,13 @@ export default {
 
     /** 计算剩余时间 */
     countTime() {
-      var now = Date.parse(new Date())/1000;   // 获取当前时间，单位为秒
-      var end = Date.parse(new Date(this.settings.endDate))/1000;  // 设置截止时间
-      var left = end - now;   // 时间差
+      console.log(this.settings)
+      if (this.settings.endDate == null) {
+        return;
+      }
+      var now = Date.parse(new Date()) / 1000; // 获取当前时间，单位为秒
+      var end = Date.parse(new Date(this.settings.endDate)) / 1000; // 设置截止时间
+      var left = end - now; // 时间差
       if (left >= 0) {
         var h = Math.floor(left / 60 / 60)
           .toString()
@@ -280,7 +282,7 @@ export default {
   background-color: #ffffff;
   position: fixed;
   width: 100px;
-  margin-left: 85%;
+  margin-left: 82%;
   margin-top: 60px;
   border: #2c3e50 2px;
   border-radius: 10px;

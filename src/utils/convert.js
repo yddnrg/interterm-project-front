@@ -18,6 +18,8 @@ export function formItemConvertData(item, projectKey) {
     type: item.typeId,
     formItemId: item.__config__.formId,
     label: item.__config__.label,
+    score: item.__config__.score,
+    answer: item.__config__.answer,
     defaultValue: item.__config__.defaultValue,
     required: item.__config__.required,
     placeholder: item.placeholder,
@@ -79,10 +81,11 @@ export function dbDataConvertForItemJson(data) {
   jsonItem.__config__.span = data.span;
   jsonItem.__config__.formId = data.formItemId;
   jsonItem.__config__.label = data.label;
+  jsonItem.__config__.score = data.score;
+  jsonItem.__config__.answer = data.answer;
   jsonItem.__config__.required = data.required;
   jsonItem.__config__.regList = [];
   jsonItem.__config__.showLabel = data.showLabel;
-  jsonItem.__config__.rest = 30;
   if (data.defaultValue) {
     if (data.defaultValue.json) {
       jsonItem.__config__.defaultValue = JSON.parse(data.defaultValue.value);

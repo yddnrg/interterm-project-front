@@ -44,6 +44,7 @@ const layouts = {
       className += " unfocus-bordered";
     let labelWidth = config.labelWidth ? `${config.labelWidth}px` : null;
     if (config.showLabel === false) labelWidth = "0";
+    let label = config.score == 0 ? config.label:(config.label+" ("+config.score+"分)");
     return (
       <el-col
         span={config.span}
@@ -55,7 +56,7 @@ const layouts = {
       >
         <el-form-item
           label-width={labelWidth}
-          label={config.showLabel ? config.label : ""}
+          label={config.showLabel ? label : ""}
           required={config.required}
         >
           <render
