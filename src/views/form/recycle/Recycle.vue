@@ -61,7 +61,7 @@
 
       <el-main class="main">
         <el-empty v-if="questionnaires.isEmpty"></el-empty>
-        <div v-for="item in questionnaires" v-show="(!item.isShowed)&&(item.status===flag1)||(item.status!==flag2)" v-else>
+        <div v-for="item in questionnaires" v-show="!item.showed&&((item.status===flag1)||(item.status!==flag2))" v-else>
           <div class="qMain">
             <div class="content">
 
@@ -110,8 +110,8 @@
     //   });
     // },
     created() {
-      console.log("get info");
-      this.$axios.get("/api/sortQuestionnaireByCreationTime").then((response) => {
+      console.log("get recycle info");
+      this.$axios.get("/api/questionnaireListInBin").then((response) => {
         console.log(response.data);
         this.questionnaires = response.data.data.questionnaireList;
       });

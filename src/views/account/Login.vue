@@ -73,6 +73,10 @@ export default {
       },
     };
   },
+  mounted() {
+      let a = 0
+      console.log(!a === true)
+  },
   computed: {
     enableWx() {
       return true;

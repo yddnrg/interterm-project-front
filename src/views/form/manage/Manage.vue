@@ -59,7 +59,7 @@
         </el-header>
 
         <el-main class="main">
-          <div v-for="item in questionnaires" v-show="item.isShowed&&(item.status===flag1)||(item.status!==flag2)">
+          <div v-for="item in questionnaires" v-show="item.showed&&((item.status===flag1)||(item.status!==flag2))">
             <div class="qMain">
               <div class="content">
                 <div class="qHead">
@@ -183,7 +183,7 @@ export default {
     };
   },
   created() {
-    console.log("get info");
+    console.log("get manage info");
     this.$axios.get("/api/sortQuestionnaireByCreationTime").then((response) => {
       console.log(response.data);
       this.questionnaires = response.data.data.questionnaireList;
