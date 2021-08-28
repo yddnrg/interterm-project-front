@@ -38,6 +38,7 @@ export function formItemConvertData(item, projectKey) {
     });
     _.set(data, "expand", JSON.stringify(expand));
   }
+  console.log("convert")
   console.log(data);
   return data;
 }

@@ -29,7 +29,7 @@
             <p class="date">{{ leftTime }}</p>
           </div>
           <project-form
-            v-if="projectConfig.projectKey"
+            v-if="projectConfig.projectKey != ''"
             :project-config="projectConfig"
             @submit="submitForm"
           />
@@ -80,7 +80,7 @@ export default {
         preview: false,
         showBtns: true,
       },
-      writeStatus: 0,
+      writeStatus: 1,
       leftTime: "", // 剩余时间
       endTime: "2021-8-29 12:45:00", // 截止时间，settings.endDate
       secretKey: "",
@@ -88,6 +88,7 @@ export default {
       userId: "",
     };
   },
+
   async created() {
     /** 规范时间格式 */
     Date.prototype.Format = function(fmt) {
@@ -116,11 +117,7 @@ export default {
           );
       return fmt;
     };
-    // this.secretkey = this.$route.params.key;
-    // this.turnKey();
-    this.projectConfig.projectKey = this.$route.query.key;
-    console.log(this.projectConfig.projectKey);
-    this.queryProjectSetting();
+    this.turnKeyAndQuery();
   },
   mounted() {
     console.log(this.$store.state.isLogin);
@@ -129,13 +126,19 @@ export default {
     });
   },
   methods: {
-    // turnKey() {
-    //   this.$axios
-    //     .post(`/api/turn_key`, { secretKey: this.secretKey })
-    //     .then((res) => {
-    //       this.projectConfig.projectKey = res.data.data.QuestionnaireID;
-    //     });
-    // },
+    turnKeyAndQuery() {
+      this.secretkey = this.$route.query.key;
+      this.$axios
+        .post(`/api/decode`, { secretKey: this.$route.query.key })
+        .then((res) => {
+          this.secretkey = this.$route.query.key;
+          if (res.data.status == 0) {
+            this.projectConfig.projectKey = res.data.data.qid;
+          }
+
+          this.queryProjectSetting();
+        });
+    },
     queryProjectSetting() {
       console.log("queryProjectSetting");
       if (this.projectConfig.projectKey) {
@@ -150,6 +153,7 @@ export default {
             this.settings = res.data.data.Settings;
             // this.writeStatus = this.project.status == 0 ? 0 : 1;
             this.writeStatus = 1;
+            console.log(this.projectConfig);
             this.countTime();
           });
         //如果是投票问卷

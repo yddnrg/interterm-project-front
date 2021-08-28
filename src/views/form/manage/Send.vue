@@ -23,6 +23,7 @@
         <el-row>
           <el-col :span="8" :offset="7">
             <el-input
+              v-if="key"
               placeholder="尚未生成过链接"
               v-model="link"
               :disabled="true"
@@ -57,7 +58,7 @@
             <el-button v-else type="primary" @click="stop">停止发布</el-button>
           </el-col>
           <el-col :span="5">
-            <el-button v-if="link !== ''" type="primary" @click="downloadQr"
+            <el-button v-if="key !== ''" type="primary" @click="downloadQr"
               >下载二维码</el-button
             >
           </el-col>
@@ -82,7 +83,7 @@ export default {
       status: 0, //0为未发布，1为发布
     };
   },
-  async created() {
+  created() {
     this.qid = this.$route.query.qid;
     this.$axios
       .post("/api/getSecretKeyAndStatusByQuestionnaireID", {
@@ -91,8 +92,28 @@ export default {
       .then((Response) => {
         console.log(Response);
         if (Response.data.status === 0) {
+          console.log("key");
           this.key = Response.data.data.secretKey;
           this.status = Response.data.data.status;
+          if ((this.key == "")) {
+            this.$axios
+              .post("/api/updateSecretKeyByQuestionnaireID", {
+                qid: this.qid,
+              })
+              .then((Response) => {
+                console.log(Response);
+                if (Response.data.status === 0) {
+                  this.key = Response.data.data.secretKey;
+                  //本地
+                  this.link = "http://localhost:8080/write?key=" + this.key;
+                  //服务器
+                  //this.link = "http://82.156.8.22/write?key=" + this.key;
+                }
+              })
+              .catch((failResponse) => {
+                console.log(failResponse);
+              });
+          }
           //本地
           this.link = "http://localhost:8080/write?key=" + this.key;
           //服务器

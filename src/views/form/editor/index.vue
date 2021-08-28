@@ -296,7 +296,7 @@ export default {
     this.queryProjectItems();
     // 获取表单配置
     this.$axios
-      .post(`/api/questionnaire_info`, { qid: this.projectKey })
+      .post(`/api/questionnaire_info`, { qid: parseInt(this.projectKey) })
       .then((res) => {
         console.log("questionnaire info");
         console.log(res);
