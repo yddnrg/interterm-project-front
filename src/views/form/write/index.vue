@@ -1,17 +1,39 @@
 <template>
-  <div class="write-container">
-    <div v-if="writeStatus == 0" class="title-icon-view">
-      <div class="icon-view-error">
-        <i class="el-icon-close all-icon" />
+  <div class="writeMain">
+    <div class="write-container">
+      <h1 id="inActiveTime" style="display: none;" />
+      <div v-if="writeStatus == 0" class="title-icon-view">
+        <div style="color:red" class="fillIcon">
+          <i class="el-icon-circle-close"></i>
+        </div>
+        <div class="fillTextMain">
+          <div style="background-color: red;" class="fillText">
+            <h2><i class="el-icon-circle-check"></i>问卷不存在或未开放</h2>
+          </div>
+        </div>
       </div>
-      <p style="text-align: center;">
-        <span>问卷不存在或未开放</span>
-      </p>
-    </div>
-    <div v-if="writeStatus == 1">
-      <!--         右上方显示剩余时间-->
-      <div class="leftTime-block" v-if="project.questionnaireType === 0">
-        <p class="date">{{ leftTime }}</p>
+      <div v-if="writeStatus == 1">
+        <div v-if="onceFilled" class="havingFilled">
+          <div class="fillIcon">
+            <i class="el-icon-document-checked"></i>
+          </div>
+          <div class="fillTextMain">
+            <div class="fillText">
+              <h2><i class="el-icon-circle-check"></i>您已填写过该问卷</h2>
+            </div>
+          </div>
+        </div>
+        <div v-else>
+          <project-form
+            v-if="projectConfig.projectKey"
+            :project-config="projectConfig"
+            @submit="submitForm"
+          />
+          <!--         右上方显示剩余时间-->
+          <div class="leftTime-block" v-if="project.questionnaireType === 0">
+            <p class="date">{{ leftTime }}</p>
+          </div>
+        </div>
       </div>
       <project-form
         v-if="projectConfig.projectKey"
@@ -67,6 +89,7 @@ export default {
       leftTime: "", // 剩余时间
       endTime: "2021-8-29 12:45:00", // 截止时间，settings.endDate
       secretKey: "",
+      onceFilled: false,
     };
   },
   async created() {
@@ -128,20 +151,39 @@ export default {
             console.log("questionnaire info");
             console.log(res);
             this.project = res.data.data.Questionnaire;
-            if (this.project.questionnaireType == 1) {
-              if (!this.$store.state.isLogin) {
-                this.$message({
-                  message: "投票问卷 请先登录",
-                  type: "warning",
-                  duration: 5000,
-                });
-                this.$router.push("/login");
-              }
-            }
             this.settings = res.data.data.Settings;
             this.writeStatus = this.project.status == 0 ? 0 : 1;
             this.countTime();
           });
+        this.project.questionnaireType = 1;
+        //如果是投票问卷
+        if (this.project.questionnaireType == 1) {
+          //未登录
+          if (!this.$store.state.isLogin) {
+            this.$store.commit("setUrl", this.$route.params.key);
+            this.$message({
+              message: "投票问卷 请先登录",
+              type: "warning",
+              duration: 5000,
+            });
+            this.$router.push("/login");
+          }
+          //已登录
+          else {
+            this.$axios
+              .post("/api/answer_record", {
+                questionnaireID: this.projectConfig.projectKey,
+                userID: this.$store.state.userID,
+              })
+              .then((response) => {
+                console.log(response.data);
+                //填写过
+                if (!response.data.data.answerSituation) {
+                  this.onceFilled = true;
+                }
+              });
+          }
+        }
       } else {
         this.writeStatus = 0;
       }
@@ -182,7 +224,7 @@ export default {
 
     /** 计算剩余时间 */
     countTime() {
-      console.log(this.settings)
+      console.log(this.settings);
       if (this.settings.endDate == null) {
         return;
       }
@@ -233,6 +275,7 @@ export default {
   width: 80%;
   border-radius: 10px;
   padding: 20px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 
 .title-icon-view {
@@ -244,7 +287,7 @@ export default {
   flex-direction: column;
   height: 100%;
   width: 100%;
-  margin-bottom: 100px;
+  margin-bottom: 50px;
 }
 
 .icon-view-error {
@@ -290,5 +333,28 @@ export default {
 
 .el-message--error {
   top: 100px !important;
+}
+.havingFilled {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.fillIcon {
+  color: #408efc;
+  font-weight: bolder;
+  font-size: 80px;
+  text-align: center;
+}
+
+.fillText {
+  text-align: center;
+  background-color: #408efc;
+  color: white;
+}
+
+.fillTextMain {
+  margin: 0 auto;
+  width: 30%;
+  padding: 20px;
 }
 </style>

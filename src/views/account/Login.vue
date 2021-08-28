@@ -103,9 +103,20 @@ export default {
           if (Response.data.status === 0) {
             this.$message.success("登录成功");
             this.$store.commit("login");
+            this.$axios.get("/api/my_info").then((response) => {
+              console.log(response.data.data.user.userID);
+              this.$store.commit("setID", response.data.data.user.userID);
+            });
+            console.log(this.$store.state.voteUrl);
             if (this.$store.state.voteUrl != "") {
               let myurl = this.$store.state.voteUrl;
               this.$store.commit("resetUrl");
+              this.$router.push({
+                name: "Write",
+                query: {
+                  key: myurl,
+                },
+              });
             } else {
               this.$router.push("/manage");
             }

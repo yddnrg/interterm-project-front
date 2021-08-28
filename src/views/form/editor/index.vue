@@ -3,7 +3,11 @@
     <div class="left-board">
       <el-scrollbar class="left-scrollbar">
         <div class="components-list">
-          <i class="el-icon-back" @click="$router.back(-1)" />
+          <div class="editorType">
+            <span>问卷类型:</span>
+            <span style="color:#408efc">{{ questionnaireType }}</span>
+          </div>
+          <el-divider></el-divider>
           <div v-for="(item, listIndex) in leftComponents" :key="listIndex">
             <div class="components-title">
               {{ item.title }}
@@ -220,6 +224,7 @@ export default {
       activeData: drawingDefalut ? drawingDefalut[0] : null,
       saveDrawingListDebounce: debounce(340, saveDrawingList),
       saveIdGlobalDebounce: debounce(340, saveIdGlobal),
+      questionnaireType: "",
       projectKey: "",
       settings: {
         startDate: null, // 问卷设置中的起始时间
@@ -312,6 +317,20 @@ export default {
           : 100;
         console.log(this.idGlobal);
       });
+
+    let myType = this.$route.query.type;
+    if (myType === "0") {
+      console.log(0);
+      this.questionnaireType = "普通问卷";
+    } else if (myType === "1") {
+      this.questionnaireType = "投票问卷";
+    } else if (myType === "2") {
+      this.questionnaireType = "报名问卷";
+    } else if (myType === "3") {
+      this.questionnaireType = "考试问卷";
+    } else if (myType === "4") {
+      this.questionnaireType = "疫情打卡问卷";
+    }
   },
   methods: {
     saveProjectInfo: debounce(430, true, function() {
@@ -327,9 +346,7 @@ export default {
     updateProjectItemInfo(val) {
       console.log("update Item");
       if (
-        ["el-checkbox-group", "el-radio-group"].indexOf(
-          val.__config__.tag
-        ) > -1
+        ["el-checkbox-group", "el-radio-group"].indexOf(val.__config__.tag) > -1
       ) {
         val.__slot__.options.forEach((item) => {
           if (item.tot != 0) {
@@ -596,6 +613,13 @@ export default {
 @import "@/assets/styles/form/index";
 </style>
 <style lang="scss" scoped>
+.left-board {
+  margin-left: 10px;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
 .center-board {
   .center-board-row {
     margin-right: 10px;
@@ -621,6 +645,24 @@ export default {
     width: auto;
   }
 }
+
+.center-scrollbar {
+  border-radius: 10px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.right-board {
+  margin-right: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.previewButton {
+  margin-top: 30px;
+  text-align: center;
+}
+
 .el-icon-back {
   font-size: 22px;
   font-weight: 550;
@@ -647,5 +689,14 @@ export default {
     width: 160px;
     margin-bottom: 10px;
   }
+}
+
+.components-list {
+  margin-top: 20px;
+}
+
+.editorType {
+  font-size: 18px;
+  font-weight: bold;
 }
 </style>
