@@ -30,16 +30,11 @@
             @submit="submitForm"
           />
           <!--         右上方显示剩余时间-->
-          <div class="leftTime-block" v-if="project.questionnaireType === 0">
+          <div class="leftTime-block">
             <p class="date">{{ leftTime }}</p>
           </div>
         </div>
       </div>
-      <project-form
-        v-if="projectConfig.projectKey"
-        :project-config="projectConfig"
-        @submit="submitForm"
-      />
     </div>
     <div v-if="writeStatus == 2" class="title-icon-view">
       <div class="icon-view-success">
@@ -152,7 +147,8 @@ export default {
             console.log(res);
             this.project = res.data.data.Questionnaire;
             this.settings = res.data.data.Settings;
-            this.writeStatus = this.project.status == 0 ? 0 : 1;
+            // this.writeStatus = this.project.status == 0 ? 0 : 1;
+            this.writeStatus = 1;
             this.countTime();
           });
         this.project.questionnaireType = 1;
