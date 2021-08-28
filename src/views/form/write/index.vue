@@ -8,7 +8,7 @@
         </div>
         <div class="fillTextMain">
           <div style="background-color: red;" class="fillText">
-            <h2><i class="el-icon-circle-check"></i>问卷不存在或未开放</h2>
+            <h2><i class="el-icon-circle-close"></i>问卷不存在或未开放</h2>
           </div>
         </div>
       </div>

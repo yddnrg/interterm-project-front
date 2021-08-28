@@ -10,7 +10,7 @@ export default new Vuex.Store({
     userName: "",
     userID: "",
     //如果是投票问卷，登录后检查voteUrl，不为空则跳转
-    voteUrl: "1",
+    voteUrl: "",
   },
   mutations: {
     login(state) {

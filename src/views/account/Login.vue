@@ -27,8 +27,8 @@
                 show-password
               />
             </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="loginHandle">登录</el-button>
+            <el-form-item style="text-align:center;margin-top:30px">
+              <el-button class="loginButton" type="primary" @click="loginHandle">登录</el-button>
             </el-form-item>
           </el-form>
           <el-link class="link-btn-left" @click="formType = 'reset'"
@@ -162,6 +162,7 @@ export default {
     font-weight: 400;
     color: #c0c4cc;
     line-height: 18px;
+    text-align: center;
   }
 
   .login-form-tab {
@@ -226,5 +227,11 @@ export default {
   &:hover {
     color: rgb(32, 160, 255);
   }
+}
+
+.loginButton{
+    height: 40px;
+    width: 180px;
+    font-size: 13px;
 }
 </style>
