@@ -24,7 +24,15 @@
           </div>
         </div>
         <div v-else>
-          <project-form v-if="projectConfig.projectKey" :project-config="projectConfig" @submit="submitForm" />
+          <!--         右上方显示剩余时间-->
+      <div class="leftTime-block" v-if="project.questionnaireType===3&&settings.endDate!==null">
+        <p class="date">{{leftTime}}</p>
+      </div>
+      <project-form
+        v-if="projectConfig.projectKey"
+        :project-config="projectConfig"
+        @submit="submitForm"
+      />
         </div>
       </div>
       <div v-if="writeStatus == 2" class="title-icon-view">
@@ -51,13 +59,14 @@ import ProjectForm from "../preview/ProjectForm";
 export default {
   name: "Write",
   components: {
-    ProjectForm,
+    ProjectForm
   },
   props: {},
   data() {
     return {
       inActiveTime: 0,
       project: {},
+      settings: {},
       projectConfig: {
         projectKey: "",
         preview: false,
@@ -65,27 +74,74 @@ export default {
       },
       writeStatus: 0,
       onceFilled: false,
+      writeStatus: 1,
+      leftTime: '',   // 剩余时间
+      endTime: '2021-8-28 12:00:00',  // 截止时间，settings.endDate
+      secretKey: "",
     };
   },
-  mounted() {
-    console.log(this.$store.state.isLogin);
-    this.$axios.get("/api/my_info").then((response) => {
-      console.log(response.data);
-    });
-  },
-  created() {
-    let key = this.$route.params.key;
-    this.projectConfig.projectKey = key;
+  async created() {
+    /** 规范时间格式 */
+    Date.prototype.Format = function(fmt) {
+      // author: meizz
+      var o = {
+        "M+": this.getMonth() + 1, // 月份
+        "d+": this.getDate(), // 日
+        "h+": this.getHours(), // 小时
+        "m+": this.getMinutes(), // 分
+        "s+": this.getSeconds(), // 秒
+        "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+        S: this.getMilliseconds(), // 毫秒
+      };
+      if (/(y+)/.test(fmt))
+        fmt = fmt.replace(
+          RegExp.$1,
+          (this.getFullYear() + "").substr(4 - RegExp.$1.length)
+        );
+      for (var k in o)
+        if (new RegExp("(" + k + ")").test(fmt))
+          fmt = fmt.replace(
+            RegExp.$1,
+            RegExp.$1.length == 1
+              ? o[k]
+              : ("00" + o[k]).substr(("" + o[k]).length)
+          );
+      return fmt;
+    };
+    // this.secretkey = this.$route.params.key;
+    // this.turnKey();
+    this.projectConfig.projectKey = this.$route.query.key;
+    console.log(this.projectConfig.projectKey);
     this.queryProjectSetting();
+    this.countTime();
   },
   methods: {
+    // turnKey() {
+    //   this.$axios
+    //     .post(`/api/turn_key`, { secretKey: this.secretKey })
+    //     .then((res) => {
+    //       this.projectConfig.projectKey = res.data.data.QuestionnaireID;
+    //     });
+    // },
     queryProjectSetting() {
-      this.$axios.post("/api/questionnaire_info", { qid: this.projectConfig.projectKey }).then((res) => {
-        console.log("questionnaire info");
-        console.log(res);
-        this.project = res.data.data.Questionnaire;
-        this.writeStatus = this.project.status == 0 ? 0 : 1;
-      });
+      console.log("queryProjectSetting");
+      if (this.projectConfig.projectKey) {
+        this.$axios
+          .post(`/api/questionnaire_info`, {
+            qid: this.projectConfig.projectKey,
+          })
+          .then((res) => {
+            console.log("questionnaire info");
+            console.log(res);
+            this.project = res.data.data.Questionnaire;
+            this.settings = res.data.data.Settings;
+            // this.writeStatus = this.project.status == 0 ? 0 : 1;
+            this.writeStatus = 1;
+          });
+      } else {
+        this.writeStatus = 0;
+        
+      }
       this.project.questionnaireType = 1;
       //如果是投票问卷
       if (this.project.questionnaireType == 1) {
@@ -114,8 +170,7 @@ export default {
               }
             });
         }
-      }
-    },
+    }},
     openPublicResultHandle() {
       let projectKey = this.projectConfig.projectKey;
       this.$router.replace({
@@ -131,14 +186,14 @@ export default {
       });
     },
     submitForm(data) {
-      // 完成时间
-      let inActiveTime = document.getElementById("inActiveTime").innerText;
-      this.$api
-        .post("/user/project/result/create", {
-          completeTime: inActiveTime,
+      console.log(data.formModel);
+      console.log(data.labelFormModel);
+      this.$axios
+        .post("/api/fillQuestionnaire", {
+          completeTime: new Date().Format("yyyy-MM-dd hh:mm:ss"),
           projectKey: this.projectConfig.projectKey,
           originalData: data.formModel,
-          processData: data.labelFormModel,
+          processData: JSON.stringify(data.labelFormModel),
         })
         .then(() => {
           this.writeStatus = 2;
@@ -149,6 +204,36 @@ export default {
           }
         });
     },
+
+    /** 计算剩余时间 */
+    countTime() {
+      var now = Date.parse(new Date())/1000;   // 获取当前时间，单位为秒
+      var end = Date.parse(new Date(this.settings.endDate))/1000;  // 设置截止时间
+      var left = end - now;   // 时间差
+      if (left >= 0) {
+        var h = Math.floor(left/60/60).toString().padStart(2, '0');
+        var m = (Math.floor((left/60)%60)).toString().padStart(2, '0');
+        var s = Math.floor(left%60).toString().padStart(2, '0');
+        this.leftTime = h + ":" + m + ":" + s;
+        if (left === 30)
+          this.$message({
+            type: 'warning',
+            message:'考试即将结束，请尽快提交',
+            duration: 6000,
+          });
+        if (left===0) this.stopQuestionnaire();
+        //console.log(left);
+        setTimeout(this.countTime, 1000);
+      } else {
+        this.writeStatus = 2;
+        console.log(this.writeStatus);
+      }
+    },
+    /** 回收问卷 */
+    stopQuestionnaire() {
+      console.log('stop');
+    },
+
   },
 };
 </script>
@@ -231,4 +316,20 @@ export default {
   width: 30%;
   padding: 20px;
 }
+.leftTime-block {
+  text-align: center;
+  color: #408efc;
+  background-color: #ffffff;
+  position: fixed;
+  width: 100px;
+  margin-left: 85%;
+  margin-top: 60px;
+  border: #2c3e50 2px;
+  border-radius: 10px;
+}
+
+.el-message--error {
+  top: 100px !important;
+}
+
 </style>

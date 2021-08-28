@@ -28,8 +28,10 @@
               </div>
             </draggable>
           </div>
-          <div class="previewButton">
-            <el-button type="primary" @click="previewHandle">完成并预览</el-button>
+          <div class="editor-button">
+            <el-button type="primary" @click="dialogVisible=true">问卷设置</el-button><br/><br/>
+            <el-button type="primary" plain @click="previewHandle">预览</el-button><br/>
+            <el-button type="primary" plain >保存</el-button><br/>
           </div>
         </div>
       </el-scrollbar>
@@ -93,7 +95,60 @@
         </el-row>
       </el-scrollbar>
     </div>
-    <right-panel v-if="activeData" :active-data="activeData" :form-conf="formConf" :show-field="!!drawingList.length" @tag-change="tagChange" @data-change="updateProjectItemInfo" />
+      <right-panel
+      v-if="activeData"
+      :active-data="activeData"
+      :form-conf="formConf"
+      :show-field="!!drawingList.length"
+      @tag-change="tagChange"
+      @data-change="updateProjectItemInfo"
+    />
+
+    <!--  问卷设置  -->
+    <div>
+      <el-dialog
+        title="问卷设置"
+        :visible.sync="dialogVisible"
+        :before-close="dialogCancel"
+        width="40%"
+        >
+        <el-col>
+          <div>
+            <span>起始时间</span>
+            <el-date-picker
+              v-model="settings.startDate"
+              type="datetime"
+              placeholder="选择问卷开始时间">
+            </el-date-picker>
+          </div>
+        </el-col>
+        <el-col>
+          <div>
+            <span>结束时间</span>
+            <el-date-picker
+              v-model="settings.endDate"
+              type="datetime"
+              placeholder="选择问卷结束时间">
+            </el-date-picker>
+          </div>
+        </el-col>
+        <el-col>
+          <div>
+            <span>最大填写人数</span>
+            <el-input-number
+              size="medium"
+              v-model="settings.maxNum"
+              :min="0"
+              placeholder="人数"
+            />
+          </div>
+        </el-col>
+        <span slot="footer" class="dialog-footer">
+          <el-button @click="dialogCancel">取 消</el-button>
+          <el-button type="primary" @click="changeSettings">确 定</el-button>
+        </span>
+      </el-dialog>
+    </div>
   </div>
 </template>
 
@@ -102,7 +157,12 @@ import draggable from "vuedraggable";
 import { debounce } from "throttle-debounce";
 import RightPanel from "./RightPanel";
 
-import { formConf, inputComponents, selectComponents } from "@/components/generator/config";
+import {
+  formConf,
+  inputComponents,
+  selectComponents,
+  geoComponents
+} from "@/components/generator/config";
 import { deepClone } from "@/utils";
 import { dbDataConvertForItemJson, formItemConvertData } from "@/utils/convert";
 import drawingDefalut from "@/components/generator/drawingDefalut";
@@ -131,7 +191,7 @@ export default {
       drawingData: {},
       activeId: drawingDefalut.length != 0 ? drawingDefalut[0].formId : 0,
       formData: {},
-      dialogVisible: false,
+      dialogVisible: false,   // 显示问卷设置的弹窗
       generateConf: null,
       showFileName: false,
       activeData: drawingDefalut ? drawingDefalut[0] : null,
@@ -139,6 +199,12 @@ export default {
       saveIdGlobalDebounce: debounce(340, saveIdGlobal),
       questionnaireType: "",
       projectKey: "",
+      settings: {
+        startDate: null,  // 问卷设置中的起始时间
+        endDate: null,    // 截止时间
+        maxNum: 0,    // 最大问卷数量
+      },
+      projectType:0,
       leftComponents: [
         {
           title: "输入型组件",
@@ -147,6 +213,10 @@ export default {
         {
           title: "选择型组件",
           list: selectComponents,
+        },
+        {
+          title: "地理型组件",
+          list: geoComponents,
         },
       ],
     };
@@ -193,12 +263,16 @@ export default {
     // 从服务端获取
     this.queryProjectItems();
     // 获取表单配置
-    this.$axios.post(`/api/questionnaire_info`, { qid: this.projectKey }).then((res) => {
-      console.log("questionnaire info");
-      console.log(res);
-      this.formConf.title = res.data.data.Questionnaire.title;
-      this.formConf.description = res.data.data.Questionnaire.description;
-    });
+    this.$axios
+      .post('/api/questionnaire_info', { qid: this.projectKey })
+      .then((res) => {
+        console.log('questionnaire info');
+        console.log(res);
+        this.formConf.title = res.data.data.Questionnaire.title;
+        this.formConf.description = res.data.data.Questionnaire.description;
+        this.projectType=res.data.data.Questionnaire.questionnaireType;
+        this.settings = res.data.data.Settings;
+      });
     // 全局组件Id
 
     this.$axios
@@ -237,6 +311,11 @@ export default {
     }),
     updateProjectItemInfo(val) {
       console.log("update Item");
+      val.__slot__.options.forEach((item)=>{
+        if(item.tot!=0){
+        item.rest=item.tot
+        }
+      })
       let data = formItemConvertData(val, this.projectKey);
       console.log(data);
       this.$axios.post("/api/questionnaire/update_question", data).then((res) => {
@@ -278,7 +357,7 @@ export default {
           console.log("item info");
           console.log(res);
           this.drawingList = res.data.data.questionList.map((item) => dbDataConvertForItemJson(item));
-          console.log(dbDataConvertForItemJson(res.data.data.questionList[1]));
+          console.log(dbDataConvertForItemJson(res.data.data.questionList[0]))
         });
     },
     activeFormItem(currentItem) {
@@ -344,7 +423,6 @@ export default {
     createIdAndKey(item) {
       console.log("创建ItemId");
       const config = item.__config__;
-      console.log(this.idGlobal);
       config.formId = ++this.idGlobal;
       console.log(this.idGlobal);
       config.renderKey = `${config.formId}${+new Date()}`; // 改变renderKey后可以实现强制更新组件
@@ -416,11 +494,60 @@ export default {
     },
     previewHandle() {
       this.$router.push({
-        path: "/preview",
-        query: { key: this.projectKey },
+            path: "/preview",
+            query: { key: this.projectKey },
+          });
+    },
+    dialogCancel() {
+      this.dialogVisible = false;
+      this.settings = [];
+    },
+    changeSettings() {
+      console.log(this.settings.endDate.Format('yyyy-MM-dd hh:mm:ss'));
+      this.$axios.post('/api/changeSettings', {
+        startDate: this.settings.startDate.Format('yyyy-MM-dd hh:mm:ss'),
+        endDate: this.settings.endDate.Format('yyyy-MM-dd hh:mm:ss'),
+        maxNum: this.settings.maxNum,
+        qid: this.projectKey,
+      }).then((res) => {
+        console.log('changeSettings info: ' + res);
+        this.$message({
+          type: 'success',
+          message: '修改成功'
+        });
       });
+      this.dialogVisible = false;
     },
   },
+  async created() {
+    /** 规范时间格式 */
+    Date.prototype.Format = function(fmt) {
+      // author: meizz
+      var o = {
+        "M+": this.getMonth() + 1, // 月份
+        "d+": this.getDate(), // 日
+        "h+": this.getHours(), // 小时
+        "m+": this.getMinutes(), // 分
+        "s+": this.getSeconds(), // 秒
+        "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+        S: this.getMilliseconds(), // 毫秒
+      };
+      if (/(y+)/.test(fmt))
+        fmt = fmt.replace(
+          RegExp.$1,
+          (this.getFullYear() + "").substr(4 - RegExp.$1.length)
+        );
+      for (var k in o)
+        if (new RegExp("(" + k + ")").test(fmt))
+          fmt = fmt.replace(
+            RegExp.$1,
+            RegExp.$1.length == 1
+              ? o[k]
+              : ("00" + o[k]).substr(("" + o[k]).length)
+          );
+      return fmt;
+    };
+  }
 };
 </script>
 
@@ -498,5 +625,20 @@ export default {
 .editorType {
   font-size: 18px;
   font-weight: bold;
+
+.el-dialog .el-col {
+  padding-bottom: 30px;
+  span {
+    padding-right: 20px;
+  }
+}
+
+.editor-button {
+  margin-top: 50%;
+  text-align: center;
+  .el-button {
+    width: 160px;
+    margin-bottom: 10px;
+  }
 }
 </style>
