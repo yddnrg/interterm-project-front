@@ -6,13 +6,7 @@
       </h4>
       <div class="form-name-text describe-html" v-html="formConf.description" />
       <el-divider />
-      <parser
-        :key="parserKey"
-        :form-model="formModel"
-        :label-form-model="labelFormModel"
-        :form-conf="formConf"
-        @submit="submitForm"
-      />
+      <parser :key="parserKey" :form-model="formModel" :label-form-model="labelFormModel" :form-conf="formConf" @submit="submitForm" />
     </div>
   </div>
 </template>
@@ -206,7 +200,9 @@ export default {
   width: 800px;
   padding: 15px;
   background-repeat: repeat;
-  background-color: rgba(229, 239, 247, 0.87);
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 .project-form .describe-html img {
   max-width: 780px;

@@ -3,7 +3,11 @@
     <div class="left-board">
       <el-scrollbar class="left-scrollbar">
         <div class="components-list">
-          <i class="el-icon-back" @click="$router.back(-1)" />
+          <div class="editorType">
+            <span>问卷类型:</span>
+            <span style="color:#408efc">{{questionnaireType}}</span>
+          </div>
+          <el-divider></el-divider>
           <div v-for="(item, listIndex) in leftComponents" :key="listIndex">
             <div class="components-title">
               {{ item.title }}
@@ -17,31 +21,22 @@
               draggable=".components-item"
               @end="onEnd"
             >
-              <div
-                v-for="(element, index) in item.list"
-                :key="index"
-                class="components-item"
-                @click="addComponent(element)"
-              >
+              <div v-for="(element, index) in item.list" :key="index" class="components-item" @click="addComponent(element)">
                 <div class="components-body">
                   {{ element.__config__.label }}
                 </div>
               </div>
             </draggable>
           </div>
-          <div style="margin-top:50%;">
-            <el-button type="primary" @click="previewHandle">预览</el-button>
+          <div class="previewButton">
+            <el-button type="primary" @click="previewHandle">完成并预览</el-button>
           </div>
         </div>
       </el-scrollbar>
     </div>
     <div class="center-board">
       <el-scrollbar class="center-scrollbar">
-        <el-row
-          v-if="formConf"
-          :gutter="formConf.gutter"
-          class="center-board-row"
-        >
+        <el-row v-if="formConf" :gutter="formConf.gutter" class="center-board-row">
           <el-row align="middle" justify="center" type="flex">
             <el-col class="form-head-title">
               <h4
@@ -75,19 +70,8 @@
             </el-col>
           </el-row>
           <el-divider class="form-head-divider" />
-          <el-form
-            :disabled="formConf.disabled"
-            :label-position="formConf.labelPosition"
-            :label-width="formConf.labelWidth + 'px'"
-            :size="formConf.size"
-          >
-            <draggable
-              :animation="340"
-              :list="drawingList"
-              class="drawing-board"
-              group="componentsGroup"
-              @end="onItemEnd"
-            >
+          <el-form :disabled="formConf.disabled" :label-position="formConf.labelPosition" :label-width="formConf.labelWidth + 'px'" :size="formConf.size">
+            <draggable :animation="340" :list="drawingList" class="drawing-board" group="componentsGroup" @end="onItemEnd">
               <draggable-item
                 v-for="(item, index) in drawingList"
                 :key="item.renderKey"
@@ -109,28 +93,16 @@
         </el-row>
       </el-scrollbar>
     </div>
-            <right-panel
-            v-if="activeData"
-            :active-data="activeData"
-            :form-conf="formConf"
-            :show-field="!!drawingList.length"
-            @tag-change="tagChange"
-            @data-change="updateProjectItemInfo"
-        />
-    </div>
+    <right-panel v-if="activeData" :active-data="activeData" :form-conf="formConf" :show-field="!!drawingList.length" @tag-change="tagChange" @data-change="updateProjectItemInfo" />
   </div>
 </template>
 
 <script>
 import draggable from "vuedraggable";
 import { debounce } from "throttle-debounce";
-import RightPanel from './RightPanel'
+import RightPanel from "./RightPanel";
 
-import {
-  formConf,
-  inputComponents,
-  selectComponents,
-} from "@/components/generator/config";
+import { formConf, inputComponents, selectComponents } from "@/components/generator/config";
 import { deepClone } from "@/utils";
 import { dbDataConvertForItemJson, formItemConvertData } from "@/utils/convert";
 import drawingDefalut from "@/components/generator/drawingDefalut";
@@ -165,6 +137,7 @@ export default {
       activeData: drawingDefalut ? drawingDefalut[0] : null,
       saveDrawingListDebounce: debounce(340, saveDrawingList),
       saveIdGlobalDebounce: debounce(340, saveIdGlobal),
+      questionnaireType: "",
       projectKey: "",
       leftComponents: [
         {
@@ -183,15 +156,10 @@ export default {
     // eslint-disable-next-line func-names
     "activeData.__config__.label": function(val, oldVal) {
       console.log("监听到当前选中组件标题变化");
-      if (
-        this.activeData.placeholder === undefined ||
-        !this.activeData.__config__.tag ||
-        oldActiveId !== this.activeId
-      ) {
+      if (this.activeData.placeholder === undefined || !this.activeData.__config__.tag || oldActiveId !== this.activeId) {
         return;
       }
-      this.activeData.placeholder =
-        this.activeData.placeholder.replace(oldVal, "") + val;
+      this.activeData.placeholder = this.activeData.placeholder.replace(oldVal, "") + val;
     },
     activeId: {
       handler(val) {
@@ -225,14 +193,12 @@ export default {
     // 从服务端获取
     this.queryProjectItems();
     // 获取表单配置
-    this.$axios
-      .post(`/api/questionnaire_info`, { qid: this.projectKey })
-      .then((res) => {
-        console.log('questionnaire info')
-        console.log(res);
-        this.formConf.title = res.data.data.Questionnaire.title;
-        this.formConf.description = res.data.data.Questionnaire.description;
-      });
+    this.$axios.post(`/api/questionnaire_info`, { qid: this.projectKey }).then((res) => {
+      console.log("questionnaire info");
+      console.log(res);
+      this.formConf.title = res.data.data.Questionnaire.title;
+      this.formConf.description = res.data.data.Questionnaire.description;
+    });
     // 全局组件Id
 
     this.$axios
@@ -243,6 +209,20 @@ export default {
         this.idGlobal = res.data.data.formItemId ? res.data.data.formItemId : 100;
         console.log(this.idGlobal);
       });
+
+    let myType = this.$route.query.type;
+    if (myType === "0") {
+      console.log(0);
+      this.questionnaireType = "普通问卷";
+    } else if (myType === "1") {
+      this.questionnaireType = "投票问卷";
+    } else if (myType === "2") {
+      this.questionnaireType = "报名问卷";
+    } else if (myType === "3") {
+      this.questionnaireType = "考试问卷";
+    } else if (myType === "4") {
+      this.questionnaireType = "疫情打卡问卷";
+    }
   },
   methods: {
     saveProjectInfo: debounce(430, true, function() {
@@ -259,19 +239,17 @@ export default {
       console.log("update Item");
       let data = formItemConvertData(val, this.projectKey);
       console.log(data);
-      this.$axios
-        .post("/api/questionnaire/update_question", data)
-        .then((res) => {
-          console.log(res);
-        });
+      this.$axios.post("/api/questionnaire/update_question", data).then((res) => {
+        console.log(res);
+      });
     },
     deleteProjectItemInfo(val) {
       console.log("delete Item");
       let data = formItemConvertData(val, this.projectKey);
       this.$axios
         .post("/api/questionnaire/delete_question", {
-          'projectKey':data.projectKey,
-          'formItemId':data.formItemId
+          projectKey: data.projectKey,
+          formItemId: data.formItemId,
         })
         .then((res) => {
           console.log(res.status);
@@ -283,13 +261,11 @@ export default {
       let params = formItemConvertData(item, this.projectKey);
       console.log(params);
       let pItem = item;
-      await this.$axios
-        .post("/api/questionnaire/create_question", params)
-        .then((res) => {
-          console.log(res);
-          pItem.sort = res.data.data.question.sort;
-          isSuccess = true;
-        });
+      await this.$axios.post("/api/questionnaire/create_question", params).then((res) => {
+        console.log(res);
+        pItem.sort = res.data.data.question.sort;
+        isSuccess = true;
+      });
       return isSuccess;
     },
     queryProjectItems() {
@@ -302,7 +278,7 @@ export default {
           console.log("item info");
           console.log(res);
           this.drawingList = res.data.data.questionList.map((item) => dbDataConvertForItemJson(item));
-          console.log(dbDataConvertForItemJson(res.data.data.questionList[1]))
+          console.log(dbDataConvertForItemJson(res.data.data.questionList[1]));
         });
     },
     activeFormItem(currentItem) {
@@ -368,9 +344,9 @@ export default {
     createIdAndKey(item) {
       console.log("创建ItemId");
       const config = item.__config__;
-      console.log(this.idGlobal)
+      console.log(this.idGlobal);
       config.formId = ++this.idGlobal;
-      console.log(this.idGlobal)
+      console.log(this.idGlobal);
       config.renderKey = `${config.formId}${+new Date()}`; // 改变renderKey后可以实现强制更新组件
       if (config.layout === "colFormItem") {
         item.__vModel__ = `field${this.idGlobal}`;
@@ -380,9 +356,7 @@ export default {
         delete config.label; // rowFormItem无需配置label属性
       }
       if (Array.isArray(config.children)) {
-        config.children = config.children.map((childItem) =>
-          this.createIdAndKey(childItem)
-        );
+        config.children = config.children.map((childItem) => this.createIdAndKey(childItem));
       }
       return item;
     },
@@ -407,49 +381,45 @@ export default {
       this.deleteProjectItemInfo(item);
     },
     tagChange(newTag) {
-        newTag = this.cloneComponent(newTag)
-        const config = newTag.__config__
-        newTag.__vModel__ = this.activeData.__vModel__
-        newTag.sort = this.activeData.sort
-        config.formId = this.activeId
-        config.span = this.activeData.__config__.span
-        this.activeData.__config__.tag = config.tag
-        this.activeData.__config__.tagIcon = config.tagIcon
-        this.activeData.__config__.document = config.document
-        this.activeData.typeId = newTag.typeId
-        if (typeof this.activeData.__config__.defaultValue === typeof config.defaultValue) {
-            config.defaultValue = this.activeData.__config__.defaultValue
+      newTag = this.cloneComponent(newTag);
+      const config = newTag.__config__;
+      newTag.__vModel__ = this.activeData.__vModel__;
+      newTag.sort = this.activeData.sort;
+      config.formId = this.activeId;
+      config.span = this.activeData.__config__.span;
+      this.activeData.__config__.tag = config.tag;
+      this.activeData.__config__.tagIcon = config.tagIcon;
+      this.activeData.__config__.document = config.document;
+      this.activeData.typeId = newTag.typeId;
+      if (typeof this.activeData.__config__.defaultValue === typeof config.defaultValue) {
+        config.defaultValue = this.activeData.__config__.defaultValue;
+      }
+      Object.keys(newTag).forEach((key) => {
+        if (this.activeData[key] !== undefined) {
+          newTag[key] = this.activeData[key];
         }
-        Object.keys(newTag)
-            .forEach(key => {
-                if (this.activeData[key] !== undefined) {
-                    newTag[key] = this.activeData[key]
-                }
-            })
-        this.activeData = newTag
-        this.updateProjectItemInfo(newTag)
-        this.updateDrawingList(newTag, this.drawingList)
+      });
+      this.activeData = newTag;
+      this.updateProjectItemInfo(newTag);
+      this.updateDrawingList(newTag, this.drawingList);
     },
     updateDrawingList(newTag, list) {
       console.log("updateDrawingList");
-      const index = list.findIndex(
-        (item) => item.__config__.formId === this.activeId
-      );
+      const index = list.findIndex((item) => item.__config__.formId === this.activeId);
       if (index > -1) {
         list.splice(index, 1, newTag);
       } else {
         list.forEach((item) => {
-          if (Array.isArray(item.__config__.children))
-            this.updateDrawingList(newTag, item.__config__.children);
+          if (Array.isArray(item.__config__.children)) this.updateDrawingList(newTag, item.__config__.children);
         });
       }
     },
-    previewHandle(){
+    previewHandle() {
       this.$router.push({
-            path: "/preview",
-            query: { key: this.projectKey },
-          });
-    }
+        path: "/preview",
+        query: { key: this.projectKey },
+      });
+    },
   },
 };
 </script>
@@ -459,6 +429,13 @@ export default {
 @import "@/assets/styles/form/index";
 </style>
 <style lang="scss" scoped>
+.left-board {
+  margin-left: 10px;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
 .center-board {
   .center-board-row {
     margin-right: 10px;
@@ -484,15 +461,42 @@ export default {
     width: auto;
   }
 }
-.el-icon-back {
-    font-size: 22px;
-    font-weight: 550;
-    cursor: pointer;
-    color: #000;
-    margin-right: 75px;
 
-    &:hover {
-      color: rgb(32, 160, 255);
-    }
+.center-scrollbar {
+  border-radius: 10px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.right-board {
+  margin-right: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.previewButton {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.el-icon-back {
+  font-size: 22px;
+  font-weight: 550;
+  cursor: pointer;
+  color: #000;
+  margin-right: 75px;
+
+  &:hover {
+    color: rgb(32, 160, 255);
   }
+}
+
+.components-list {
+  margin-top: 20px;
+}
+
+.editorType {
+  font-size: 18px;
+  font-weight: bold;
+}
 </style>

@@ -20,7 +20,7 @@
       </el-drawer>
       <el-aside width="220px" class="leftMenu">
         <div>
-          <el-button class="newBlank" @click="beginDrawer" type="primary"><i class="el-icon-edit"></i> 新建问卷</el-button>
+          <el-button class="newBlank" @click="beginDrawer" type="primary"><i class="el-icon-plus"></i> 新建问卷</el-button>
         </div>
         <el-menu class="userMenu" default-active="/manage" @open="handleOpen" @close="handleClose">
           <el-menu-item index="/manage" @click.native="manageQuestionnaire"> <i style="margin-right:0" class="el-icon-menu"></i>管理问卷 </el-menu-item>
@@ -166,22 +166,22 @@ export default {
           });
         });
     },
-  },
-  createPunch() {
-    this.$axios
-      .post("/api/createQuestionnaire", {
-        questionnaireType: 4,
-        description: formConf.description,
-        title: formConf.title,
-      })
-      .then((res) => {
-        console.log("create");
-        console.log(typeof res.data.data.Questionnaire.questionnaireID);
-        this.$router.push({
-          path: "/editor",
-          query: { key: res.data.data.Questionnaire.questionnaireID, type: 4 },
+    createPunch() {
+      this.$axios
+        .post("/api/createQuestionnaire", {
+          questionnaireType: 4,
+          description: formConf.description,
+          title: formConf.title,
+        })
+        .then((res) => {
+          console.log("create");
+          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          this.$router.push({
+            path: "/editor",
+            query: { key: res.data.data.Questionnaire.questionnaireID, type: 4 },
+          });
         });
-      });
+    },
   },
 };
 </script>
