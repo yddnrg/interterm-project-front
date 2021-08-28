@@ -110,7 +110,6 @@ export function dbDataConvertForItemJson(data) {
  *
  */
 const dataParams = {
-  // 单行文本
   INPUT: {
     prepend: "__slot__.prepend",
     prefixIcon: "prefix-icon",
@@ -118,27 +117,16 @@ const dataParams = {
     showWordLimit: "show-word-limit",
     append: "__slot__.append",
   },
-  // 多行文本
   TEXTAREA: {
     minRows: "autosize.minRows",
     maxRows: "autosize.maxRows",
     maxlength: "maxlength",
   },
-
-  // 下拉选择
   SELECT: {
     options: "__slot__.options",
     filterable: "filterable",
     multiple: "multiple",
   },
-  // 级联选择
-  CASCADER: {
-    options: "options",
-    filterable: "filterable",
-    "show-all-levels": "showAllLevels",
-    multiple: "props.props.multiple",
-  },
-  // 单选框组
   RADIO: {
     optionType: "__config__.optionType",
     border: "__config__.border",
@@ -147,49 +135,18 @@ const dataParams = {
     size: "size",
     multiple: "props.props.multiple",
   },
-  // 多选框组
   CHECKBOX: {
     optionType: "__config__.optionType",
     size: "size",
     options: "__slot__.options",
     max: "max",
     min: "min",
-  }, // 开关
-  SWITCH: {},
-  // 滑块
-  SLIDER: {
-    min: "min",
-    max: "max",
-    step: "step",
-  }, // 时间选择
-  TIME: {},
+  }, 
   RATE: {
     max: "max",
     allowHalf: "allow-half",
     showText: "show-text",
     showScore: "show-score",
     disabled: "disabled",
-  },
-  // 文件上传
-  UPLOAD: {
-    buttonText: "__config__.buttonText",
-    showTip: "__config__.showTip",
-    fileSize: "__config__.fileSize",
-    sizeUnit: "__config__.sizeUnit",
-    listType: "list-type",
-    limit: "limit",
-    multiple: "multiple",
-    accept: "accept",
-  },
-  // 文字描述
-  DESC_TEXT: {
-    color: "color",
-    textAlign: "textAlign",
-  },
-  // 日期类型
-  DATE: {
-    type: "type",
-    format: "format",
-    valueFormat: "value-format",
   },
 };

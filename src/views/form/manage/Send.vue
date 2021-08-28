@@ -91,12 +91,12 @@ export default {
       .then((Response) => {
         console.log(Response);
         if (Response.data.status === 0) {
-          this.key = Response.data.key;
-          this.status = Response.data.status;
+          this.key = Response.data.data.secretKey;
+          this.status = Response.data.data.status;
           //本地
-          link = "http://localhost:8080/write?key=" + this.key;
+          this.link = "http://localhost:8080/write?key=" + this.key;
           //服务器
-          //link = "http://82.156.8.22/write?key=" + this.key;
+          //this.link = "http://82.156.8.22/write?key=" + this.key;
         }
       })
       .catch((failResponse) => {
@@ -114,11 +114,11 @@ export default {
         .then((Response) => {
           console.log(Response);
           if (Response.data.status === 0) {
-            this.key = Response.data.key;
+            this.key = Response.data.data.secretKey;
             //本地
-            link = "http://localhost:8080/write?key=" + this.key;
+            this.link = "http://localhost:8080/write?key=" + this.key;
             //服务器
-            //link = "http://82.156.8.22/write?key=" + this.key;
+            //this.link = "http://82.156.8.22/write?key=" + this.key;
           }
         })
         .catch((failResponse) => {
@@ -127,12 +127,12 @@ export default {
       //发布问卷
       this.$axios
         .post("/api/startQuestionnaire", {
-          qid: this.qid,
+          qid: parseInt(this.qid),
         })
         .then((Response) => {
           console.log(Response);
           if (Response.data.status === 0) {
-            console.log(response.data);
+            console.log(Response.data);
           }
         })
         .catch((failResponse) => {
@@ -151,12 +151,12 @@ export default {
     start() {
       this.$axios
         .post("/api/startQuestionnaire", {
-          qid: this.qid,
+          qid: parseInt(this.qid),
         })
         .then((Response) => {
           console.log(Response);
           if (Response.data.status === 0) {
-            console.log(response.data);
+            console.log(Response.data);
           }
           this.status = 1;
         })
@@ -167,12 +167,12 @@ export default {
     stop() {
       this.$axios
         .post("/api/closeQuestionnaire", {
-          qid: this.qid,
+          qid: parseInt(this.qid),
         })
         .then((Response) => {
           console.log(Response);
           if (Response.data.status === 0) {
-            console.log(response.data);
+            console.log(Response.data);
           }
           this.status = 0;
         })

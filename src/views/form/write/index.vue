@@ -24,15 +24,15 @@
           </div>
         </div>
         <div v-else>
+          <!--         右上方显示剩余时间-->
+          <div class="leftTime-block" v-if="settings.endDate != null">
+            <p class="date">{{ leftTime }}</p>
+          </div>
           <project-form
             v-if="projectConfig.projectKey"
             :project-config="projectConfig"
             @submit="submitForm"
           />
-          <!--         右上方显示剩余时间-->
-          <div class="leftTime-block">
-            <p class="date">{{ leftTime }}</p>
-          </div>
         </div>
       </div>
     </div>
@@ -80,11 +80,12 @@ export default {
         preview: false,
         showBtns: true,
       },
-      writeStatus: 1,
+      writeStatus: 0,
       leftTime: "", // 剩余时间
       endTime: "2021-8-29 12:45:00", // 截止时间，settings.endDate
       secretKey: "",
       onceFilled: false,
+      userId: "",
     };
   },
   async created() {
@@ -151,7 +152,6 @@ export default {
             this.writeStatus = 1;
             this.countTime();
           });
-        this.project.questionnaireType = 1;
         //如果是投票问卷
         if (this.project.questionnaireType == 1) {
           //未登录
@@ -192,10 +192,9 @@ export default {
       });
     },
     openExamResultHandle() {
-      let projectKey = this.projectConfig.projectKey;
       this.$router.replace({
-        path: "/project/exam/result",
-        query: { projectKey },
+        path: "/examResult",
+        query: { qid: this.projectConfig.projectKey, aid: this.userId },
       });
     },
     submitForm(data) {
@@ -208,7 +207,13 @@ export default {
           originalData: data.formModel,
           processData: JSON.stringify(data.labelFormModel),
         })
-        .then(() => {
+        .then((response) => {
+          console.log("fill");
+          console.log(response);
+          if (this.project.questionnaireType == 3) {
+            this.userId = response.data.data.userID;
+          }
+
           this.writeStatus = 2;
           if (this.userProjectSetting.submitJumpUrl) {
             setTimeout(() => {

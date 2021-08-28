@@ -8,15 +8,26 @@
         <div>
           <el-divider></el-divider>
           <div class="qHead">
-            <div v-if="item.must" style="display: inline"><span style="color: red;">*</span></div>
+            <div v-if="item.must" style="display: inline">
+              <span style="color: red;">*</span>
+            </div>
             <h4>第{{ item.id }}题：</h4>
             {{ item.topic }} [{{ item.type }}题]
             <br />
           </div>
           <div class="content">
             <div v-if="item.type === '填空'">
-              <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
-              <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
+              <h5 style="display: inline;padding-right: 60px">
+                本题有效填写人数: {{ item.answerNumber }}
+              </h5>
+              <el-button
+                type="primary"
+                plain
+                size="small"
+                style="margin-top: 20px"
+                @click="item.popup = true"
+                >详细情况</el-button
+              >
 
               <el-dialog :visible.sync="item.popup" width="70%">
                 <div style="padding-bottom: 20px">
@@ -24,9 +35,22 @@
                   {{ item.topic }} [{{ item.type }}题]<br />
                 </div>
                 <el-table :data="item.detailList" border>
-                  <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
-                  <el-table-column property="answerTime" label="提交问卷时间" width="190"></el-table-column>
-                  <el-table-column property="text" label="答案文本" width="600"></el-table-column>
+                  <el-table-column
+                    type="index"
+                    :index="indexMethod"
+                    label="序号"
+                    width="60"
+                  ></el-table-column>
+                  <el-table-column
+                    property="answerTime"
+                    label="提交问卷时间"
+                    width="190"
+                  ></el-table-column>
+                  <el-table-column
+                    property="text"
+                    label="答案文本"
+                    width="600"
+                  ></el-table-column>
                   <el-table-column fixed="right" label="查看答卷" width="120">
                     <template slot-scope="scope">
                       <!--                      <el-button type="text">查看答卷</el-button>-->
@@ -50,17 +74,65 @@
             </div>
             <div v-else>
               <div class="chart">
-                <chartTable :chartInfo="item" v-if="item.showType === 'table'"></chartTable>
-                <el-empty v-else-if="item.data.length === 0" style="height: 170px" :image-size="90"></el-empty>
+                <chartTable
+                  :chartInfo="item"
+                  v-if="item.showType === 'table'"
+                ></chartTable>
+                <el-empty
+                  v-else-if="item.data.length === 0"
+                  style="height: 170px"
+                  :image-size="90"
+                ></el-empty>
                 <chart :chartInfo="item" v-else></chart>
               </div>
               <div class="chart_type">
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'table'">表格</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'pie'">饼状图</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'loop'">圆环图</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'bar'">柱状图</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'line'">条形图</el-button>
-                <el-button type="primary" plain size="small" @click="item.popup = true">详细情况</el-button>
+                <el-button
+                  plain
+                  round
+                  size="small"
+                  style="width: 80px"
+                  @click="item.showType = 'table'"
+                  >表格</el-button
+                >
+                <el-button
+                  plain
+                  round
+                  size="small"
+                  style="width: 80px"
+                  @click="item.showType = 'pie'"
+                  >饼状图</el-button
+                >
+                <el-button
+                  plain
+                  round
+                  size="small"
+                  style="width: 80px"
+                  @click="item.showType = 'loop'"
+                  >圆环图</el-button
+                >
+                <el-button
+                  plain
+                  round
+                  size="small"
+                  style="width: 80px"
+                  @click="item.showType = 'bar'"
+                  >柱状图</el-button
+                >
+                <el-button
+                  plain
+                  round
+                  size="small"
+                  style="width: 80px"
+                  @click="item.showType = 'line'"
+                  >条形图</el-button
+                >
+                <el-button
+                  type="primary"
+                  plain
+                  size="small"
+                  @click="item.popup = true"
+                  >详细情况</el-button
+                >
 
                 <el-dialog :visible.sync="item.popup" width="70%">
                   <div style="padding-bottom: 20px">
@@ -68,9 +140,22 @@
                     {{ item.topic }} [{{ item.type }}题]<br />
                   </div>
                   <el-table :data="item.detailList" border>
-                    <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
-                    <el-table-column property="answerTime" label="提交问卷时间" width="190"></el-table-column>
-                    <el-table-column property="text" label="答案" width="600"></el-table-column>
+                    <el-table-column
+                      type="index"
+                      :index="indexMethod"
+                      label="序号"
+                      width="60"
+                    ></el-table-column>
+                    <el-table-column
+                      property="answerTime"
+                      label="提交问卷时间"
+                      width="190"
+                    ></el-table-column>
+                    <el-table-column
+                      property="text"
+                      label="答案"
+                      width="600"
+                    ></el-table-column>
                     <el-table-column fixed="right" label="查看答卷" width="120">
                       <template slot-scope="scope">
                         <!--                          <el-button type="text" >查看答卷</el-button>-->
@@ -101,18 +186,35 @@
         <!-- <el-button type="primary" round @click="getPdf('test')">导出为pdf</el-button> -->
         <div class="resultExportButton">
           <div style="text-align:center">
-            <el-button type="primary" style="width:180px;height:40px" round @click="dialogPdfVisible = true">导出为pdf</el-button>
+            <el-button
+              type="primary"
+              style="width:180px;height:40px"
+              round
+              @click="dialogPdfVisible = true"
+              >导出为pdf</el-button
+            >
           </div>
           <div style="text-align:center">
             <!-- <download-excel class="export-excel-wrapper" :data="jsonExcel.field44" :fields="jsonExcel.field43" header="问卷统计结果" name="问卷数据.xls">
               <el-button type="success" style="width:180px;height:40px" round>导出EXCEL</el-button>
             </download-excel> -->
-            <el-button type="success" @click="exportExcel" style="width:180px;height:40px" round>导出EXCEL</el-button>
+            <el-button
+              type="success"
+              @click="exportExcel"
+              style="width:180px;height:40px"
+              round
+              >导出EXCEL</el-button
+            >
           </div>
         </div>
 
         <!-- pdf 预览 -->
-        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="75%" center>
+        <el-dialog
+          title="pdf 导出预览"
+          :visible.sync="dialogPdfVisible"
+          width="75%"
+          center
+        >
           <div class="dialogPdf">
             <div class="pdfPreview" id="pdfDom">
               <div class="head">
@@ -122,14 +224,18 @@
                 <div>
                   <el-divider></el-divider>
                   <div class="qHead">
-                    <div v-if="item.must" style="display: inline"><span style="color: red;">*</span></div>
+                    <div v-if="item.must" style="display: inline">
+                      <span style="color: red;">*</span>
+                    </div>
                     <h4>第{{ item.id }}题：</h4>
                     {{ item.topic }} [{{ item.type }}题]
                     <br />
                   </div>
                   <div class="content">
                     <div v-if="item.type === '填空'">
-                      <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
+                      <h5 style="display: inline;padding-right: 60px">
+                        本题有效填写人数: {{ item.answerNumber }}
+                      </h5>
                     </div>
                     <div v-else>
                       <div class="chart">
@@ -144,10 +250,23 @@
 
             <div style="width:25%">
               <div class="pdfPreButton">
-                <el-button type="primary" style="width:150px" @click="getPdf('test', '#pdfDom')" size="medium" round>确 定 导 出</el-button>
+                <el-button
+                  type="primary"
+                  style="width:150px"
+                  @click="getPdf('test', '#pdfDom')"
+                  size="medium"
+                  round
+                  >确 定 导 出</el-button
+                >
               </div>
               <div class="pdfPreButton">
-                <el-button style="width:150px" @click="dialogPdfVisible = false" size="medium" round>取 消</el-button>
+                <el-button
+                  style="width:150px"
+                  @click="dialogPdfVisible = false"
+                  size="medium"
+                  round
+                  >取 消</el-button
+                >
               </div>
             </div>
           </div>
@@ -155,7 +274,14 @@
       </div>
       <div style="margin-top:30px">
         <div class="resultWarn">
-          <el-alert title="多选题比例计算方式：该选项人数/该题作答人数 * 100%" type="info" :closable="false" effect="dark" center show-icon></el-alert>
+          <el-alert
+            title="多选题比例计算方式：该选项人数/该题作答人数 * 100%"
+            type="info"
+            :closable="false"
+            effect="dark"
+            center
+            show-icon
+          ></el-alert>
         </div>
       </div>
     </div>
@@ -172,6 +298,7 @@ export default {
   components: { chart, chartTable },
   directives: { print },
   mounted() {
+    console.log("result");
     console.log(this.$route.query.qid);
     this.$axios
       .post("/api/questionnaire/recycle", {
@@ -187,7 +314,7 @@ export default {
         } else {
           this.questionnaire = Response.data.data.questionnaire;
           console.log("here");
-          console.log(this.questionnaire.questions[0].data);
+          console.log(this.questionnaire.questions[0]);
         }
       });
     this.$axios

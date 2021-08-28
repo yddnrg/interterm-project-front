@@ -21,14 +21,16 @@
         <div v-for="item in questions">
           <el-divider></el-divider>
           <div class="qHead">
-            <div v-if="item.isRequired" style="display: inline">
+            <div v-if="item.required" style="display: inline">
               <span style="color: red;">*</span>
             </div>
             <div v-else style="display: inline">&nbsp;</div>
             <h4>第{{ item.id }}题：</h4>
             {{ item.topic }} [{{ item.type }}题]({{ item.score }}分)<br />
           </div>
-          <div v-if="item.text === item.answer" class="green">你的答案：{{ item.text }}</div>
+          <div v-if="item.text === item.answer" class="green">
+            你的答案：{{ item.text }}
+          </div>
           <div v-else class="red">你的答案：{{ item.text }}</div>
           <div class="answer">参考答案：{{ item.answer }}</div>
         </div>
@@ -46,23 +48,22 @@
 export default {
   name: "ExamResult",
   mounted() {
-    // this.$axios.get('/api/exam_result', {
-    //   params: {
-    //     qid: this.qid,
-    //     aid: this.id,
-    //   }
-    // })
-    // .then((response) => {
-    //   console.log(response.data);
-    //   this.time = response.data.time;
-    //   this.totalScore = response.data.totalScore
-    //   this.score = response.data.score
-    //   this.correct = response.data.correct
-    //   this.questions = response.data.questions;
-    // })
-    // .catch((error) => {
-    //   console.log(error);
-    // });
+    this.$axios
+      .post("/api/test_result", {
+        questionnaireID: this.qid,
+        userID: this.id,
+      })
+      .then((response) => {
+        console.log(response.data);
+        this.time = response.data.data.time;
+        this.totalScore = response.data.data.totalScore;
+        this.score = response.data.data.score;
+        this.correct = response.data.data.correct;
+        this.questions = response.data.data.questions;
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   },
   data() {
     return {
@@ -81,7 +82,7 @@ export default {
           text: "jyx",
           answer: "zxc",
           score: 10,
-          isRequired: true,
+          required: true,
         },
         {
           id: 2,
@@ -91,7 +92,7 @@ export default {
           text: "F",
           answer: "F",
           score: 10,
-          isRequired: true,
+          required: true,
         },
         {
           id: 3,
@@ -101,7 +102,7 @@ export default {
           text: "西瓜 草莓",
           answer: "西瓜 草莓 苹果",
           score: 10,
-          isRequired: true,
+          required: true,
         },
       ],
     };

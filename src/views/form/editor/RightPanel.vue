@@ -122,7 +122,7 @@
                   />
                 </el-form-item>
                 <el-form-item label="正确答案">
-                  <el-input size="small" placeholder="请输入本题正确答案" />
+                  <el-input v-model="activeData.__config__.answer" size="small" placeholder="请输入本题正确答案" />
                 </el-form-item>
               </el-form>
             </div>
@@ -356,7 +356,7 @@ export default {
     overflow: hidden;
   }
   .el-scrollbar {
-    height: 100%;
+    height: 90%;
     padding-bottom: 50px;
   }
 }
