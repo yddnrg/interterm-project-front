@@ -3,10 +3,7 @@
     <el-container class="nav">
       <el-header class="head">
         <el-row>
-          <el-col :span="10"
-            ><h3>序号：{{ id }}</h3></el-col
-          >
-          <el-col :span="14"
+          <el-col
             ><h3>作答时间：{{ time }}</h3></el-col
           >
         </el-row>
@@ -25,7 +22,7 @@
               <span style="color: red;">*</span>
             </div>
             <div v-else style="display: inline">&nbsp;</div>
-            <h4>第{{ item.id }}题：</h4>
+            <h4>第{{ item.num }}题：</h4>
             {{ item.topic }} [{{ item.type }}题]({{ item.score }}分)<br />
           </div>
           <div v-if="item.text === item.answer" class="green">
@@ -59,7 +56,14 @@ export default {
         this.totalScore = response.data.data.totalScore;
         this.score = response.data.data.score;
         this.correct = response.data.data.correct;
-        this.questions = response.data.data.questions;
+        let serialNumber = 1;
+        let fields = response.data.data.questions.map((item) => {
+          let question = item;
+          question.num = serialNumber;
+          serialNumber++;
+          return question;
+        });
+        this.questions = fields;
       })
       .catch((error) => {
         console.log(error);

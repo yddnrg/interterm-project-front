@@ -161,7 +161,7 @@
                   size="small"
                 />
                 <el-input
-                  v-if="projectType == 2"
+                  v-if="projectType == 2 && activeData.typeId != 'SELECT'"
                   v-model="item.tot"
                   placeholder="额定报名人数"
                   oninput="value=value.replace(/[^\d]/g,'')"
