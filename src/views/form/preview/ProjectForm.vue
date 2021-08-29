@@ -69,7 +69,7 @@ export default {
         resetBtn: false,
         submitBtnText: "提交",
         submitBtnColor: "#409EFF",
-        showNumber: true,
+        showNumber: false,
         unFocusedComponentBorder: true,
       },
     };
@@ -112,6 +112,7 @@ export default {
                 document.title = res.data.data.questionnaire.title;
                 this.formConf.description =
                   res.data.data.questionnaire.description;
+                this.formConf.showNumber = res.data.data.questionnaire.showNum;
               }
               this.startParser = true;
             }

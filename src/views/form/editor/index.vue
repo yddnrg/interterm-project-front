@@ -38,8 +38,7 @@
             ><br /><br />
             <el-button type="primary" @click="previewHandle">预览</el-button
             ><br />
-            <el-button type="primary" @click="$router.back(-1)"
-              >保存并返回</el-button
+            <el-button type="primary" @click="saveAndBack">保存并返回</el-button
             ><br />
             <p class="desc">问卷会在编辑中自动保存哦~</p>
           </div>
@@ -140,8 +139,11 @@
       >
         <el-col>
           <div>
-            <p style="color: red"
-               v-if="settings.startDate!==null&&settings.startDate < new Date()"
+            <p
+              style="color: red"
+              v-if="
+                settings.startDate !== null && settings.startDate < new Date()
+              "
             >
               起始时间不能小于当前时间
             </p>
@@ -159,9 +161,13 @@
         </el-col>
         <el-col>
           <div>
-            <p style="color: red"
-               v-if="settings.endDate!==null&&
-               (settings.endDate < settings.startDate || settings.endDate < new Date())"
+            <p
+              style="color: red"
+              v-if="
+                settings.endDate !== null &&
+                  (settings.endDate < settings.startDate ||
+                    settings.endDate < new Date())
+              "
             >
               结束时间不能小于起始时间
             </p>
@@ -190,6 +196,12 @@
           <div>
             <span>是否只能填写一次(登录填写)</span>
             <el-switch v-model="onlyOnce" />
+          </div>
+        </el-col>
+        <el-col>
+          <div>
+            <span>是否显示序号</span>
+            <el-switch v-model="showNum" />
           </div>
         </el-col>
         <span slot="footer" class="dialog-footer">
@@ -269,6 +281,7 @@ export default {
         },
       ],
       onlyOnce: false,
+      showNum: false,
     };
   },
   computed: {},
@@ -357,6 +370,10 @@ export default {
     }
   },
   methods: {
+    saveAndBack() {
+      this.$message.success("保存成功");
+      this.$router.back(-1);
+    },
     saveProjectInfo: debounce(430, true, function() {
       console.log("save project");
       this.$axios
@@ -615,6 +632,16 @@ export default {
           console.log(res);
         });
     },
+    showNumChange() {
+      this.$axios
+        .post("/api/change_showNum", {
+          qid: this.projectKey,
+          showNum: this.showNum,
+        })
+        .then((res) => {
+          console.log(res);
+        });
+    },
     getDialogInfo() {
       this.$axios
         .post(`/api/questionnaire_info`, { qid: parseInt(this.projectKey) })
@@ -626,23 +653,25 @@ export default {
           this.projectType = res.data.data.Questionnaire.questionnaireType;
           this.settings = res.data.data.Settings;
           this.onlyOnce = res.data.data.Questionnaire.onlyOnce;
+          this.showNum = res.data.data.Questionnaire.showNum;
           this.dialogVisible = true;
         });
     },
     checkStartDate() {
       if (this.settings.startDate < new Date()) {
-        console.log('起始时间不能小于当前时间');
+        console.log("起始时间不能小于当前时间");
         this.settings.startDate = null;
       }
     },
     checkEndDate() {
       var flag;
-      if (this.settings.startDate===null)
+      if (this.settings.startDate === null)
         flag = new Date(this.settings.endDate) - new Date() - 1000;
       else
-        flag = new Date(this.settings.endDate) - new Date(this.settings.startDate);
+        flag =
+          new Date(this.settings.endDate) - new Date(this.settings.startDate);
       if (flag <= 0) {
-        console.log('结束时间不能小于起始时间');
+        console.log("结束时间不能小于起始时间");
         this.settings.endDate = null;
       }
     },
