@@ -1,182 +1,196 @@
 <template>
   <div class="nav">
-    <div v-if="hasFilled" style="width: 100%;border-radius:10px">
-      <div class="head">
-        <h1>{{ questionnaire.title }}-数据统计</h1>
-      </div>
-      <div class="headNum">
-        <span>问卷作答人数: </span>
-        <span style="color: #409eff;"> {{ questionnaire.number }}</span>
-      </div>
-      <div v-for="item in questionnaire.questions" class="main">
-        <div>
-          <el-divider></el-divider>
-          <div class="qHead">
-            <div v-if="item.must" style="display: inline">
-              <span style="color: red;">*</span>
-            </div>
-            <h4>第{{ item.id }}题：</h4>
-            {{ item.topic }} [{{ item.type }}题]
-            <br />
-          </div>
-          <div class="content">
-            <div v-if="item.type === '填空'">
-              <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
-              <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
-
-              <el-dialog :visible.sync="item.popup" width="70%">
-                <div style="padding-bottom: 20px">
-                  <h4 style="display: inline;">第{{ item.id }}题：</h4>
-                  {{ item.topic }} [{{ item.type }}题]<br />
-                </div>
-                <el-table :data="item.detailList" border>
-                  <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
-                  <el-table-column property="answerTime" label="提交问卷时间" width="190"></el-table-column>
-                  <el-table-column property="text" label="答案文本" width="600"></el-table-column>
-                  <el-table-column fixed="right" label="查看答卷" width="120">
-                    <template slot-scope="scope">
-                      <!--                      <el-button type="text">查看答卷</el-button>-->
-                      <router-link
-                        class="router-link-active"
-                        :to="{
-                          path: '/result',
-                          query: {
-                            qid: questionnaire.id,
-                            aid: item.detailList.userID,
-                          },
-                        }"
-                      >
-                        查看答卷
-                      </router-link>
-                      <router-view />
-                    </template>
-                  </el-table-column>
-                </el-table>
-              </el-dialog>
-            </div>
-            <div v-else>
-              <div class="chart">
-                <chartTable :chartInfo="item" v-if="item.showType === 'table'"></chartTable>
-                <el-empty v-else-if="item.data.length === 0" style="height: 170px" :image-size="90"></el-empty>
-                <chart :chartInfo="item" v-else></chart>
-              </div>
-              <div class="chart_type">
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'table'">表格</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'pie'">饼状图</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'loop'">圆环图</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'bar'">柱状图</el-button>
-                <el-button plain round size="small" style="width: 80px" @click="item.showType = 'line'">条形图</el-button>
-                <el-button type="primary" plain size="small" @click="item.popup = true">详细情况</el-button>
-
-                <el-dialog :visible.sync="item.popup" width="70%">
-                  <div style="padding-bottom: 20px">
-                    <h4 style="display: inline;">第{{ item.id }}题：</h4>
-                    {{ item.topic }} [{{ item.type }}题]<br />
-                  </div>
-                  <el-table :data="item.detailList" border>
-                    <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
-                    <el-table-column property="answerTime" label="提交问卷时间" width="190"></el-table-column>
-                    <el-table-column property="text" label="答案" width="600"></el-table-column>
-                    <el-table-column fixed="right" label="查看答卷" width="120">
-                      <template slot-scope="scope">
-                        <!--                          <el-button type="text" >查看答卷</el-button>-->
-                        <router-link
-                          class="router-link-active"
-                          :to="{
-                            path: '/result',
-                            query: {
-                              qid: questionnaire.id,
-                              aid: scope.$index + 1,
-                            },
-                          }"
-                        >
-                          查看答卷
-                        </router-link>
-                        <router-view />
-                      </template>
-                    </el-table-column>
-                  </el-table>
-                </el-dialog>
-              </div>
-              <br /><br />
-            </div>
-          </div>
+    <el-skeleton style="width: 100%" :loading="loading" animated>
+      <template slot="template">
+        <div style="margin:50px">
+          <el-skeleton :rows="10" />
         </div>
-      </div>
-      <div style="margin-bottom:50px">
-        <!-- <el-button type="primary" round @click="getPdf('test')">导出为pdf</el-button> -->
-        <div class="resultExportButton">
-          <div style="text-align:center">
-            <el-button type="primary" style="width:180px;height:40px" round @click="dialogPdfVisible = true">导出为pdf</el-button>
+      </template>
+      <template style="width:100%">
+        <div v-if="hasFilled" style="width: 100%;border-radius:10px">
+          <div class="head">
+            <h1>{{ questionnaire.title }}-数据统计</h1>
           </div>
-          <div style="text-align:center">
-            <!-- <download-excel class="export-excel-wrapper" :data="jsonExcel.field44" :fields="jsonExcel.field43" header="问卷统计结果" name="问卷数据.xls">
+          <div class="headNum">
+            <span>问卷作答人数: </span>
+            <span style="color: #409eff;"> {{ questionnaire.number }}</span>
+          </div>
+          <div v-for="item in questionnaire.questions" class="main">
+            <div>
+              <el-divider></el-divider>
+              <div class="qHead">
+                <div v-if="item.must" style="display: inline">
+                  <span style="color: red;">*</span>
+                </div>
+                <h4>第{{ item.id }}题：</h4>
+                {{ item.topic }} [{{ item.type }}题]
+                <br />
+              </div>
+              <div class="content">
+                <div v-if="item.type === '单行文本' || item.type === '多行文本'">
+                  <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
+                  <el-button type="primary" plain size="small" style="margin-top: 20px" @click="item.popup = true">详细情况</el-button>
+
+                  <el-dialog destroy-on-close="true" :visible.sync="item.popup" width="70%">
+                    <div v-if="dialogLogsVisible">
+                      <div style="padding-bottom: 20px">
+                        <h4 style="display: inline;">第{{ item.id }}题：</h4>
+                        {{ item.topic }} [{{ item.type }}题]<br />
+                      </div>
+                      <el-table :data="item.detailList" border>
+                        <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
+                        <el-table-column property="answerTime" label="提交问卷时间" width="190"></el-table-column>
+                        <el-table-column property="userID" label="答案文本" width="600"></el-table-column>
+                        <el-table-column fixed="right" label="查看答卷" width="120">
+                          <template slot-scope="scope">
+                            <!--                      <el-button type="text">查看答卷</el-button>-->
+                            <router-link
+                              class="router-link-active"
+                              :to="{
+                                path: '/result',
+                                query: {
+                                  qid: questionnaire.id,
+                                  aid: item.detailList.userID,
+                                },
+                              }"
+                            >
+                              查看答卷
+                            </router-link>
+                            <router-view />
+                          </template>
+                        </el-table-column>
+                      </el-table>
+                    </div>
+                    <div slot="footer" class="dialog-footer">
+                      <el-button @click="dialogLogsVisible = false">{{ $t("cancel") }}</el-button>
+                    </div>
+                  </el-dialog>
+                </div>
+                <div v-else>
+                  <div class="chart">
+                    <chartTable :chartInfo="item" v-if="item.showType === 'table'"></chartTable>
+                    <el-empty v-else-if="item.data.length === 0" style="height: 170px" :image-size="90"></el-empty>
+                    <chart :chartInfo="item" v-else></chart>
+                  </div>
+                  <div class="chart_type">
+                    <el-button plain round size="small" style="width: 80px" @click="item.showType = 'table'">表格</el-button>
+                    <el-button plain round size="small" style="width: 80px" @click="item.showType = 'pie'">饼状图</el-button>
+                    <el-button plain round size="small" style="width: 80px" @click="item.showType = 'loop'">圆环图</el-button>
+                    <el-button plain round size="small" style="width: 80px" @click="item.showType = 'bar'">柱状图</el-button>
+                    <el-button plain round size="small" style="width: 80px" @click="item.showType = 'line'">条形图</el-button>
+                    <el-button type="primary" plain size="small" @click="item.popup = true">详细情况</el-button>
+
+                    <el-dialog :visible.sync="item.popup" width="70%">
+                      <div style="padding-bottom: 20px">
+                        <h4 style="display: inline;">第{{ item.id }}题：</h4>
+                        {{ item.topic }} [{{ item.type }}题]<br />
+                      </div>
+                      <el-table :data="item.detailList" border>
+                        <el-table-column type="index" :index="indexMethod" label="序号" width="60"></el-table-column>
+                        <el-table-column property="answerTime" label="提交问卷时间" width="190"></el-table-column>
+                        <el-table-column property="text" label="答案" width="600"></el-table-column>
+                        <el-table-column fixed="right" label="查看答卷" width="120">
+                          <template slot-scope="scope">
+                            <!--                          <el-button type="text" >查看答卷</el-button>-->
+                            <router-link
+                              class="router-link-active"
+                              :to="{
+                                path: '/result',
+                                query: {
+                                  qid: questionnaire.id,
+                                  aid: scope.$index + 1,
+                                },
+                              }"
+                            >
+                              查看答卷
+                            </router-link>
+                            <router-view />
+                          </template>
+                        </el-table-column>
+                      </el-table>
+                    </el-dialog>
+                  </div>
+                  <br /><br />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:50px">
+            <!-- <el-button type="primary" round @click="getPdf('test')">导出为pdf</el-button> -->
+            <div class="resultExportButton">
+              <div style="text-align:center">
+                <el-button type="primary" style="width:180px;height:40px" round @click="dialogPdfVisible = true">导出为pdf</el-button>
+              </div>
+              <div style="text-align:center">
+                <!-- <download-excel class="export-excel-wrapper" :data="jsonExcel.field44" :fields="jsonExcel.field43" header="问卷统计结果" name="问卷数据.xls">
               <el-button type="success" style="width:180px;height:40px" round>导出EXCEL</el-button>
             </download-excel> -->
-            <el-button type="success" @click="exportExcel" style="width:180px;height:40px" round>导出EXCEL</el-button>
-          </div>
-        </div>
-
-        <!-- pdf 预览 -->
-        <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="75%" center>
-          <div class="dialogPdf">
-            <div class="pdfPreview" id="pdfDom">
-              <div class="head">
-                <h1>{{ questionnaire.title }}</h1>
+                <el-button type="success" @click="exportExcel" style="width:180px;height:40px" round>导出EXCEL</el-button>
               </div>
-              <div v-for="item in questionnaire.questions" class="main">
-                <div>
-                  <el-divider></el-divider>
-                  <div class="qHead">
-                    <div v-if="item.must" style="display: inline">
-                      <span style="color: red;">*</span>
-                    </div>
-                    <h4>第{{ item.id }}题：</h4>
-                    {{ item.topic }} [{{ item.type }}题]
-                    <br />
+            </div>
+
+            <!-- pdf 预览 -->
+            <el-dialog title="pdf 导出预览" :visible.sync="dialogPdfVisible" width="75%" center>
+              <div class="dialogPdf">
+                <div class="pdfPreview" id="pdfDom">
+                  <div class="head">
+                    <h1>{{ questionnaire.title }}</h1>
                   </div>
-                  <div class="content">
-                    <div v-if="item.type === '填空'">
-                      <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
-                    </div>
-                    <div v-else>
-                      <div class="chart">
-                        <chartTable :chartInfo="item"></chartTable>
+                  <div v-for="item in questionnaire.questions" class="main">
+                    <div>
+                      <el-divider></el-divider>
+                      <div class="qHead">
+                        <div v-if="item.must" style="display: inline">
+                          <span style="color: red;">*</span>
+                        </div>
+                        <h4>第{{ item.id }}题：</h4>
+                        {{ item.topic }} [{{ item.type }}题]
+                        <br />
                       </div>
-                      <br /><br />
+                      <div class="content">
+                        <div v-if="item.type === '填空'">
+                          <h5 style="display: inline;padding-right: 60px">本题有效填写人数: {{ item.answerNumber }}</h5>
+                        </div>
+                        <div v-else>
+                          <div class="chart">
+                            <chartTable :chartInfo="item"></chartTable>
+                          </div>
+                          <br /><br />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
 
-            <div style="width:25%">
-              <div class="pdfPreButton">
-                <el-button type="primary" style="width:150px" @click="getPdf('test', '#pdfDom')" size="medium" round>确 定 导 出</el-button>
+                <div style="width:25%">
+                  <div class="pdfPreButton">
+                    <el-button type="primary" style="width:150px" @click="getPdf('test', '#pdfDom')" size="medium" round>确 定 导 出</el-button>
+                  </div>
+                  <div class="pdfPreButton">
+                    <el-button style="width:150px" @click="dialogPdfVisible = false" size="medium" round>取 消</el-button>
+                  </div>
+                </div>
               </div>
-              <div class="pdfPreButton">
-                <el-button style="width:150px" @click="dialogPdfVisible = false" size="medium" round>取 消</el-button>
-              </div>
+            </el-dialog>
+          </div>
+          <div style="margin-top:30px">
+            <div class="resultWarn">
+              <el-alert title="多选题比例计算方式：该选项人数/该题作答人数 * 100%" type="info" :closable="false" effect="dark" center show-icon></el-alert>
             </div>
           </div>
-        </el-dialog>
-      </div>
-      <div style="margin-top:30px">
-        <div class="resultWarn">
-          <el-alert title="多选题比例计算方式：该选项人数/该题作答人数 * 100%" type="info" :closable="false" effect="dark" center show-icon></el-alert>
         </div>
-      </div>
-    </div>
-    <div v-cloak v-else class="notFilled">
-      <div style="color:red" class="fillIcon">
-        <i class="el-icon-circle-close"></i>
-      </div>
-      <div class="fillTextMain">
-        <div style="background-color: red;" class="fillText">
-          <h2><i class="el-icon-circle-close"></i>问卷尚未有人填写</h2>
+        <div v-else class="notFilled">
+          <div style="color:red" class="fillIcon">
+            <i class="el-icon-circle-close"></i>
+          </div>
+          <div class="fillTextMain">
+            <div style="background-color: red;" class="fillText">
+              <h2><i class="el-icon-circle-close"></i>问卷尚未有人填写</h2>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </template>
+    </el-skeleton>
   </div>
 </template>
 
@@ -189,7 +203,7 @@ export default {
   name: "ResultAnalysis",
   components: { chart, chartTable },
   directives: { print },
-  mounted() {
+  created() {
     console.log("result");
     console.log(this.$route.query.qid);
     this.$axios
@@ -212,6 +226,7 @@ export default {
           console.log(Response.data);
           console.log(this.questionnaire.questions[0]);
         }
+        this.loading = false;
       });
     this.$axios
       .post("/api/questionnaire/trans_excel", {
@@ -243,6 +258,7 @@ export default {
       excelList: [],
       hasFilled: true,
       loading: true,
+      dialogLogsVisible: true,
       //   [
       //     ["id", "姓名",'性别', "第一题"],
       //     [1, '张三', '男','苹果'],
@@ -373,10 +389,6 @@ export default {
 </script>
 
 <style scoped>
-[v-cloak] {
-  display: none !important;
-}
-
 .nav {
   background-color: #ffffff;
   margin: 50px 200px 0;

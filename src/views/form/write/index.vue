@@ -190,11 +190,12 @@ export default {
         this.writeStatus = 0;
       }
     },
+    //投票
     openPublicResultHandle() {
       let projectKey = this.projectConfig.projectKey;
       this.$router.replace({
-        path: "/project/public/result",
-        query: { projectKey },
+        path: "/voteView",
+        query: { qid:projectKey },
       });
     },
     openExamResultHandle() {
