@@ -133,15 +133,17 @@ export default {
           console.log(Response);
           if (Response.data.status === 0) {
             console.log(response.data);
+            this.status = 1;
           }
         })
         .catch((failResponse) => {
           console.log(failResponse);
         });
-      this.status = 1;
+      
     },
     //复制链接
     copyLink: function(e) {
+      console.log("");
       this.$message.success("复制成功");
     },
     copyLinkError: function(e) {
