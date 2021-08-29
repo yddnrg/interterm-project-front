@@ -61,7 +61,7 @@
 
       <el-main class="main">
         <el-empty v-if="questionnaires.isEmpty"></el-empty>
-        <div v-for="item in questionnaires" v-show="(!item.isShowed)&&(item.status===flag1)||(item.status!==flag2)" v-else>
+        <div v-for="item in questionnaires" v-show="(item.isShowed!==1)&&((item.status===flag1)||(item.status!==flag2))" v-else>
           <div class="qMain">
             <div class="content">
 

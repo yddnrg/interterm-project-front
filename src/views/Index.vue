@@ -1,32 +1,33 @@
 <template>
   <div class="index">
     <div class="indexMain">
-      <div class="top">
-        <el-carousel :interval="4000" type="card" height="400px">
-          <el-carousel-item>
-            <div class="index1">
-              <h1>多方式创建编辑文本</h1>
-              <h4>你可以自由创建，或者使用我们提供的现有问卷模板</h4>
-            </div>
-          </el-carousel-item>
-          <el-carousel-item>
-            <div class="index2">
-              <h1>简约实用的问卷平台</h1>
-              <h4>画面简洁、功能实用，轻松开启创建之旅</h4>
-            </div>
-          </el-carousel-item>
-          <el-carousel-item>
-            <div class="index3">
-              <h1>问卷数据可视化分析</h1>
-              <h4>表格、饼状图、圆环图、条形图等多种数据可视化功能任你挑选</h4>
-            </div>
-          </el-carousel-item>
-        </el-carousel>
-      </div>
+<!--      <div class="top">-->
+<!--        <el-carousel :interval="4000" type="card" height="400px">-->
+<!--          <el-carousel-item>-->
+<!--            <div class="index1">-->
+<!--              <h1>多方式创建编辑文本</h1>-->
+<!--              <h4>你可以自由创建，或者使用我们提供的现有问卷模板</h4>-->
+<!--            </div>-->
+<!--          </el-carousel-item>-->
+<!--          <el-carousel-item>-->
+<!--            <div class="index2">-->
+<!--              <h1>简约实用的问卷平台</h1>-->
+<!--              <h4>画面简洁、功能实用，轻松开启创建之旅</h4>-->
+<!--            </div>-->
+<!--          </el-carousel-item>-->
+<!--          <el-carousel-item>-->
+<!--            <div class="index3">-->
+<!--              <h1>问卷数据可视化分析</h1>-->
+<!--              <h4>表格、饼状图、圆环图、条形图等多种数据可视化功能任你挑选</h4>-->
+<!--            </div>-->
+<!--          </el-carousel-item>-->
+<!--        </el-carousel>-->
+<!--      </div>-->
 
       <div class="medium">
-        <span class="hello">Hello ，</span>
-        <span class="tips">欢迎使用问卷星球！</span><br/>
+        <span class="hello">Hello ，</span> <br/>
+        <span class="tips">欢迎使用</span>
+        <span class="title">问卷星球</span><br/>
         <el-button type="primary" round @click="toManage">免费使用</el-button>
       </div>
 
@@ -63,17 +64,20 @@ export default {
   margin-top: 10px;
   min-height: 680px;
 }
-.indexPage {
+
+.medium::before {
+  background-size: cover;
+  background: url("../assets/indexImage/index10.jpeg") no-repeat;
+  content: "";
+  width: 100%;
+  height: 583px;
+  top: 70px;
+  left: 0;
   position: absolute;
-  top: -100vh;
-  left: -100px;
-  width: 150vw;
-  height: 150vh;
-  border-radius: 0 280px;
-  transform: rotate(-22deg);
-  background: linear-gradient(60deg, #1e53f4, #1e53f4, #30cffd, #30cffd, #30cffd);
-  z-index: -1;
+  opacity: 0.8;
+
 }
+
 .index1 {
   mix-blend-mode: multiply;
 }
@@ -131,22 +135,31 @@ export default {
 }
 
 .medium {
-  margin: 40px 20px;
-  text-align: center;
+  margin: 150px 260px;
+  text-align: left;
 }
 
 .hello {
-  font-size: 60px;
-  font-weight: bold;
+  font-size: 45px;
+  //font-weight: bold;
   color: hsl(220, 27%, 9%);
   line-height: 100px;
 }
 
 .tips {
-  font-size: 28px;
-  font-weight: bold;
+  font-size: 25px;
+  font-weight: lighter;
   color: #10141c;
   line-height: 100px;
+  padding-left: 30px;
+}
+
+.title {
+  font-size: 56px;
+  font-weight: bold;
+  line-height: 100px;
+  padding-left: 15px;
+  font-family: 幼圆;
 }
 
 .medium .el-button {

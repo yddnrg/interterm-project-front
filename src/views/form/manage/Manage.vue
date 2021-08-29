@@ -60,7 +60,7 @@
         </el-header>
 
         <el-main class="main">
-          <div v-for="item in questionnaires" v-show="item.isShowed&&(item.status===flag1)||(item.status!==flag2)">
+          <div v-for="item in questionnaires" v-show="(item.isShowed===1)&&((item.status===flag1)||(item.status!==flag2))">
             <div class="qMain">
               <div class="content">
                 <div class="qHead">
@@ -315,7 +315,7 @@ export default {
         });
     },
     questionnaireCopy(item) {
-      const clone = deepClone(item);
+      // const clone = deepClone(item);
       this.$axios
         .post("/api/copyQuestionnaire", {
           qid: item.questionnaireID,

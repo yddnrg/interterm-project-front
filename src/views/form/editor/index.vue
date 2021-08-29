@@ -111,13 +111,13 @@
         </el-row>
       </el-scrollbar>
     </div>
-      <right-panel
-      v-if="activeData"
-      :active-data="activeData"
-      :form-conf="formConf"
-      :show-field="!!drawingList.length"
-      @tag-change="tagChange"
-      @data-change="updateProjectItemInfo"
+    <right-panel
+        v-if="activeData"
+        :active-data="activeData"
+        :form-conf="formConf"
+        :show-field="!!drawingList.length"
+        @tag-change="tagChange"
+        @data-change="updateProjectItemInfo"
     />
 
     <!--  问卷设置  -->
