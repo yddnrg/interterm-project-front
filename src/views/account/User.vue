@@ -7,13 +7,7 @@
         direction="ltr"
       >
         <div class="questionnaireTypeButton">
-          <el-button
-            @click="createNormal"
-            class="manageNewButton"
-            type="info"
-            plain
-            >普通问卷</el-button
-          >
+          <el-button @click="createNormal" class="manageNewButton" type="info" plain>基础问卷</el-button>
         </div>
         <div class="questionnaireTypeButton">
           <el-button

@@ -3,10 +3,7 @@
     <el-container class="nav">
       <el-header class="head">
         <el-row>
-          <el-col :span="10"
-            ><h3>序号：{{ this.$route.query.aid }}</h3></el-col
-          >
-          <el-col :span="14"
+          <el-col :span="24"
             ><h3>作答时间：{{ time }}</h3></el-col
           >
         </el-row>
@@ -25,7 +22,7 @@
         </div>
       </el-main>
       <el-footer style="padding-top: 20px">
-        <el-button type="primary" plain onclick="javascript:history.back();">返回前页</el-button>
+        <el-button type="primary" round onclick="javascript:history.back();">返回前页</el-button>
       </el-footer>
     </el-container>
   </div>

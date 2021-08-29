@@ -1,24 +1,25 @@
 <template>
   <div class="nav">
     <div class="answerSheetMain">
-      <el-table :data="answerSheet" border style="width: 100%">
-        <el-table-column fixed prop="id" label="序号" width="120">
-          <template>
+      <el-table :data="answerSheet" border style="width: 100%" :default-sort="{ prop: 'time', order: 'ascending' }">
+        <el-table-column align="center" type="index" fixed prop="id" label="序号" width="120">
+          <!-- <template>
             <template slot-scope="scope">
               <span style="color:#408efc">{{ scope.$index + 1 }}</span>
             </template>
-          </template>
+          </template> -->
         </el-table-column>
-        <el-table-column prop="time" label="时间" width="300"> </el-table-column>
-        <el-table-column prop="name" label="作答者" width="180"> </el-table-column>
-        <el-table-column fixed="right" label="查看问卷" width="120">
+        <el-table-column align="center" sortable prop="time" label="时间" width="300"> </el-table-column>
+        <el-table-column align="center" :formatter="typeFormatter" prop="name" label="作答者" width="180"> </el-table-column>
+        <el-table-column align="center" fixed="right" label="查看问卷" width="120">
           <template slot-scope="scope">
             <el-button @click="toInfo(scope.row)" type="text">查看</el-button>
           </template>
         </el-table-column>
       </el-table>
       <div class="answerToExcel">
-        <el-button type="success" @click="exportExcel" style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+        <el-button v-if="isEmpty" type="success" disabled style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+        <el-button v-else type="success" @click="exportExcel" style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
       </div>
     </div>
     <div style="margin-top:100px"></div>
@@ -32,6 +33,7 @@ export default {
     return {
       answerSheet: [],
       excelList: [],
+      isEmpty: false,
     };
   },
   mounted() {
@@ -49,6 +51,9 @@ export default {
           console.log("answerSheet");
           console.log(Response.data.data);
           this.answerSheet = Response.data.data.answerList;
+          if (this.answerSheet.length === 0) {
+            this.isEmpty = true;
+          }
         }
       });
 
@@ -90,6 +95,11 @@ export default {
       XLSX.utils.book_append_sheet(workBook, workSheet, "sheet1");
       console.log("out before");
       XLSX.writeFile(workBook, "统计结果.xlsx");
+    },
+    typeFormatter(row) {
+      if (row.name === "anonymous") {
+        return "匿名用户";
+      }
     },
   },
 };
