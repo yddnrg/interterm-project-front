@@ -1,42 +1,51 @@
 <template>
   <div class="nav">
-    <div class="answerSheetMain">
-      <el-table :data="answerSheet" border style="width: 100%" :default-sort="{ prop: 'time', order: 'ascending' }">
-        <el-table-column align="center" type="index" fixed prop="id" label="序号" width="120">
-          <!-- <template>
+    <el-skeleton style="width: 100%" :loading="loading" animated>
+      <template slot="template">
+        <div style="margin:50px">
+          <el-skeleton :rows="10" />
+        </div>
+        <div style="margin-top:100px"></div>
+      </template>
+      <template style="width:60%">
+        <div class="answerSheetCont">
+          <div style="margin-top:50px"></div>
+          <el-table class="answerTableProp" :data="answerSheet" border :default-sort="{ prop: 'time', order: 'ascending' }">
+            <el-table-column align="center" type="index" fixed prop="id" label="序号" width="80">
+              <!-- <template>
             <template slot-scope="scope">
               <span style="color:#408efc">{{ scope.$index + 1 }}</span>
             </template>
           </template> -->
-        </el-table-column>
-        <el-table-column align="center" sortable prop="time" label="时间" width="300"> </el-table-column>
-        <el-table-column align="center" :formatter="typeFormatter" prop="name" label="作答者" width="180"> </el-table-column>
-        <el-table-column align="center" fixed="right" label="查看问卷" width="120">
-          <template slot-scope="scope">
-            <el-button @click="toInfo(scope.row)" type="text">查看</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-      <div class="answerToExcel">
-        <el-button v-if="isEmpty" type="success" disabled style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
-        <el-button v-else type="success" @click="exportExcel" style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
-      </div>
-    </div>
-    <div style="margin-top:100px"></div>
+            </el-table-column>
+            <el-table-column align="center" sortable prop="time" label="时间" width="200"> </el-table-column>
+            <el-table-column align="center" :formatter="typeFormatter" prop="name" label="作答者" width="120"> </el-table-column>
+            <el-table-column align="center" type="index" fixed prop="id" label="序号" width="80">
+                <template slot-scope="scope">
+                  
+                </template>
+            </el-table-column>
+            <el-table-column align="center" fixed="right" label="查看问卷" width="80">
+              <template slot-scope="scope">
+                <el-button @click="toInfo(scope.row)" type="text">查看</el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+          <div class="answerToExcel">
+            <el-button v-if="isEmpty" type="success" disabled style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+            <el-button v-else type="success" @click="exportExcel" style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+          </div>
+        </div>
+        <div style="margin-top:100px"></div>
+      </template>
+    </el-skeleton>
   </div>
 </template>
 
 <script>
 import XLSX, { WorkSheet } from "xlsx";
 export default {
-  data() {
-    return {
-      answerSheet: [],
-      excelList: [],
-      isEmpty: false,
-    };
-  },
-  mounted() {
+  created() {
     this.$axios
       .post("/api/questionnaire/answerlist", {
         questionnaireID: this.$route.query.qid,
@@ -55,6 +64,7 @@ export default {
             this.isEmpty = true;
           }
         }
+        this.loading = false;
       });
 
     this.$axios
@@ -74,6 +84,14 @@ export default {
           console.log(Response.data.data.excelList);
         }
       });
+  },
+  data() {
+    return {
+      answerSheet: [],
+      excelList: [],
+      isEmpty: false,
+      loading: true,
+    };
   },
   methods: {
     toInfo(item) {
@@ -114,7 +132,7 @@ export default {
   border-radius: 10px;
 }
 
-.answerSheetMain {
+.answerSheetCont {
   margin: 0 auto;
   padding: 50px;
 }
@@ -122,5 +140,10 @@ export default {
 .answerToExcel {
   text-align: center;
   margin-top: 80px;
+}
+
+.answerTableProp {
+  width: 68vw;
+  margin: 0 auto;
 }
 </style>

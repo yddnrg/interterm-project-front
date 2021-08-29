@@ -1,0 +1,138 @@
+<template>
+  <div class="nav">
+    <el-skeleton style="width: 100%" :loading="loading" animated>
+      <template slot="template">
+        <div style="margin:50px">
+          <el-skeleton :rows="10" />
+        </div>
+      </template>
+      <template style="width:100%">
+        <div class="answerSheetMain">
+          <el-table :data="answerSheet" border style="width: 100%" :default-sort="{ prop: 'time', order: 'ascending' }">
+            <el-table-column align="center" type="index" fixed prop="id" label="序号" width="120">
+              <!-- <template>
+            <template slot-scope="scope">
+              <span style="color:#408efc">{{ scope.$index + 1 }}</span>
+            </template>
+          </template> -->
+            </el-table-column>
+            <el-table-column align="center" sortable prop="time" label="时间" width="300"> </el-table-column>
+            <el-table-column align="center" :formatter="typeFormatter" prop="name" label="作答者" width="180"> </el-table-column>
+            <el-table-column align="center" fixed="right" label="查看问卷" width="120">
+              <template slot-scope="scope">
+                <el-button @click="toInfo(scope.row)" type="text">查看</el-button>
+              </template>
+            </el-table-column>
+          </el-table>
+          <div class="answerToExcel">
+            <el-button v-if="isEmpty" type="success" disabled style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+            <el-button v-else type="success" @click="exportExcel" style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+          </div>
+        </div>
+      </template>
+    </el-skeleton>
+
+    <div style="margin-top:100px"></div>
+  </div>
+</template>
+
+<script>
+import XLSX, { WorkSheet } from "xlsx";
+export default {
+  created() {
+    this.$axios
+      .post("/api/questionnaire/answerlist", {
+        questionnaireID: this.$route.query.qid,
+      })
+      .then((Response) => {
+        if (Response.data.status != 0) {
+          this.$message({
+            message: Response.data.msg,
+            type: "error",
+          });
+        } else {
+          console.log("answerSheet");
+          console.log(Response.data.data);
+          this.answerSheet = Response.data.data.answerList;
+          if (this.answerSheet.length === 0) {
+            this.isEmpty = true;
+          }
+        }
+        // this.loading = false;
+      });
+
+    this.$axios
+      .post("/api/questionnaire/trans_excel", {
+        questionnaireID: this.$route.query.qid,
+        // questionnaireID: 1,
+      })
+      .then((Response) => {
+        if (Response.data.status != 0) {
+          this.$message({
+            message: Response.data.msg,
+            type: "error",
+          });
+        } else {
+          this.excelList = Response.data.data.excelList;
+          console.log("excel");
+          console.log(Response.data.data.excelList);
+        }
+      });
+  },
+  data() {
+    return {
+      answerSheet: [],
+      excelList: [],
+      isEmpty: false,
+      loading: true,
+    };
+  },
+  methods: {
+    toInfo(item) {
+      let thisAid = item.userID;
+      //   let thisAid = 114514;
+      this.$router.push({
+        path: "/result",
+        query: {
+          qid: this.$route.query.qid,
+          aid: thisAid,
+        },
+      });
+    },
+    exportExcel() {
+      console.log("exportExcel");
+      let aoa = this.excelList;
+      let workSheet = XLSX.utils.aoa_to_sheet(aoa);
+      let workBook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workBook, workSheet, "sheet1");
+      console.log("out before");
+      XLSX.writeFile(workBook, "统计结果.xlsx");
+    },
+    typeFormatter(row) {
+      if (row.name === "anonymous") {
+        return "匿名用户";
+      }
+    },
+  },
+};
+</script>
+
+<style scoped>
+.nav {
+  background-color: #ffffff;
+  margin: 50px 200px 0;
+  padding-bottom: 15px;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.answerSheetMain {
+  margin: 0 auto;
+  padding: 50px;
+}
+
+.answerToExcel {
+  text-align: center;
+  margin-top: 80px;
+}
+</style>

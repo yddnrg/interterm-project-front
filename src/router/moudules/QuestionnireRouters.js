@@ -32,11 +32,16 @@ export default [
   {
     path: "/examResult",
     name: "ExamResult",
-    component: () => import("../../views/form/result/ExamResult.vue")
+    component: () => import("../../views/form/result/ExamResult.vue"),
   },
   {
     path: "/send",
     name: "Send",
-    component: () => import("../../views/form/manage/Send.vue")
-  }
+    component: () => import("../../views/form/manage/Send.vue"),
+  },
+  {
+    path: "/voteView",
+    name: "VoteView",
+    component: () => import("../../views/form/write/VoteView.vue"),
+  },
 ];
