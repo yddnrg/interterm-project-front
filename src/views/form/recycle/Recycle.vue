@@ -67,12 +67,11 @@
                 <el-row style="width: 100%;">
                   <el-col :span="10">{{item.title}}</el-col>
                   <el-col :span="3" style="float: right;font-size:80%"><span>{{ item.creationTime }}</span></el-col>
-                  <el-col :span="2" style="float: right;font-size:80%">答卷：<span style="color: #408efc">{{item.recycled}}</span></el-col>
+                  <el-col :span="2" style="float: right;font-size:80%">答卷：<span style="color: #408efc">{{item.num}}</span></el-col>
                   <el-col :span="2" style="float: right;font-size:80%">
                     <span v-if="item.status === 1" style="color:#409EFF">已发布</span>
                     <span v-else style="color: #A9A9A9">未发布</span>
                   </el-col>
-                  <el-col :span="3" style="float: right;font-size:80%">ID:{{ item.questionnaireID }}</el-col>
                 </el-row>
                 <el-divider></el-divider>
               </div>

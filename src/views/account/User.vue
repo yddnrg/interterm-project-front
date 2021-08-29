@@ -151,7 +151,7 @@ export default {
         })
         .then((res) => {
           console.log("create");
-          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          console.log(res);
           this.$router.push({
             path: "/editor",
             query: {
@@ -170,7 +170,7 @@ export default {
         })
         .then((res) => {
           console.log("create");
-          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          console.log(res);
           this.$router.push({
             path: "/editor",
             query: {
@@ -189,7 +189,7 @@ export default {
         })
         .then((res) => {
           console.log("create");
-          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          console.log(res);
           this.$router.push({
             path: "/editor",
             query: {
@@ -208,7 +208,7 @@ export default {
         })
         .then((res) => {
           console.log("create");
-          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          console.log(res);
           this.$router.push({
             path: "/editor",
             query: {
@@ -227,7 +227,7 @@ export default {
         })
         .then((res) => {
           console.log("create");
-          console.log(typeof res.data.data.Questionnaire.questionnaireID);
+          console.log(res);
           this.$router.push({
             path: "/editor",
             query: {

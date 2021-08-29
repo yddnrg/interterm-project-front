@@ -36,10 +36,12 @@
           <div class="editor-button">
             <el-button type="primary" @click="getDialogInfo">问卷设置</el-button
             ><br /><br />
-            <el-button type="primary"  @click="previewHandle"
-              >预览</el-button
+            <el-button type="primary" @click="previewHandle">预览</el-button
             ><br />
-            <el-button type="primary">保存</el-button><br />
+            <el-button type="primary" @click="$router.back(-1)"
+              >保存并返回</el-button
+            ><br />
+            <p class="desc">问卷会在编辑中自动保存哦~</p>
           </div>
         </div>
       </el-scrollbar>
@@ -735,5 +737,12 @@ export default {
 .editorType {
   font-size: 18px;
   font-weight: bold;
+}
+
+.desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: #8d8e91;
+  text-align: center;
 }
 </style>
