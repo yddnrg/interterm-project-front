@@ -30,6 +30,7 @@ const layouts = {
     if (formConfCopy.showNumber) {
       label = scheme.serialNumber + ". " + label;
     }
+    label = config.score == 0 ? label : label + " (" + config.score + "分)";
     // 分页返回上一页时把值设置回表单
     let value = _.get(this[this.formConf.formModel], scheme.__vModel__);
     if (value) {
@@ -395,7 +396,7 @@ export default {
         const config = cur.__config__;
         // 处理其他输入必填校验
         const validateOtherInput = (rule, value, callback) => {
-          console.log("校验")
+          console.log("校验");
           // 0 等于选中其他
           if (value == 0 || (Array.isArray(value) && value.includes(0))) {
             if (!this[this.formConf.labelFormModel][`${rule.field}other`]) {

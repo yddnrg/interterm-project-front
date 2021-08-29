@@ -22,11 +22,21 @@ export default [
   {
     path: "/result",
     name: "Result",
-    component: () => import("../../views/form/result/Result"),
+    component: () => import("../../views/form/result/Result.vue"),
   },
   {
     path: "/answerSheet",
     name: "AnswerSheet",
     component: () => import("../../views/form/result/AnswerSheet.vue"),
   },
+  {
+    path: "/examResult",
+    name: "ExamResult",
+    component: () => import("../../views/form/result/ExamResult.vue")
+  },
+  {
+    path: "/send",
+    name: "Send",
+    component: () => import("../../views/form/manage/Send.vue")
+  }
 ];

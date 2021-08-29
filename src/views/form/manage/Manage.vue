@@ -1,6 +1,5 @@
 <template>
   <div class="about">
-    <keep-alive>
       <el-container>
         <el-header class="header">
           <h2>问卷列表</h2>
@@ -60,7 +59,7 @@
         </el-header>
 
         <el-main class="main">
-          <div v-for="item in questionnaires" v-show="(item.isShowed===1)&&((item.status===flag1)||(item.status!==flag2))">
+          <div v-for="item in questionnaires" v-show="item.showed&&((item.status===flag1)||(item.status!==flag2))">
             <div class="qMain">
               <div class="content">
                 <div class="qHead">
@@ -129,7 +128,6 @@
           </div>
         </el-main>
       </el-container>
-    </keep-alive>
   </div>
 </template>
 
@@ -185,7 +183,7 @@ export default {
     };
   },
   created() {
-    console.log("get info");
+    console.log("get manage info");
     this.$axios.get("/api/sortQuestionnaireByCreationTime").then((response) => {
       console.log(response.data);
       this.questionnaires = response.data.data.questionnaireList;

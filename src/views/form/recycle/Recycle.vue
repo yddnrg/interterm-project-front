@@ -1,7 +1,6 @@
 <template>
   <div class="about">
     <el-container>
-
       <el-header class="header">
           <h2>删除列表</h2>
           <el-row style="display: inline">
@@ -61,10 +60,9 @@
 
       <el-main class="main">
         <el-empty v-if="questionnaires.isEmpty"></el-empty>
-        <div v-for="item in questionnaires" v-show="(item.isShowed!==1)&&((item.status===flag1)||(item.status!==flag2))" v-else>
+        <div v-for="item in questionnaires" v-show="!item.showed&&((item.status===flag1)||(item.status!==flag2))" v-else>
           <div class="qMain">
             <div class="content">
-
               <div class="qHead">
                 <el-row style="width: 100%;">
                   <el-col :span="10">{{item.title}}</el-col>
@@ -88,9 +86,7 @@
                     <el-button type="text" icon="el-icon-refresh-right" @click="recoverQuestionnaire(item)">恢复问卷</el-button>
                     <el-button type="text" icon="el-icon-search" @click="deleteQuestionnaire(item)">彻底删除</el-button>
                   </el-col>
-
                 </el-row>
-
               </div>
             </div>
           </div>
@@ -110,8 +106,8 @@
     //   });
     // },
     created() {
-      console.log("get info");
-      this.$axios.get("/api/sortQuestionnaireByCreationTime").then((response) => {
+      console.log("get recycle info");
+      this.$axios.get("/api/questionnaireListInBin").then((response) => {
         console.log(response.data);
         this.questionnaires = response.data.data.questionnaireList;
       });
@@ -242,7 +238,8 @@
 
 .qMain {
   background-color: #ffffff;
-  border: 1px solid #d8d8d8;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
   border-radius: 5px;
   height: 110px;
   margin-bottom: 20px;
@@ -259,11 +256,9 @@
 
 .qHead >>> .el-divider {
   margin: 14px 0 0;
-  background-color: #FAF0E6;
+  background-color: #faf0e6;
 }
 
-
 .none {
-
 }
 </style>

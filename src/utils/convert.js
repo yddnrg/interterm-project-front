@@ -18,6 +18,8 @@ export function formItemConvertData(item, projectKey) {
     type: item.typeId,
     formItemId: item.__config__.formId,
     label: item.__config__.label,
+    score: item.__config__.score,
+    answer: item.__config__.answer,
     defaultValue: item.__config__.defaultValue,
     required: item.__config__.required,
     placeholder: item.placeholder,
@@ -36,6 +38,7 @@ export function formItemConvertData(item, projectKey) {
     });
     _.set(data, "expand", JSON.stringify(expand));
   }
+  console.log("convert")
   console.log(data);
   return data;
 }
@@ -79,10 +82,11 @@ export function dbDataConvertForItemJson(data) {
   jsonItem.__config__.span = data.span;
   jsonItem.__config__.formId = data.formItemId;
   jsonItem.__config__.label = data.label;
+  jsonItem.__config__.score = data.score;
+  jsonItem.__config__.answer = data.answer;
   jsonItem.__config__.required = data.required;
   jsonItem.__config__.regList = [];
   jsonItem.__config__.showLabel = data.showLabel;
-  jsonItem.__config__.rest = 30;
   if (data.defaultValue) {
     if (data.defaultValue.json) {
       jsonItem.__config__.defaultValue = JSON.parse(data.defaultValue.value);
@@ -107,7 +111,6 @@ export function dbDataConvertForItemJson(data) {
  *
  */
 const dataParams = {
-  // 单行文本
   INPUT: {
     prepend: "__slot__.prepend",
     prefixIcon: "prefix-icon",
@@ -115,27 +118,16 @@ const dataParams = {
     showWordLimit: "show-word-limit",
     append: "__slot__.append",
   },
-  // 多行文本
   TEXTAREA: {
     minRows: "autosize.minRows",
     maxRows: "autosize.maxRows",
     maxlength: "maxlength",
   },
-
-  // 下拉选择
   SELECT: {
     options: "__slot__.options",
     filterable: "filterable",
     multiple: "multiple",
   },
-  // 级联选择
-  CASCADER: {
-    options: "options",
-    filterable: "filterable",
-    "show-all-levels": "showAllLevels",
-    multiple: "props.props.multiple",
-  },
-  // 单选框组
   RADIO: {
     optionType: "__config__.optionType",
     border: "__config__.border",
@@ -144,49 +136,18 @@ const dataParams = {
     size: "size",
     multiple: "props.props.multiple",
   },
-  // 多选框组
   CHECKBOX: {
     optionType: "__config__.optionType",
     size: "size",
     options: "__slot__.options",
     max: "max",
     min: "min",
-  }, // 开关
-  SWITCH: {},
-  // 滑块
-  SLIDER: {
-    min: "min",
-    max: "max",
-    step: "step",
-  }, // 时间选择
-  TIME: {},
+  }, 
   RATE: {
     max: "max",
     allowHalf: "allow-half",
     showText: "show-text",
     showScore: "show-score",
     disabled: "disabled",
-  },
-  // 文件上传
-  UPLOAD: {
-    buttonText: "__config__.buttonText",
-    showTip: "__config__.showTip",
-    fileSize: "__config__.fileSize",
-    sizeUnit: "__config__.sizeUnit",
-    listType: "list-type",
-    limit: "limit",
-    multiple: "multiple",
-    accept: "accept",
-  },
-  // 文字描述
-  DESC_TEXT: {
-    color: "color",
-    textAlign: "textAlign",
-  },
-  // 日期类型
-  DATE: {
-    type: "type",
-    format: "format",
-    valueFormat: "value-format",
   },
 };

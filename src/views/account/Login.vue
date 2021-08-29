@@ -9,16 +9,7 @@
         class="login-form-tab"
       >
         <el-tab-pane label="账号密码登录" name="account">
-          <el-form
-            ref="accountLoginForm"
-            :model="loginForm"
-            class="account-login-form"
-            hide-required-asterisk
-            label-position="top"
-            size="small"
-            status-icon
-            @keyup.enter.native="loginHandle"
-          >
+          <el-form ref="accountLoginForm" :model="loginForm" class="account-login-form" hide-required-asterisk label-position="top" size="small" status-icon @keyup.enter.native="loginHandle">
             <el-form-item prop="account">
               <el-input
                 v-model="loginForm.username"
@@ -36,11 +27,11 @@
                 show-password
               />
             </el-form-item>
-            <el-form-item>
-              <el-button type="primary" @click="loginHandle">登录</el-button>
+            <el-form-item style="text-align:center;margin-top:30px">
+              <el-button class="loginButton" type="primary" @click="loginHandle">登录</el-button>
             </el-form-item>
           </el-form>
-          <el-link class="link-btn-left" @click="toForgetPwdHandle"
+          <el-link class="link-btn-left" @click="formType = 'reset'"
             >忘记密码？</el-link
           >
           <el-link class="link-btn-right" @click="formType = 'reg'"
@@ -48,7 +39,11 @@
           >
         </el-tab-pane>
       </el-tabs>
-      <register v-else @success="registerSuccessHandle" />
+      <register
+        v-else-if="formType == 'reg'"
+        @success="registerSuccessHandle"
+      />
+      <resetPsw v-else @success="resetSuccessHandle"></resetPsw>
       <p class="desc">
         关于问卷星球登录
       </p>
@@ -61,10 +56,12 @@
 
 <script>
 import Register from "../../components/user/Register.vue";
+import ResetPsw from "../../components/user/ResetPsw.vue";
 export default {
   name: "Login",
   components: {
     Register,
+    ResetPsw,
   },
   data() {
     return {
@@ -76,6 +73,10 @@ export default {
       },
     };
   },
+  mounted() {
+      let a = 0
+      console.log(!a === true)
+  },
   computed: {
     enableWx() {
       return true;
@@ -86,8 +87,9 @@ export default {
       this.formType = "login";
       this.loginType = "account";
     },
-    toForgetPwdHandle() {
-      this.$router.push("find_password");
+    resetSuccessHandle() {
+      this.formType = "login";
+      this.loginType = "account";
     },
     loginHandle() {
       if (Object.values(this.loginForm).some((item) => item === "")) {
@@ -101,11 +103,27 @@ export default {
           password: this.loginForm.password,
         })
         .then((Response) => {
-          console.log(Response.data);
+          console.log(Response);
           if (Response.data.status === 0) {
             this.$message.success("登录成功");
             this.$store.commit("login");
-            this.$router.push("/manage");
+            this.$axios.get("/api/my_info").then((response) => {
+              console.log(response.data.data.user.userID);
+              this.$store.commit("setID", response.data.data.user.userID);
+            });
+            console.log(this.$store.state.voteUrl);
+            if (this.$store.state.voteUrl != "") {
+              let myurl = this.$store.state.voteUrl;
+              this.$store.commit("resetUrl");
+              this.$router.push({
+                name: "Write",
+                query: {
+                  key: myurl,
+                },
+              });
+            } else {
+              this.$router.push("/manage");
+            }
           } else {
             this.$message.warning(Response.data.msg);
           }
@@ -148,6 +166,7 @@ export default {
     font-weight: 400;
     color: #c0c4cc;
     line-height: 18px;
+    text-align: center;
   }
 
   .login-form-tab {
@@ -212,5 +231,11 @@ export default {
   &:hover {
     color: rgb(32, 160, 255);
   }
+}
+
+.loginButton{
+    height: 40px;
+    width: 180px;
+    font-size: 13px;
 }
 </style>

@@ -80,7 +80,43 @@ export default {
     document.querySelector("body").className = "project-body";
   },
   created() {
-    this.formConf.projectKey = this.$route.query.key;
+    this.$axios
+      .post(`/api/decode`, { secretKey: this.$route.query.key })
+      .then((res) => {
+        if (res.data.status == 0) {
+          this.formConf.projectKey = res.data.data.qid + "";
+        } else {
+          this.formConf.projectKey = this.$route.query.key;
+        }
+        this.$axios
+          .post("/api/previewQuestionnaire", {
+            qid: this.formConf.projectKey,
+          })
+          .then((res) => {
+            console.log("preview");
+            console.log(res.data);
+            if (res.data.data) {
+              let serialNumber = 1;
+              let fields = res.data.data.questionList.map((item) => {
+                let projectItem = dbDataConvertForItemJson(item);
+                projectItem.serialNumber = serialNumber;
+                projectItem.logicShow = true;
+                serialNumber++;
+                return projectItem;
+              });
+              this.formConf.fields = fields;
+              console.log("fields");
+              console.log(this.formConf.fields);
+              if (res.data.data.questionnaire) {
+                this.formConf.title = res.data.data.questionnaire.title;
+                document.title = res.data.data.questionnaire.title;
+                this.formConf.description =
+                  res.data.data.questionnaire.description;
+              }
+              this.startParser = true;
+            }
+          });
+      });
     if (this.$route.query.kind) {
       this.formConf.projectKind = this.$route.query.kind;
     }
@@ -88,33 +124,33 @@ export default {
     this.formConf.size = window.innerWidth < 480 ? "medium" : "small";
   },
   async mounted() {
-    this.$axios
-      .post("/api/previewQuestionnaire", {
-        qid: this.formConf.projectKey,
-      })
-      .then((res) => {
-        console.log("preview");
-        console.log(res.data);
-        if (res.data.data) {
-          let serialNumber = 1;
-          let fields = res.data.data.questionList.map((item) => {
-            let projectItem = dbDataConvertForItemJson(item);
-            projectItem.serialNumber = serialNumber;
-            projectItem.logicShow = true;
-            serialNumber++;
-            return projectItem;
-          });
-          this.formConf.fields = fields;
-          console.log("fields");
-          console.log(this.formConf.fields);
-          if (res.data.data.questionnaire) {
-            this.formConf.title = res.data.data.questionnaire.title;
-            document.title = res.data.data.questionnaire.title;
-            this.formConf.description = res.data.data.questionnaire.description;
-          }
-          this.startParser = true;
-        }
-      });
+    // this.$axios
+    //   .post("/api/previewQuestionnaire", {
+    //     qid: this.formConf.projectKey,
+    //   })
+    //   .then((res) => {
+    //     console.log("preview");
+    //     console.log(res.data);
+    //     if (res.data.data) {
+    //       let serialNumber = 1;
+    //       let fields = res.data.data.questionList.map((item) => {
+    //         let projectItem = dbDataConvertForItemJson(item);
+    //         projectItem.serialNumber = serialNumber;
+    //         projectItem.logicShow = true;
+    //         serialNumber++;
+    //         return projectItem;
+    //       });
+    //       this.formConf.fields = fields;
+    //       console.log("fields");
+    //       console.log(this.formConf.fields);
+    //       if (res.data.data.questionnaire) {
+    //         this.formConf.title = res.data.data.questionnaire.title;
+    //         document.title = res.data.data.questionnaire.title;
+    //         this.formConf.description = res.data.data.questionnaire.description;
+    //       }
+    //       this.startParser = true;
+    //     }
+    //   });
   },
   methods: {
     submitForm(data) {
@@ -130,7 +166,9 @@ export default {
   width: 800px;
   padding: 15px;
   background-repeat: repeat;
-  background-color: rgba(229, 239, 247, 0.87);
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 .project-form .describe-html img {
   max-width: 780px;
