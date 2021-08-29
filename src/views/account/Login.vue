@@ -152,7 +152,7 @@ export default {
   //align-items: center;
   text-align: center;
   min-height: 643px;
-  background: url("../../assets/indexImage/index-login.jpg") left;
+  background: url("../../assets/indexImage/index-login.png") left;
   background-size: cover;
   // background-size: 1600px 690px;
 }
@@ -261,7 +261,7 @@ export default {
     border: #d8d8d8 2px solid;
     border-radius: 20px;
     background: #ffffff;
-    opacity: 0.8;
+    opacity: 0.9;
     margin-bottom: 30px;
   }
   .reg-block {
@@ -270,7 +270,7 @@ export default {
     border: #d8d8d8 2px solid;
     border-radius: 20px;
     background: #ffffff;
-    opacity: 0.8;
+    opacity: 0.9;
   }
   .resetPsw-block {
     width: 400px;
@@ -280,6 +280,6 @@ export default {
     border: #d8d8d8 2px solid;
     border-radius: 20px;
     background: #ffffff;
-    opacity: 0.8;
+    opacity: 0.9;
   }
 </style>
