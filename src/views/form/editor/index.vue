@@ -139,22 +139,37 @@
       >
         <el-col>
           <div>
+            <p style="color: red"
+               v-if="settings.startDate!==null&&settings.startDate < new Date()"
+            >
+              起始时间不能小于当前时间
+            </p>
             <span>起始时间</span>
             <el-date-picker
               v-model="settings.startDate"
               type="datetime"
               placeholder="选择问卷开始时间"
+              @change="checkStartDate"
+              name="start"
+              id="start"
             >
             </el-date-picker>
           </div>
         </el-col>
         <el-col>
           <div>
+            <p style="color: red"
+               v-if="settings.endDate!==null&&
+               (settings.endDate < settings.startDate || settings.endDate < new Date())"
+            >
+              结束时间不能小于起始时间
+            </p>
             <span>结束时间</span>
             <el-date-picker
               v-model="settings.endDate"
               type="datetime"
               placeholder="选择问卷结束时间"
+              @change="checkEndDate"
             >
             </el-date-picker>
           </div>
@@ -575,6 +590,23 @@ export default {
         });
       this.dialogVisible = false;
     },
+    checkStartDate() {
+      if (this.settings.startDate < new Date()) {
+        console.log('起始时间不能小于当前时间');
+        this.settings.startDate = null;
+      }
+    },
+    checkEndDate() {
+      var flag;
+      if (this.settings.startDate===null)
+        flag = new Date(this.settings.endDate) - new Date() - 1000;
+      else
+        flag = new Date(this.settings.endDate) - new Date(this.settings.startDate);
+      if (flag <= 0) {
+        console.log('结束时间不能小于起始时间');
+        this.settings.endDate = null;
+      }
+    },
   },
   async created() {
     /** 规范时间格式 */
@@ -613,6 +645,9 @@ export default {
 @import "@/assets/styles/form/index";
 </style>
 <style lang="scss" scoped>
+.form-edit-container {
+  margin: -8px;
+}
 .left-board {
   margin-left: 10px;
   margin-top: 20px;
@@ -683,7 +718,7 @@ export default {
 }
 
 .editor-button {
-  margin-top: 50%;
+  margin-top: 38%;
   text-align: center;
   .el-button {
     width: 160px;
