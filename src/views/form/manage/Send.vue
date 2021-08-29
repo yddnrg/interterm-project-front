@@ -107,7 +107,7 @@ export default {
                   //本地
                   this.link = "http://localhost:8080/write?key=" + this.key;
                   //服务器
-                  //this.link = "http://82.156.8.22/write?key=" + this.key;
+                  // this.link = "http://82.156.8.22/write?key=" + this.key;
                 }
               })
               .catch((failResponse) => {
@@ -117,7 +117,7 @@ export default {
           //本地
           this.link = "http://localhost:8080/write?key=" + this.key;
           //服务器
-          //this.link = "http://82.156.8.22/write?key=" + this.key;
+          // this.link = "http://82.156.8.22/write?key=" + this.key;
           this.start();
         }
       })
@@ -140,7 +140,7 @@ export default {
             //本地
             this.link = "http://localhost:8080/write?key=" + this.key;
             //服务器
-            //this.link = "http://82.156.8.22/write?key=" + this.key;
+            // this.link = "http://82.156.8.22/write?key=" + this.key;
           }
         })
         .catch((failResponse) => {

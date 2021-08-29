@@ -31,7 +31,8 @@
                   v-if="
                     item.type === '单行文本' ||
                       item.type === '多行文本' ||
-                      item.type === '定位'
+                      item.type === '定位' ||
+                      item.type === '评分'
                   "
                 >
                   <h5 style="display: inline;padding-right: 60px">

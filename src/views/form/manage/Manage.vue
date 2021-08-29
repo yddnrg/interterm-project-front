@@ -402,6 +402,7 @@ export default {
               });
               this.reload();
             });
+          this.stopIssue(item);
         })
         .catch(() => {
           this.$message({
