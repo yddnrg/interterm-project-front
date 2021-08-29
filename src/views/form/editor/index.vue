@@ -600,6 +600,7 @@ export default {
     },
     changeSettings() {
       this.onlyOnceChange();
+      this.showNumChange();
       this.$axios
         .post("/api/changeSettings", {
           startDate:
@@ -634,7 +635,7 @@ export default {
     },
     showNumChange() {
       this.$axios
-        .post("/api/change_showNum", {
+        .post("/api/updateQuestionnaireShowNum", {
           qid: this.projectKey,
           showNum: this.showNum,
         })
