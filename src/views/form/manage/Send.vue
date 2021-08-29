@@ -95,7 +95,7 @@ export default {
           console.log("key");
           this.key = Response.data.data.secretKey;
           this.status = Response.data.data.status;
-          if ((this.key == "")) {
+          if (this.key == "") {
             this.$axios
               .post("/api/updateSecretKeyByQuestionnaireID", {
                 qid: this.qid,
@@ -118,6 +118,7 @@ export default {
           this.link = "http://localhost:8080/write?key=" + this.key;
           //服务器
           //this.link = "http://82.156.8.22/write?key=" + this.key;
+          this.start();
         }
       })
       .catch((failResponse) => {

@@ -34,8 +34,7 @@
             </draggable>
           </div>
           <div class="editor-button">
-            <el-button type="primary" @click="dialogVisible = true"
-              >问卷设置</el-button
+            <el-button type="primary" @click="getDialogInfo">问卷设置</el-button
             ><br /><br />
             <el-button type="primary" plain @click="previewHandle"
               >预览</el-button
@@ -170,6 +169,12 @@
             />
           </div>
         </el-col>
+        <el-col>
+          <div>
+            <span>是否只能填写一次(登录填写)</span>
+            <el-switch v-model="onlyOnce" />
+          </div>
+        </el-col>
         <span slot="footer" class="dialog-footer">
           <el-button @click="dialogCancel">取 消</el-button>
           <el-button type="primary" @click="changeSettings">确 定</el-button>
@@ -246,6 +251,7 @@ export default {
           list: geoComponents,
         },
       ],
+      onlyOnce: false,
     };
   },
   computed: {},
@@ -304,6 +310,7 @@ export default {
         this.formConf.description = res.data.data.Questionnaire.description;
         this.projectType = res.data.data.Questionnaire.questionnaireType;
         this.settings = res.data.data.Settings;
+        this.onlyOnce = res.data.data.Questionnaire.onlyOnce;
       });
     // 全局组件Id
 
@@ -558,11 +565,17 @@ export default {
       this.settings = [];
     },
     changeSettings() {
-      console.log(this.settings.endDate.Format("yyyy-MM-dd hh:mm:ss"));
+      this.onlyOnceChange();
       this.$axios
         .post("/api/changeSettings", {
-          startDate: this.settings.startDate.Format("yyyy-MM-dd hh:mm:ss"),
-          endDate: this.settings.endDate.Format("yyyy-MM-dd hh:mm:ss"),
+          startDate:
+            this.settings.startDate == null
+              ? null
+              : new Date(this.settings.startDate).Format("yyyy-MM-dd hh:mm:ss"),
+          endDate:
+            this.settings.endDate == null
+              ? null
+              : new Date(this.settings.endDate).Format("yyyy-MM-dd hh:mm:ss"),
           maxNum: this.settings.maxNum,
           qid: this.projectKey,
         })
@@ -574,6 +587,30 @@ export default {
           });
         });
       this.dialogVisible = false;
+    },
+    onlyOnceChange() {
+      this.$axios
+        .post("/api/change_onlyOnce", {
+          qid: this.projectKey,
+          onlyOnce: this.onlyOnce,
+        })
+        .then((res) => {
+          console.log(res);
+        });
+    },
+    getDialogInfo() {
+      this.$axios
+        .post(`/api/questionnaire_info`, { qid: parseInt(this.projectKey) })
+        .then((res) => {
+          console.log("questionnaire info");
+          console.log(res);
+          this.formConf.title = res.data.data.Questionnaire.title;
+          this.formConf.description = res.data.data.Questionnaire.description;
+          this.projectType = res.data.data.Questionnaire.questionnaireType;
+          this.settings = res.data.data.Settings;
+          this.onlyOnce = res.data.data.Questionnaire.onlyOnce;
+          this.dialogVisible = true;
+        });
     },
   },
   async created() {

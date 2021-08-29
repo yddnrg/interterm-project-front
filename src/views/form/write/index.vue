@@ -26,6 +26,7 @@
         <div v-else>
           <!--         右上方显示剩余时间-->
           <div class="leftTime-block" v-if="settings.endDate != null">
+            <p>请注意点击提交，计时结束不会自动提交</p>
             <p class="date">{{ leftTime }}</p>
           </div>
           <project-form
@@ -135,12 +136,12 @@ export default {
           if (res.data.status == 0) {
             this.projectConfig.projectKey = res.data.data.qid;
           }
-
           this.queryProjectSetting();
         });
     },
     queryProjectSetting() {
       console.log("queryProjectSetting");
+      console.log(this.projectConfig);
       if (this.projectConfig.projectKey) {
         this.$axios
           .post(`/api/questionnaire_info`, {
@@ -151,40 +152,41 @@ export default {
             console.log(res);
             this.project = res.data.data.Questionnaire;
             this.settings = res.data.data.Settings;
-            // this.writeStatus = this.project.status == 0 ? 0 : 1;
-            this.writeStatus = 1;
+            this.writeStatus = this.project.status == 0 ? 0 : 1;
+            // this.writeStatus = 1;
             console.log(this.projectConfig);
+            //如果是投票问卷
+            if (this.project.onlyOnce) {
+              //未登录
+              if (!this.$store.state.isLogin) {
+                this.$store.commit("setUrl", this.$route.query.key);
+                this.$message({
+                  message: "投票问卷 请先登录",
+                  type: "warning",
+                  duration: 5000,
+                });
+                this.$router.push("/login");
+              }
+              //已登录
+              else {
+                this.$axios
+                  .post("/api/answer_record", {
+                    questionnaireID: this.projectConfig.projectKey,
+                    userID: this.$store.state.userID,
+                  })
+                  .then((response) => {
+                    console.log(response.data);
+                    //填写过
+                    if (!response.data.data.answerSituation) {
+                      this.onceFilled = true;
+                    }
+                  });
+              }
+            }
             this.countTime();
           });
-        //如果是投票问卷
-        if (this.project.questionnaireType == 1) {
-          //未登录
-          if (!this.$store.state.isLogin) {
-            this.$store.commit("setUrl", this.$route.params.key);
-            this.$message({
-              message: "投票问卷 请先登录",
-              type: "warning",
-              duration: 5000,
-            });
-            this.$router.push("/login");
-          }
-          //已登录
-          else {
-            this.$axios
-              .post("/api/answer_record", {
-                questionnaireID: this.projectConfig.projectKey,
-                userID: this.$store.state.userID,
-              })
-              .then((response) => {
-                console.log(response.data);
-                //填写过
-                if (!response.data.data.answerSituation) {
-                  this.onceFilled = true;
-                }
-              });
-          }
-        }
       } else {
+        console.log("here");
         this.writeStatus = 0;
       }
     },
@@ -257,7 +259,21 @@ export default {
         //console.log(left);
         setTimeout(this.countTime, 1000);
       } else {
-        this.writeStatus = 2;
+        this.writeStatus = 0;
+        this.$axios
+          .post("/api/closeQuestionnaire", {
+            qid: parseInt(this.projectConfig.projectKey),
+          })
+          .then((Response) => {
+            console.log(Response);
+            if (Response.data.status === 0) {
+              console.log(Response.data);
+            }
+            this.status = 0;
+          })
+          .catch((failResponse) => {
+            console.log(failResponse);
+          });
         console.log(this.writeStatus);
       }
     },
@@ -368,7 +384,7 @@ export default {
   background-color: #ffffff;
   position: fixed;
   width: 100px;
-  margin-left: 85%;
+  margin-left: 82%;
   margin-top: 60px;
   border: #2c3e50 2px;
   border-radius: 10px;
@@ -377,5 +393,4 @@ export default {
 .el-message--error {
   top: 100px !important;
 }
-
 </style>

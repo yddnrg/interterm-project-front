@@ -1,29 +1,72 @@
 <template>
   <div class="user">
     <el-container class="container">
-      <el-drawer title="请选择要创建的问卷类型" :visible.sync="drawer" direction="ltr">
+      <el-drawer
+        title="请选择要创建的问卷类型"
+        :visible.sync="drawer"
+        direction="ltr"
+      >
         <div class="questionnaireTypeButton">
-          <el-button @click="createNormal" class="manageNewButton" type="info" plain>普通问卷</el-button>
+          <el-button
+            @click="createNormal"
+            class="manageNewButton"
+            type="info"
+            plain
+            >普通问卷</el-button
+          >
         </div>
         <div class="questionnaireTypeButton">
-          <el-button @click="createVote" class="manageNewButton" type="info" plain>投票问卷</el-button>
+          <el-button
+            @click="createVote"
+            class="manageNewButton"
+            type="info"
+            plain
+            >投票问卷</el-button
+          >
         </div>
         <div class="questionnaireTypeButton">
-          <el-button @click="createApply" class="manageNewButton" type="info" plain>报名问卷</el-button>
+          <el-button
+            @click="createApply"
+            class="manageNewButton"
+            type="info"
+            plain
+            >报名问卷</el-button
+          >
         </div>
         <div class="questionnaireTypeButton">
-          <el-button @click="createTest" class="manageNewButton" type="info" plain>考试问卷</el-button>
+          <el-button
+            @click="createTest"
+            class="manageNewButton"
+            type="info"
+            plain
+            >考试问卷</el-button
+          >
         </div>
         <div class="questionnaireTypeButton">
-          <el-button @click="createPunch" class="manageNewButton" type="info" plain>疫情打卡问卷</el-button>
+          <el-button
+            @click="createPunch"
+            class="manageNewButton"
+            type="info"
+            plain
+            >疫情打卡问卷</el-button
+          >
         </div>
       </el-drawer>
       <el-aside width="220px" class="leftMenu">
         <div>
-          <el-button class="newBlank" @click="beginDrawer" type="primary"><i class="el-icon-plus"></i> 新建问卷</el-button>
+          <el-button class="newBlank" @click="beginDrawer" type="primary"
+            ><i class="el-icon-plus"></i> 新建问卷</el-button
+          >
         </div>
-        <el-menu class="userMenu" :default-active="this.$route.path" @open="handleOpen" @close="handleClose">
-          <el-menu-item index="/manage" @click.native="manageQuestionnaire"> <i style="margin-right:0" class="el-icon-menu"></i>管理问卷 </el-menu-item>
+        <el-menu
+          class="userMenu"
+          :default-active="this.$route.path"
+          @open="handleOpen"
+          @close="handleClose"
+        >
+          <el-menu-item index="/manage" @click.native="manageQuestionnaire">
+            <i style="margin-right:0" class="el-icon-menu"></i>管理问卷
+          </el-menu-item>
           <el-menu-item index="/recycle" @click.native="recycle">
             <i style="margin-right:0" class="el-icon-delete"></i>
             <span slot="title">回收站</span>
@@ -96,10 +139,13 @@ export default {
       });
     },
     logout() {
-      this.$message.success("退出登录");
-      this.$store.commit("logout");
-      this.$router.push({
-        path: "/",
+      this.$axios.get("/api/logout").then((response) => {
+        console.log(response)
+        this.$message.success("退出登录");
+        this.$store.commit("logout");
+        this.$router.push({
+          path: "/",
+        });
       });
     },
     createNormal() {
@@ -114,7 +160,10 @@ export default {
           console.log(typeof res.data.data.Questionnaire.questionnaireID);
           this.$router.push({
             path: "/editor",
-            query: { key: res.data.data.Questionnaire.questionnaireID, type: 0 },
+            query: {
+              key: res.data.data.Questionnaire.questionnaireID,
+              type: 0,
+            },
           });
         });
     },
@@ -130,7 +179,10 @@ export default {
           console.log(typeof res.data.data.Questionnaire.questionnaireID);
           this.$router.push({
             path: "/editor",
-            query: { key: res.data.data.Questionnaire.questionnaireID, type: 1 },
+            query: {
+              key: res.data.data.Questionnaire.questionnaireID,
+              type: 1,
+            },
           });
         });
     },
@@ -146,7 +198,10 @@ export default {
           console.log(typeof res.data.data.Questionnaire.questionnaireID);
           this.$router.push({
             path: "/editor",
-            query: { key: res.data.data.Questionnaire.questionnaireID, type: 2 },
+            query: {
+              key: res.data.data.Questionnaire.questionnaireID,
+              type: 2,
+            },
           });
         });
     },
@@ -162,7 +217,10 @@ export default {
           console.log(typeof res.data.data.Questionnaire.questionnaireID);
           this.$router.push({
             path: "/editor",
-            query: { key: res.data.data.Questionnaire.questionnaireID, type: 3 },
+            query: {
+              key: res.data.data.Questionnaire.questionnaireID,
+              type: 3,
+            },
           });
         });
     },
@@ -178,7 +236,10 @@ export default {
           console.log(typeof res.data.data.Questionnaire.questionnaireID);
           this.$router.push({
             path: "/editor",
-            query: { key: res.data.data.Questionnaire.questionnaireID, type: 4 },
+            query: {
+              key: res.data.data.Questionnaire.questionnaireID,
+              type: 4,
+            },
           });
         });
     },
