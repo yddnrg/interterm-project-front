@@ -8,7 +8,7 @@
         </div>
         <div class="fillTextMain">
           <div style="background-color: red;" class="fillText">
-            <h2><i class="el-icon-circle-check"></i>问卷不存在或未开放</h2>
+            <h2><i class="el-icon-circle-close"></i>问卷不存在或未开放</h2>
           </div>
         </div>
       </div>
@@ -362,4 +362,20 @@ export default {
   width: 30%;
   padding: 20px;
 }
+.leftTime-block {
+  text-align: center;
+  color: #408efc;
+  background-color: #ffffff;
+  position: fixed;
+  width: 100px;
+  margin-left: 85%;
+  margin-top: 60px;
+  border: #2c3e50 2px;
+  border-radius: 10px;
+}
+
+.el-message--error {
+  top: 100px !important;
+}
+
 </style>

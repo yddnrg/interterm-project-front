@@ -2,7 +2,13 @@
   <div class="nav">
     <div class="answerSheetMain">
       <el-table :data="answerSheet" border style="width: 100%">
-        <el-table-column fixed prop="id" label="ID" width="120"> </el-table-column>
+        <el-table-column fixed prop="id" label="序号" width="120">
+          <template>
+            <template slot-scope="scope">
+              <span style="color:#408efc">{{ scope.$index + 1 }}</span>
+            </template>
+          </template>
+        </el-table-column>
         <el-table-column prop="time" label="时间" width="300"> </el-table-column>
         <el-table-column prop="name" label="作答者" width="180"> </el-table-column>
         <el-table-column fixed="right" label="查看问卷" width="120">
@@ -101,7 +107,6 @@ export default {
 .answerSheetMain {
   margin: 0 auto;
   padding: 50px;
-  
 }
 
 .answerToExcel {
