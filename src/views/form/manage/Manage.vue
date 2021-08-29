@@ -55,46 +55,8 @@
                 </el-dropdown>
               </div></el-col
             >
-            </el-input>
-          </el-col>
-          <el-col :span="5"
-            ><div class="grid-content bg-purple">
-              <el-dropdown
-                style="padding: 9px 20px;color: #A9A9A9"
-                @command="changeScreen"
-              >
-                <span class="el-dropdown-link">
-                  {{ screen }}<i class="el-icon-arrow-down el-icon--right"></i>
-                </span>
-                <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item command="0">全部</el-dropdown-item>
-                  <el-dropdown-item command="1">已发布</el-dropdown-item>
-                  <el-dropdown-item command="2">未发布</el-dropdown-item>
-                </el-dropdown-menu>
-              </el-dropdown>
-            </div></el-col
-          >
-          <el-col :span="6"
-            ><div class="grid-content bg-purple">
-              <el-dropdown
-                style="padding: 9px 20px;color: #A9A9A9"
-                @command="changeSortType"
-              >
-                <span class="el-dropdown-link">
-                  {{ sortType
-                  }}<i class="el-icon-arrow-down el-icon--right"></i>
-                </span>
-                <el-dropdown-menu slot="dropdown">
-                  <el-dropdown-item command="0">时间正序</el-dropdown-item>
-                  <el-dropdown-item command="1">时间倒序</el-dropdown-item>
-                  <el-dropdown-item command="2">答卷正序</el-dropdown-item>
-                  <el-dropdown-item command="3">答卷倒序</el-dropdown-item>
-                </el-dropdown-menu>
-              </el-dropdown>
-            </div></el-col
-          >
-        </el-row>
-      </el-header>
+          </el-row>
+        </el-header>
 
         <el-main class="main">
           <div v-for="item in questionnaires" v-show="item.showed&&((item.status===flag1)||(item.status!==flag2))">
@@ -109,83 +71,63 @@
                     <el-col :span="2" style="float: right;font-size:80%"
                       >答卷：<span style="color: #408efc">{{ item.recycled }}</span></el-col
                     >
-                    <span v-else style="color: #A9A9A9">未发布</span>
-                  </el-col>
-                  <el-col :span="3" style="float: right;font-size:80%"
-                    >ID:{{ item.questionnaireID }}</el-col
-                  >
-                </el-row>
-                <el-divider></el-divider>
-              </div>
+                    <el-col :span="2" style="float: right;font-size:80%">
+                      <span v-if="item.status == 1" style="color:#409EFF">已发布</span>
+                      <span v-else style="color: #A9A9A9">未发布</span>
+                    </el-col>
+                    <el-col :span="3" style="float: right;font-size:80%">ID:{{ item.questionnaireID }}</el-col>
+                  </el-row>
+                  <el-divider></el-divider>
+                </div>
 
-              <div class="function">
-                <el-row>
-                  <el-col :span="14">
-                    <el-button
-                      type="text"
-                      icon="el-icon-edit"
-                      @click="toEdit(item)"
-                      >编辑问卷</el-button
-                    >
-                    <el-button
-                      type="text"
-                      icon="el-icon-s-promotion"
-                      @click="toSend(item)"
-                      >发送问卷</el-button
-                    >
-                    <el-button
-                      type="text"
-                      icon="el-icon-s-data"
-                      @click="toAnalysis(item)"
-                      >数据分析</el-button
-                    >
-                    <el-button
-                      type="text"
-                      icon="el-icon-s-order"
-                      @click="toSheet(item)"
-                      >答卷查看&下载</el-button
-                    >
-                  </el-col>
-                  <el-col style="float: right" :span="5">
-                    <el-button
-                      type="text"
-                      icon="el-icon-video-pause"
-                      style="color: #2c3e50"
-                      v-if="item.status == 1"
-                      @click="stopIssue(item)"
-                      >停止</el-button
-                    >
-                    <el-button
-                      type="text"
-                      icon="el-icon-video-play"
-                      style="color: #2c3e50"
-                      v-else
-                      @click="issue(item)"
-                      >发布</el-button
-                    >
-                    <el-button
-                      type="text"
-                      icon="el-icon-copy-document"
-                      style="color: #2c3e50"
-                      @click="questionnaireCopy(item)"
-                      >复制</el-button
-                    >
-                    <el-button
-                      type="text"
-                      icon="el-icon-delete"
-                      style="color: #2c3e50"
-                      @click="questionnaireDelete(item)"
-                      >删除</el-button
-                    >
-                    <!--                    <el-button type="text" icon="el-icon-folder" style="color: #2c3e50" @click="folder(item)">文件夹</el-button>-->
-                  </el-col>
-                </el-row>
+                <div class="function">
+                  <el-row>
+                    <el-col :span="14">
+                      <el-button type="text" icon="el-icon-edit" @click="toEdit(item)">编辑问卷</el-button>
+                      <el-button type="text" icon="el-icon-s-promotion" @click="toSend(item)">发送问卷</el-button>
+                      <el-button type="text" icon="el-icon-s-data" @click="toAnalysis(item)">数据分析</el-button>
+                      <el-button type="text" icon="el-icon-s-order" @click="toSheet(item)">答卷查看&下载</el-button>
+                    </el-col>
+                    <el-col style="float: right" :span="5">
+                      <el-button
+                        type="text"
+                        icon="el-icon-video-pause"
+                        style="color: #2c3e50"
+                        v-if="item.status == 1"
+                        @click="stopIssue(item)"
+                        >停止</el-button
+                      >
+                      <el-button
+                        type="text"
+                        icon="el-icon-video-play"
+                        style="color: #2c3e50"
+                        v-else
+                        @click="issue(item)"
+                        >发布</el-button
+                      >
+                      <el-button
+                        type="text"
+                        icon="el-icon-copy-document"
+                        style="color: #2c3e50"
+                        @click="questionnaireCopy(item)"
+                        >复制</el-button
+                      >
+                      <el-button
+                        type="text"
+                        icon="el-icon-delete"
+                        style="color: #2c3e50"
+                        @click="questionnaireDelete(item)"
+                        >删除</el-button
+                      >
+                      <!--                    <el-button type="text" icon="el-icon-folder" style="color: #2c3e50" @click="folder(item)">文件夹</el-button>-->
+                    </el-col>
+                  </el-row>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </el-main>
-    </el-container>
+        </el-main>
+      </el-container>
   </div>
 </template>
 
@@ -203,41 +145,41 @@ export default {
       sortType: '时间倒序', // 排序方式
       reverseOrder: false, // 是否为时间倒序，false表示时间正序
       questionnaires: [],
-      //   [
-      //     {
-      //       questionnaireID: 3, // 问卷ID
-      //       title: "关于生活费用的调查", // 问卷标题
-      //       status: true, // 是否已发布
-      //       recycled: 4, // 答卷数量
-      //       creationTime: "2020-12-26 17:08", // 创建时间
-      //       showed: true, // 是否显示，用于筛选，不需要后端传输，默认为true
-      //     },
+    //   [
+    //     {
+    //       questionnaireID: 3, // 问卷ID
+    //       title: "关于生活费用的调查", // 问卷标题
+    //       status: true, // 是否已发布
+    //       recycled: 4, // 答卷数量
+    //       creationTime: "2020-12-26 17:08", // 创建时间
+    //       showed: true, // 是否显示，用于筛选，不需要后端传输，默认为true
+    //     },
 
-      //     {
-      //       questionnaireID: 155523455,
-      //       title: "关于课余生活的调查",
-      //       status: false,
-      //       recycled: 0,
-      //       creationTime: "2021-8-15 3:25",
-      //       showed: true,
-      //     },
-      //     {
-      //       questionnaireID: 511242362,
-      //       title: "关于全国中小学生课业繁重程度的调查",
-      //       status: false,
-      //       recycled: 0,
-      //       creationTime: "2021-6-25 15:20",
-      //       showed: true,
-      //     },
-      //     {
-      //       questionnaireID: 155555235,
-      //       title: "关于水果偏好的调查",
-      //       status: true,
-      //       recycled: 28,
-      //       creationTime: "2021-8-18 5:35",
-      //       showed: true,
-      //     },
-      //   ],
+    //     {
+    //       questionnaireID: 155523455,
+    //       title: "关于课余生活的调查",
+    //       status: false,
+    //       recycled: 0,
+    //       creationTime: "2021-8-15 3:25",
+    //       showed: true,
+    //     },
+    //     {
+    //       questionnaireID: 511242362,
+    //       title: "关于全国中小学生课业繁重程度的调查",
+    //       status: false,
+    //       recycled: 0,
+    //       creationTime: "2021-6-25 15:20",
+    //       showed: true,
+    //     },
+    //     {
+    //       questionnaireID: 155555235,
+    //       title: "关于水果偏好的调查",
+    //       status: true,
+    //       recycled: 28,
+    //       creationTime: "2021-8-18 5:35",
+    //       showed: true,
+    //     },
+    //   ],
     };
   },
   created() {
@@ -278,22 +220,10 @@ export default {
     /** 更改排序方式 */
     changeSortType(i) {
       switch (i) {
-        case "0":
-          this.sortType = "时间正序";
-          this.changePositiveOrderByTime();
-          break;
-        case "1":
-          this.sortType = "时间倒序";
-          this.changeReverseOrderByTime();
-          break;
-        case "2":
-          this.sortType = "答卷正序";
-          this.changePositiveOrderByNum();
-          break;
-        case "3":
-          this.sortType = "答卷倒序";
-          this.changeReverseOrderByNum();
-          break;
+        case "0": this.sortType = "时间正序"; this.changePositiveOrderByTime(); break;
+        case "1": this.sortType = "时间倒序"; this.changeReverseOrderByTime(); break;
+        case "2": this.sortType = "答卷正序"; this.changePositiveOrderByNum(); break;
+        case "3": this.sortType = "答卷倒序"; this.changeReverseOrderByNum(); break;
       }
     },
     changePositiveOrderByTime() {
@@ -452,19 +382,8 @@ export default {
         "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
         S: this.getMilliseconds(), // 毫秒
       };
-      if (/(y+)/.test(fmt))
-        fmt = fmt.replace(
-          RegExp.$1,
-          (this.getFullYear() + "").substr(4 - RegExp.$1.length)
-        );
-      for (var k in o)
-        if (new RegExp("(" + k + ")").test(fmt))
-          fmt = fmt.replace(
-            RegExp.$1,
-            RegExp.$1.length == 1
-              ? o[k]
-              : ("00" + o[k]).substr(("" + o[k]).length)
-          );
+      if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+      for (var k in o) if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, RegExp.$1.length == 1 ? o[k] : ("00" + o[k]).substr(("" + o[k]).length));
       return fmt;
     };
   },
