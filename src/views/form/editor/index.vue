@@ -140,11 +140,8 @@
       >
         <el-col>
           <div>
-            <p
-              style="color: red"
-              v-if="
-                settings.startDate !== null && settings.startDate < new Date()
-              "
+            <p style="color: red"
+               v-if="settings.startDate!==null&&settings.startDate < new Date()"
             >
               起始时间不能小于当前时间
             </p>
@@ -162,13 +159,9 @@
         </el-col>
         <el-col>
           <div>
-            <p
-              style="color: red"
-              v-if="
-                settings.endDate !== null &&
-                  (settings.endDate < settings.startDate ||
-                    settings.endDate < new Date())
-              "
+            <p style="color: red"
+               v-if="settings.endDate!==null&&
+               (settings.endDate < settings.startDate || settings.endDate < new Date())"
             >
               结束时间不能小于起始时间
             </p>
@@ -638,19 +631,18 @@ export default {
     },
     checkStartDate() {
       if (this.settings.startDate < new Date()) {
-        console.log("起始时间不能小于当前时间");
+        console.log('起始时间不能小于当前时间');
         this.settings.startDate = null;
       }
     },
     checkEndDate() {
       var flag;
-      if (this.settings.startDate === null)
+      if (this.settings.startDate===null)
         flag = new Date(this.settings.endDate) - new Date() - 1000;
       else
-        flag =
-          new Date(this.settings.endDate) - new Date(this.settings.startDate);
+        flag = new Date(this.settings.endDate) - new Date(this.settings.startDate);
       if (flag <= 0) {
-        console.log("结束时间不能小于起始时间");
+        console.log('结束时间不能小于起始时间');
         this.settings.endDate = null;
       }
     },
