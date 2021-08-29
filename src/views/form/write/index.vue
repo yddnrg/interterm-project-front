@@ -362,6 +362,7 @@ export default {
   width: 30%;
   padding: 20px;
 }
+
 .leftTime-block {
   text-align: center;
   color: #408efc;

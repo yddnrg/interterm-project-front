@@ -321,7 +321,7 @@ export default {
     let myType = this.$route.query.type;
     if (myType === "0") {
       console.log(0);
-      this.questionnaireType = "普通问卷";
+      this.questionnaireType = "基础问卷";
     } else if (myType === "1") {
       this.questionnaireType = "投票问卷";
     } else if (myType === "2") {

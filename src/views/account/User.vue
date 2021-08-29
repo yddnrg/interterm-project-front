@@ -3,7 +3,7 @@
     <el-container class="container">
       <el-drawer title="请选择要创建的问卷类型" :visible.sync="drawer" direction="ltr">
         <div class="questionnaireTypeButton">
-          <el-button @click="createNormal" class="manageNewButton" type="info" plain>普通问卷</el-button>
+          <el-button @click="createNormal" class="manageNewButton" type="info" plain>基础问卷</el-button>
         </div>
         <div class="questionnaireTypeButton">
           <el-button @click="createVote" class="manageNewButton" type="info" plain>投票问卷</el-button>

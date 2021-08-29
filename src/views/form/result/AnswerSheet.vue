@@ -18,7 +18,8 @@
         </el-table-column>
       </el-table>
       <div class="answerToExcel">
-        <el-button type="success" @click="exportExcel" style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+        <el-button v-if="isEmpty" type="success" disabled style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
+        <el-button v-else type="success" @click="exportExcel" style="width:250px;height:40px" round>导出所有数据为EXCEL</el-button>
       </div>
     </div>
     <div style="margin-top:100px"></div>
@@ -32,6 +33,7 @@ export default {
     return {
       answerSheet: [],
       excelList: [],
+      isEmpty: false,
     };
   },
   mounted() {
@@ -49,6 +51,9 @@ export default {
           console.log("answerSheet");
           console.log(Response.data.data);
           this.answerSheet = Response.data.data.answerList;
+          if (this.answerSheet.length === 0) {
+            this.isEmpty = true;
+          }
         }
       });
 
