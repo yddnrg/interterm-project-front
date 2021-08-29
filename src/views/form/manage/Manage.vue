@@ -366,7 +366,7 @@ export default {
         });
     },
     questionnaireCopy(item) {
-      const clone = deepClone(item);
+      // const clone = deepClone(item);
       this.$axios
         .post("/api/copyQuestionnaire", {
           qid: item.questionnaireID,

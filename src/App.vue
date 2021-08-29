@@ -37,5 +37,6 @@ export default {
 .APP {
   background-color: #f6f6f6;
   min-height: 100vh;
+  margin: -8px;
 }
 </style>

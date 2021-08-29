@@ -3,53 +3,59 @@
     <div class="logo-content">
       <span class="hello">Hello ，</span>
       <span class="tips">欢迎使用问卷星球！</span>
-      <el-tabs
-        v-if="formType == 'login'"
-        v-model="loginType"
-        class="login-form-tab"
-      >
-        <el-tab-pane label="账号密码登录" name="account">
-          <el-form ref="accountLoginForm" :model="loginForm" class="account-login-form" hide-required-asterisk label-position="top" size="small" status-icon @keyup.enter.native="loginHandle">
-            <el-form-item prop="account">
-              <el-input
-                v-model="loginForm.username"
-                autocomplete="off"
-                placeholder="请输入用户名/邮箱"
-                prefix-icon="el-icon-user-solid"
-              />
-            </el-form-item>
-            <el-form-item prop="password">
-              <el-input
-                v-model="loginForm.password"
-                autocomplete="off"
-                placeholder="请输入密码"
-                prefix-icon="el-icon-lock"
-                show-password
-              />
-            </el-form-item>
-            <el-form-item style="text-align:center;margin-top:30px">
-              <el-button class="loginButton" type="primary" @click="loginHandle">登录</el-button>
-            </el-form-item>
-          </el-form>
-          <el-link class="link-btn-left" @click="formType = 'reset'"
-            >忘记密码？</el-link
-          >
-          <el-link class="link-btn-right" @click="formType = 'reg'"
-            >立即注册</el-link
-          >
-        </el-tab-pane>
-      </el-tabs>
-      <register
-        v-else-if="formType == 'reg'"
-        @success="registerSuccessHandle"
-      />
-      <resetPsw v-else @success="resetSuccessHandle"></resetPsw>
+      <div class="login-block" v-if="formType == 'login'">
+        <el-tabs
+          v-model="loginType"
+          class="login-form-tab"
+        >
+          <el-tab-pane label="账号密码登录" name="account">
+            <el-form ref="accountLoginForm" :model="loginForm" class="account-login-form" hide-required-asterisk label-position="top" size="small" status-icon @keyup.enter.native="loginHandle">
+              <el-form-item prop="account">
+                <el-input
+                  v-model="loginForm.username"
+                  autocomplete="off"
+                  placeholder="请输入用户名/邮箱"
+                  prefix-icon="el-icon-user-solid"
+                />
+              </el-form-item>
+              <el-form-item prop="password">
+                <el-input
+                  v-model="loginForm.password"
+                  autocomplete="off"
+                  placeholder="请输入密码"
+                  prefix-icon="el-icon-lock"
+                  show-password
+                />
+              </el-form-item>
+              <el-form-item style="text-align:center;margin-top:30px">
+                <el-button class="loginButton" type="primary" @click="loginHandle">登录</el-button>
+              </el-form-item>
+            </el-form>
+            <el-link class="link-btn-left" @click="formType = 'reset'"
+              >忘记密码？</el-link
+            >
+            <el-link class="link-btn-right" @click="formType = 'reg'"
+              >立即注册</el-link
+            >
+          </el-tab-pane>
+        </el-tabs>
+      </div>
+      <div class="reg-block" v-else-if="formType == 'reg'">
+        <register
+          @success="registerSuccessHandle"
+        />
+      </div>
+      <div class="resetPsw-block" v-else>
+        <resetPsw @success="resetSuccessHandle" style="padding-top: 30px;min-height: 420px"></resetPsw>
+      </div>
+
       <p class="desc">
-        关于问卷星球登录
-      </p>
-      <p class="desc">
+        关于问卷星球登录 <br/><br/>
         若登录出现问题，可通过如下邮箱联系制作人904231270@qq.com
       </p>
+<!--      <p class="desc">-->
+<!--        -->
+<!--      </p>-->
     </div>
   </div>
 </template>
@@ -142,16 +148,23 @@ export default {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
+  padding-top: 50px;
+  //align-items: center;
+  text-align: center;
+  min-height: 643px;
+  background: url("../../assets/indexImage/index-login.png") left;
+  background-size: cover;
+  // background-size: 1600px 690px;
 }
 
 .logo-content {
   width: 400px;
+
   .hello {
     font-size: 40px;
     font-weight: bold;
     color: hsl(220, 27%, 9%);
-    line-height: 100px;
+    line-height: 80px;
   }
 
   .tips {
@@ -167,11 +180,14 @@ export default {
     color: #c0c4cc;
     line-height: 18px;
     text-align: center;
+    position: fixed;
   }
 
   .login-form-tab {
+    padding-top: 60px;
+    //min-height: 300px;
     width: 60%;
-    margin: 0 auto !important;
+    margin: 0 80px 60px auto !important;
   }
 }
 
@@ -238,4 +254,32 @@ export default {
     width: 180px;
     font-size: 13px;
 }
+</style>
+<style scoped>
+  .login-block {
+    margin-top: 30px;
+    border: #d8d8d8 2px solid;
+    border-radius: 20px;
+    background: #ffffff;
+    opacity: 0.9;
+    margin-bottom: 30px;
+  }
+  .reg-block {
+    width: 400px;
+    padding: 0 30px;
+    border: #d8d8d8 2px solid;
+    border-radius: 20px;
+    background: #ffffff;
+    opacity: 0.9;
+  }
+  .resetPsw-block {
+    width: 400px;
+    padding: 0 30px;
+    margin-bottom: 15px;
+    text-align: left;
+    border: #d8d8d8 2px solid;
+    border-radius: 20px;
+    background: #ffffff;
+    opacity: 0.9;
+  }
 </style>
