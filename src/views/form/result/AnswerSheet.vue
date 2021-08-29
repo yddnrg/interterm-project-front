@@ -31,7 +31,7 @@
                       </template>
                     </el-table-column>
                     <el-table-column align="center" prop="topic" label="题目" width="150"> </el-table-column>
-                    <el-table-column align="center" prop="text" label="答案文本"> </el-table-column>
+                    <el-table-column :formatter="locationFormatter" align="center" prop="text" label="答案文本"> </el-table-column>
                   </el-table>
                 </div>
               </template>
@@ -141,6 +141,20 @@ export default {
     typeFormatter(row) {
       if (row.name === "anonymous") {
         return "匿名用户";
+      }
+    },
+    locationFormatter(row) {
+      if (row.type === "INPUT_MAP") {
+        let t = row.text;
+        console.log(t);
+        let left = t.indexOf('"');
+        let right = t.lastIndexOf('"');
+        console.log(left, right);
+        console.log(t.slice(left + 1, right));
+        let sliceString = t.slice(left + 1, right);
+        return sliceString;
+      } else {
+        return row.text;
       }
     },
   },
