@@ -20,10 +20,21 @@
             </el-table-column>
             <el-table-column align="center" sortable prop="time" label="时间" width="200"> </el-table-column>
             <el-table-column align="center" :formatter="typeFormatter" prop="name" label="作答者" width="120"> </el-table-column>
-            <el-table-column align="center" type="index" fixed prop="id" label="序号" width="80">
-                <template slot-scope="scope">
-                  
-                </template>
+            <el-table-column align="center" prop="detailList" label="作答情况">
+              <template slot-scope="scope">
+                <div class="tableInTable">
+                  <!-- <div>{{scope.row}}</div> -->
+                  <el-table stripe="true" class="customer-table" :data="scope.row.detailList" style="width: 100%" max-height="200">
+                    <el-table-column align="center" prop="id" label="序号" width="50">
+                      <template slot-scope="scope">
+                        <span style="font-weight:bold">{{ scope.$index + 1 }}</span>
+                      </template>
+                    </el-table-column>
+                    <el-table-column align="center" prop="topic" label="题目" width="150"> </el-table-column>
+                    <el-table-column align="center" prop="text" label="答案文本"> </el-table-column>
+                  </el-table>
+                </div>
+              </template>
             </el-table-column>
             <el-table-column align="center" fixed="right" label="查看问卷" width="80">
               <template slot-scope="scope">
@@ -91,6 +102,19 @@ export default {
       excelList: [],
       isEmpty: false,
       loading: true,
+      //同一个用户的
+      detailList: [
+        {
+          questionID: 1,
+          type: "单选",
+          text: "gogogo",
+        },
+        {
+          questionID: 2,
+          type: "多选",
+          text: "lalala",
+        },
+      ],
     };
   },
   methods: {
@@ -145,5 +169,42 @@ export default {
 .answerTableProp {
   width: 68vw;
   margin: 0 auto;
+}
+</style>
+
+<style>
+/* 去边框部分 */
+.customer-table th {
+  border: none;
+}
+.customer-table td,
+.customer-table th.is-leaf {
+  border: none;
+}
+
+.customer-table el-table--border,
+.customer-table el-table--group {
+  border: none;
+}
+
+.customer-table thead tr th.is-leaf {
+  border-right: none;
+}
+
+/* .customer-table el-table--border::after,
+.customer-table el-table--group::after {
+  width: 0;
+} */
+
+.customer-table::before {
+  width: 0;
+}
+.customer-table .el-table__fixed-right::before,
+.customer-table el-table__fixed::before {
+  width: 0;
+}
+
+.customer-table el-table--border th.gutter:last-of-type {
+  border-left: none;
 }
 </style>
