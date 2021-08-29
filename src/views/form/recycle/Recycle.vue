@@ -238,7 +238,8 @@
 
 .qMain {
   background-color: #ffffff;
-  border: 1px solid #d8d8d8;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
   border-radius: 5px;
   height: 110px;
   margin-bottom: 20px;
