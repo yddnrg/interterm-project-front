@@ -2,7 +2,7 @@
   <div class="index">
     <div class="indexMain">
       <div class="top">
-        <div class="boxContent">制作你的专属问卷</div>
+        <div class="boxContent">制作属于你的问卷</div>
         <div data-v-39b96a3c="" id="back-box" class="back-box"></div>
 
         <!-- <el-carousel :interval="4000" type="card" height="400px">

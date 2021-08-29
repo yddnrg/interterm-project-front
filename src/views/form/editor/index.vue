@@ -34,13 +34,13 @@
             </draggable>
           </div>
           <div class="editor-button">
-            <el-button type="primary" @click="dialogVisible = true"
+            <el-button type="primary" plain @click="dialogVisible = true"
               >问卷设置</el-button
             ><br /><br />
-            <el-button type="primary" plain @click="previewHandle"
+            <el-button type="primary"  @click="previewHandle"
               >预览</el-button
             ><br />
-            <el-button type="primary" plain>保存</el-button><br />
+            <el-button type="primary">保存</el-button><br />
           </div>
         </div>
       </el-scrollbar>
@@ -683,7 +683,7 @@ export default {
 }
 
 .editor-button {
-  margin-top: 50%;
+  margin-top: 50px;
   text-align: center;
   .el-button {
     width: 160px;
