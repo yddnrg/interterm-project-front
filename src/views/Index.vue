@@ -4,27 +4,6 @@
       <div class="top">
         <div class="boxContent">制作你的专属问卷</div>
         <div data-v-39b96a3c="" id="back-box" class="back-box"></div>
-
-        <!-- <el-carousel :interval="4000" type="card" height="400px">
-          <el-carousel-item>
-            <div class="index1">
-              <h1>多方式创建编辑文本</h1>
-              <h4>你可以自由创建，或者使用我们提供的现有问卷模板</h4>
-            </div>
-          </el-carousel-item>
-          <el-carousel-item>
-            <div class="index2">
-              <h1>简约实用的问卷平台</h1>
-              <h4>画面简洁、功能实用，轻松开启创建之旅</h4>
-            </div>
-          </el-carousel-item>
-          <el-carousel-item>
-            <div class="index3">
-              <h1>问卷数据可视化分析</h1>
-              <h4>表格、饼状图、圆环图、条形图等多种数据可视化功能任你挑选</h4>
-            </div>
-          </el-carousel-item>
-        </el-carousel> -->
       </div>
 
       <div class="medium">
@@ -34,24 +13,56 @@
       </div>
 
       <div class="intro">
-        <div class="index1">
-          <h1>多方式创建编辑文本</h1>
-          <h4>你可以自由创建，或者使用我们提供的现有问卷模板</h4>
-        </div>
-        <!-- <div class="index2">
-          <h1>简约实用的问卷平台</h1>
-          <h4>画面简洁、功能实用，轻松开启创建之旅</h4>
-        </div>
-        <div class="index3">
-          <h1>问卷数据可视化分析</h1>
-          <h4>表格、饼状图、圆环图、条形图等多种数据可视化功能任你挑选</h4>
-        </div> -->
+        <div class="en-title" data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1000">OUR STRENGTHS</div>
+        <el-row>
+          <el-col :xs="24" :md="8" data-aos="fade-right">
+            <div class="block1">
+              <img src="../assets/indexImage/index-1.jpeg"/>
+              <h1>多方式创建编辑文本</h1>
+              <h4>你可以自由创建，或者使用我们提供的现有问卷模板</h4>
+            </div>
+          </el-col>
+          <el-col :xs="24" :md="8" data-aos="fade-up">
+            <div class="block2">
+              <h1>简约实用的问卷平台</h1>
+              <h4>画面简洁、功能实用，轻松开启创建之旅</h4>
+              <img src="../assets/indexImage/index-2.png" />
+            </div>
+          </el-col>
+          <el-col :xs="24" :md="8" data-aos="fade-left">
+            <div class="block3">
+              <img src="../assets/indexImage/index-3.jpg" />
+              <h1>问卷数据可视化分析</h1>
+              <h4>表格、饼状图、圆环图、条形图等多种数据可视化功能</h4><h4>任你挑选</h4>
+            </div>
+          </el-col>
+        </el-row>
       </div>
 
-      <div class="bottom">
-        <p class="desc">
-          若有任何疑问或者建议，可通过如下邮箱联系制作人904231270@qq.com
-        </p>
+      <div class="footer">
+        <el-row class="footer-content">
+          <el-col :xs="24" :md="6" data-aos="fade-right">
+            <h3>关于我们</h3>
+            <p>问卷星球是一款能够帮助你进行发布问卷、收集 <br/> 信息、分析数据的管理平台</p>
+          </el-col>
+          <el-col :xs="24" :md="6" data-aos="fade-right">
+            <h3>制作团队</h3>
+            <p>组长：任禹名</p>
+            <p>前端：郑凯予 揭杨欣 奚望</p>
+            <p>后端：张天羿 张纮溢</p>
+          </el-col>
+          <el-col :xs="24" :md="6" data-aos="fade-right">
+            <h3>项目地址</h3>
+            <p>Gitee</p>
+          </el-col>
+          <el-col :xs="24" :md="6" data-aos="fade-right">
+            <h3>联系方式</h3>
+            <p>904231270@qq.com</p>
+          </el-col>
+        </el-row>
+        <div class="footer-copyright" data-aos="fade-down" data-aos-anchor-placement="top-bottom">
+          <p>若有任何疑问或者建议，可通过如下邮箱联系制作人904231270@qq.com</p>
+        </div>
       </div>
     </div>
   </div>
@@ -76,7 +87,7 @@ export default {
 };
 </script>
 
-<style>
+<style lang="scss" scoped>
 #back-box {
   height: 450px;
   background: linear-gradient(-45deg, #64f7f7, #243cc5, #fa7e23, #eed564);
@@ -90,7 +101,7 @@ export default {
 
 .boxContent {
   position: absolute;
-  width: 99vw;
+  width: 98vw;
   margin-top: 180px;
   z-index: 667;
   text-align: center;
@@ -112,66 +123,8 @@ export default {
 }
 
 .index {
-  margin-top: 10px;
+  margin: 10px 0 0 0;
   min-height: 680px;
-}
-
-/*.medium::before {*/
-/*  background-size: cover;*/
-/*  background: url("../assets/indexImage/index10.jpeg") no-repeat;*/
-/*  content: "";*/
-/*  width: 100%;*/
-/*  height: 583px;*/
-/*  top: 70px;*/
-/*  left: 0;*/
-/*  position: absolute;*/
-/*  opacity: 0.8;*/
-
-/*}*/
-
-.index1 {
-  mix-blend-mode: multiply;
-}
-.index2 {
-  mix-blend-mode: multiply;
-}
-.index3 {
-  mix-blend-mode: multiply;
-}
-.index1::before {
-  content: "";
-  background-size: 500px 300px;
-  width: 100%;
-  height: 400px;
-  /* top: 0; */
-  position: absolute;
-  z-index: 667;
-  opacity: 0.9;
-  background: url("../assets/indexImage/index-2.jpeg");
-}
-
-.index2::before {
-  content: "";
-  background-size: 500px 300px;
-  width: 100%;
-  height: 400px;
-  top: 0;
-  position: absolute;
-  z-index: -1;
-  opacity: 0.9;
-  background: url("../assets/indexImage/index-4.jpeg");
-}
-
-.index3::before {
-  content: "";
-  background-size: 500px 300px;
-  width: 100%;
-  height: 400px;
-  top: 0;
-  position: absolute;
-  z-index: -1;
-  opacity: 0.9;
-  background: url("../assets/indexImage/index-3.jpg");
 }
 
 .el-carousel__item h1 {
@@ -205,33 +158,91 @@ export default {
   padding-left: 30px;
 }
 
-.title {
-  font-size: 56px;
-  font-weight: bold;
-  line-height: 100px;
-  padding-left: 15px;
-  font-family: 幼圆;
-}
-
 .medium .el-button {
   margin-top: 10px;
   font-size: large;
   width: 180px;
 }
 
-.bottom {
-  text-align: center;
-  padding-top: 30px;
-}
-
-.desc {
-  font-size: 14px;
-  font-weight: 400;
-  color: #c0c4cc;
-  line-height: 18px;
-}
-
 .intro {
-  margin-top: 50px;
+  margin: 130px 0 130px 76px;
+  text-align: center;
+  width: 88%;
+}
+.en-title {
+  width: 100%;
+  white-space: nowrap;
+  margin: 100px 0;
+  background: linear-gradient(
+      -32deg,
+      rgba(32, 84, 241, 0.51) 0%,
+      rgba(34, 78, 243, 0.51) 0%,
+      rgba(56, 234, 255, 0.51) 100%
+  );
+  line-height: 7vw;
+  font-size: 6vw;
+  font-weight: bold;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.block1 {
+  width: 100%;
+  text-align: center;
+}
+.block1 img {
+  width: 100%;
+  margin-bottom: 80px;
+}
+.block2 {
+  width: 100%;
+  text-align: center;
+}
+.block2 img {
+  width: 100%;
+  height: 280px;
+  margin-top: 110px;
+  border: black 1px;
+}
+.block2 h1 {
+  padding-top: 80px;
+}
+.block3 {
+  width: 100%;
+  text-align: center;
+}
+.block3 img {
+  width: 100%;
+  height: 318px;
+  margin-bottom: 80px;
+}
+
+.footer {
+  height: auto;
+  background:
+      linear-gradient( 163deg, rgba(32, 84, 241, 0.67), rgba(34, 78, 243, 0.67), rgba(56, 234, 255, 0.67));
+  marginTop: 100px
+}
+.footer-content {
+  padding: 24px 34px 36px 84px;
+  color: #FFF;
+
+  h3 {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+
+  p {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
+.footer-copyright {
+  padding-top: 80px;
+  padding-bottom: 1px;
+  text-align: center;
+  color: #FFF;
+  font-weight: 300;
 }
 </style>

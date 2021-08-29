@@ -50,6 +50,11 @@ Vue.use(htmlToPdf);
 import JsonExcel from "vue-json-excel";
 Vue.component("downloadExcel", JsonExcel);
 
+// AOS动画效果
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+AOS.init();
+
 new Vue({
   router,
   store,
